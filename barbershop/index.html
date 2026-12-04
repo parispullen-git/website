@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-<script>if(location.protocol==="http:"&&/barbershops\.memberkey\.online$/.test(location.hostname))location.replace("https://barbershops.memberkey.online"+location.pathname+location.search+location.hash);</script>
+<script>if(location.protocol==="http:"&&/barbershop\.memberkey\.online$/.test(location.hostname))location.replace("https://barbershop.memberkey.online"+location.pathname+location.search+location.hash);</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Member Key for barbershops: keep your clients in your chair">
 <meta property="og:description" content="Clients drift to whoever's chair is open. We bring them back to yours.">
-<link rel="canonical" href="https://barbershops.memberkey.online/">
-<meta property="og:url" content="https://barbershops.memberkey.online/">
+<link rel="canonical" href="https://barbershop.memberkey.online/">
+<meta property="og:url" content="https://barbershop.memberkey.online/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="img/brand/favicon.png" type="image/png">
 <meta name="theme-color" content="#0d0b08">
@@ -425,17 +425,17 @@
   .gw__hdr small, .gw__fields small { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #c9a55a; font-weight: 600; margin-bottom: 5px; }
   .gw__strip { position: relative; aspect-ratio: 1125 / 432; }
   .gw__strip img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); }
-  .gw__stamps { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; padding: 12px 26px; align-content: center; justify-items: center; }
-  .gw__stamps i, .prog__row i { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(243,234,216,.75); background: rgba(13,11,8,.35); position: relative; }
+  .gw__stamps { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 6px; padding: 10px 16px; align-content: center; justify-items: center; }
+  .gw__stamps i, .prog__row i { width: min(34px, 9cqw); height: min(34px, 9cqw); border-radius: 50%; border: 1.5px solid rgba(243,234,216,.75); background: rgba(13,11,8,.35); position: relative; }
   .gw__stamps i.on, .prog__row i.on { background: #c9a55a; border-color: #c9a55a; box-shadow: 0 0 14px rgba(201,165,90,.5); }
   .gw__stamps i.on::after, .prog__row i.on::after { content: ""; position: absolute; inset: 7px; background: url(img/brand/member-key-monogram.png) center/contain no-repeat; filter: brightness(0); opacity: .75; }
   .gw__stamps i.gift, .prog__row i.gift { border-style: dashed; border-color: #c9a55a; }
   .gw__stamps i.gift::after, .prog__row i.gift::after { content: "\2605"; position: absolute; inset: 0; display: grid; place-items: center; color: #c9a55a; font-size: 14px; }
   .gw__fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 18px; color: #f3ead8; font-size: 15px; }
-  .gw__code { display: grid; justify-items: center; gap: 8px; padding: 6px 18px 20px; }
+  .gw__code { display: grid; justify-items: start; padding-left: 26px !important; gap: 8px; padding: 6px 18px 20px; }
   .gw__qr { width: 104px; height: 104px; border-radius: 8px; display: block; }
   .gw__code small { font-size: 11px; color: #b3a58a; letter-spacing: .04em; }
-  .gw figcaption { margin-top: 22px; text-align: center; font-size: 14px; color: var(--p-muted); }
+  .gw figcaption { margin-top: 30px; text-align: center; font-size: 14px; color: var(--p-muted); }
   .leaks__head { margin-bottom: clamp(40px, 6vw, 72px); }
   .leaks__photo { margin: 0; }
   .leaks__photo img { display: block; width: 100%; height: auto; border-radius: 22px; }
@@ -463,25 +463,33 @@
   html.mk-pin .life-track { height: 300vh; }
   @media (max-width: 1023px) { .bhero .gw { margin-top: 48px; } .bhero h1 { max-width: none; } }
   @media (prefers-reduced-motion: reduce) { .gw__card { transition: none; } }
+  .gw { container-type: inline-size; position: relative; }
+  .gw__back { position: absolute; right: -34px; bottom: 20px; transform: rotate(4deg); background: #f3ead8; color: #0d0b08; border-radius: 16px; padding: 14px 18px; box-shadow: 0 24px 40px -20px rgba(0,0,0,.8); display: grid; gap: 4px; min-width: 190px; }
+  .gw__back span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a6628; font-weight: 600; }
+  .gw__back b { display: block; padding: 10px 14px; border-radius: 999px; background: #0d0b08; color: #c9a55a; font-size: 14px; text-align: center; }
+  .gw__back em { font-style: normal; font-size: 12px; color: #59554d; text-align: center; }
+  .reg__photo { margin: 0; } .reg__photo img { display: block; width: 100%; height: auto; border-radius: 22px; }
+  @media (max-width: 1023px) { .reg__photo { margin-bottom: 32px; } .gw { margin-top: 40px; } }
+  @media (max-width: 639px) { .gw__back { right: -6px; bottom: 8px; min-width: 160px; padding: 10px 12px; } }
 </style>
 </head>
 <body>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Member Key for barbershops, home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
+    <a class="nav__logo" href="#top" aria-label="Member Key for barbers, home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#leaks">How it works <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <div class="menu-col span-4"><p class="t-label">Keep them coming back</p><a href="#leaks">Where the money leaks<span>And how we plug each one</span></a><a href="#lifecycle">The client lifecycle<span>First cut to regular</span></a><a href="#rewards">Retention on autopilot<span>Rebook, reminders, win-backs</span></a></div>
-            <div class="menu-col span-4"><p class="t-label">For your clients</p><a href="#card">The card<span>Stamps or points they won't want to lose</span></a><a href="#reviews">Google reviews<span>Every client, the morning after</span></a><a href="#steps">Three steps<span>Live in about a week</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">Keep your chair full</p><a href="#leaks">Where the money leaks<span>And how we plug each one</span></a><a href="#lifecycle">From first cut to regular<span>Every moment, on schedule</span></a><a href="#rewards">Retention on autopilot<span>Rebook, win-back, referrals</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">For your clients</p><a href="#card">The card<span>9 cuts, the 10th on you</span></a><a href="#regulars">Regulars<span>Your clients, your chair</span></a><a href="#steps">Three steps<span>Live in about a week</span></a></div>
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#card">The card</a></div>
-      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
+      <div class="nav__item"><a class="nav__link" href="#regulars">Regulars</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
     </nav>
     <div class="nav__actions">
@@ -493,48 +501,28 @@
 </header>
 
 <main id="top">
-  <section class="bhero" aria-labelledby="hero-h">
-    <div class="wrap grid grid--middle">
-      <div class="span-6 bhero__text">
-        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>For barbershops</p>
-        <h1 id="hero-h">Keep your clients in your chair.</h1>
-        <p class="hero__lead">Clients drift to whoever's chair is open. Member Key puts your card in their phone and brings them back on schedule. We run it. You cut.</p>
+  <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/barber/barber-chair.jpg" srcset="img/barber/barber-chair@sm.jpg 960w, img/barber/barber-chair.jpg 1920w" sizes="100vw" alt="A barber in a black apron gives a client a skin fade in a leather barber chair, warm light and brass fittings behind them" width="1920" height="1280" fetchpriority="high" style="--ly-pos: 30% 50%; --ly-pos-phone: 62% 50%">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Keep your clients in your chair</h1>
+        <p class="hero__lead">Clients drift to whoever's chair is open. Member Key puts your card in their wallet and brings them back before the fade grows out. We run it. You cut.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button></div>
-        <ul class="bhero__proof"><li>No app for your clients</li><li>No login for you</li><li>Live in about a week</li></ul>
       </div>
-      <div class="span-5 start-8">
-        <figure class="gw" aria-label="Example: a Good Will Grooming Co stamp card in Apple Wallet, 5 of 8 stamps, next cut due Friday">
-          <div class="gw__card">
-            <div class="gw__top"><span class="gw__logo">Good Will<small>Grooming Co.</small></span><span class="gw__hdr"><small>Stamps</small>5 / 8</span></div>
-            <div class="gw__strip"><img src="img/barber/goodwill-strip.jpg" alt="" width="1125" height="432"><div class="gw__stamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="gift"></i></div></div>
-            <div class="gw__fields"><span><small>Member</small>Since 2026</span><span><small>Next cut</small>Due Friday</span><span><small>Reward</small>8th on us</span></div>
-            <div class="gw__code"><svg class="gw__qr" viewBox="-2 -2 29 29" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1z" fill="#0d0b08"/></svg><small>Powered by Member Key</small></div>
-          </div>
-          <figcaption>Example card for a real shop: Good Will Grooming Co.</figcaption>
-        </figure>
-      </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="section ground-inverse" id="leaks" aria-labelledby="leaks-h">
     <div class="wrap">
-      <div class="grid grid--middle leaks__head">
-        <div class="span-6 stack-5">
-          <div class="section-head">
-            <h2 id="leaks-h">Where a barber's money leaks. <span class="muted">Not on the cut. On the clients who don't come back.</span></h2>
-          </div>
-          <p class="t-lead">Every client who drifts to the shop by their office was a booking on your sheet every few weeks.</p>
-          <p>You don't lose them in one go. They miss a rebook, try someone who had an opening, and three months later they're somebody else's regular. Member Key closes each of those gaps for you, without you sending a single text.</p>
-        </div>
-        <div class="span-5 start-8">
-          <figure class="frame frame--photo leaks__photo"><img src="img/barber/goodwill-strip.jpg" alt="Barbers at Good Will Grooming Co clean their clippers at a row of black barber chairs" width="1125" height="432" loading="lazy"></figure>
-        </div>
+      <div class="section-head leaks__head">
+        <h2 id="leaks-h">Where a barber's money leaks. <span class="muted">Not on the cut. On the clients who don't come back.</span></h2>
       </div>
       <div class="leaks">
-        <article class="leak"><p class="leak__p"><b>The leak</b><s>Clients who don't rebook</s></p><h3>Rebook before they forget.</h3><p>A Book your next cut button lives on their card, and a nudge lands when their usual cut comes round. The slot's taken before the shop down the road gets a look in.</p></article>
-        <article class="leak"><p class="leak__p"><b>The leak</b><s>Walk-ins who never come back</s></p><h3>First cut, first stamps.</h3><p>They tap at the counter and leave with your card in their wallet, one or two stamps already on it. Now there's a reason to come back to you.</p></article>
-        <article class="leak"><p class="leak__p"><b>The leak</b><s>Regulars who quietly disappear</s></p><h3>"We miss you" before they're gone.</h3><p>When a regular goes past their usual gap, a win-back lands on their lock screen. A nudge at five weeks beats a lost client at five months.</p></article>
-        <article class="leak"><p class="leak__p"><b>The leak</b><s>No-shows</s></p><h3>Show up, get stamped.</h3><p>Stamps only land when they're in the chair, and booked clients get a heads-up the day before. An empty slot costs them progress too.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Clients who mean to rebook, then don't</s></p><h3>Wallet to booked in one tap.</h3><p>A Book button on the back of the card opens the booking you already use. No DM, no tag, no waiting on a reply. And a nudge lands before the fade grows out.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Paper punch cards that get lost or washed</s></p><h3>The count goes everywhere they go.</h3><p>The card lives in Apple Wallet or Google Wallet, so their stamps are always on them. Nine cuts, the tenth on you, and nothing to lose in a jeans pocket.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Regulars who quietly drift</s></p><h3>Caught at six weeks.</h3><p>If a regular goes six weeks without a cut, a win-back lands on his lock screen before he becomes somebody else's regular.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>One client who never brings a friend</s></p><h3>One chair becomes two.</h3><p>A referral stamp rewards a client when the friend he sends sits in your chair. Your best regulars turn into your best marketing.</p></article>
       </div>
     </div>
   </section>
@@ -547,13 +535,13 @@
         <h2 id="life-h">From first cut to "the usual." <span class="muted">We run every moment, on schedule.</span></h2>
       </div>
       <ol class="tl">
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><span class="tl__when">At the counter</span><h3>The tap</h3><p>One tap on the stand opens your shop's page. No app to download.</p></li>
-        <li class="tl__step is-key"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.5l2 2 4-4"/></svg></span><span class="tl__when">Before they pay</span><h3>Member</h3><p>Name, phone and birthday. Your card drops into their wallet.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="tl__when">First cut</span><h3>Welcome stamps</h3><p>They start with one or two stamps, so the card is never empty.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="tl__when">Still in the chair</span><h3>Book the next one</h3><p>Your booking link sits on the card, one tap from their next slot.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="tl__when">When it's due</span><h3>Time for a cut</h3><p>A nudge lands around their usual gap. Three messages a week at most.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="tl__when">Their birthday month</span><h3>Birthday touch</h3><p>A treat on the card, timed for a fresh cut before the big night.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="tl__when">When they go quiet</span><h3>We miss you</h3><p>Past their usual gap? A win-back goes out before they settle somewhere new.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><span class="tl__when">At the counter</span><h3>The tap</h3><p>One tap on the stand. Name, phone and birthday, and your card is in his wallet.</p></li>
+        <li class="tl__step is-key"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg></span><span class="tl__when">Every cut</span><h3>A stamp</h3><p>Nine cuts, the tenth on you. He can see the count every time he opens his wallet.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="tl__when">Before he leaves</span><h3>Book the next one</h3><p>The Book button on the back of the card opens your booking. Wallet to booked.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="tl__when">Before the fade grows out</span><h3>Rebook nudge</h3><p>A short reminder lands while the cut still looks good, not after it's gone.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="tl__when">His birthday week</span><h3>Free lineup</h3><p>A fresh lineup on the house, right when he wants to look his best.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M14 14.6c.8-.4 1.6-.6 2.5-.6 2.8 0 5 2.2 5 5"/></svg></span><span class="tl__when">When he sends a friend</span><h3>Referral stamp</h3><p>His friend sits in your chair, he gets a stamp. One chair becomes two.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="tl__when">Six weeks quiet</span><h3>Win-back</h3><p>No cut in six weeks? We reach him before the shop down the road does.</p></li>
       </ol>
       </div></div>
     </div>
@@ -566,21 +554,20 @@
         <div class="section-head">
           <h2 id="rewards-h">You cut. We keep the book full. <span class="muted">Set it once, we run it every week.</span></h2>
         </div>
-        <p>On day one we agree what your clients get and when. From then on every nudge, reminder and reward goes out on time, written in your voice, while you're behind the chair.</p>
+        <p>On day one we set up your card, your rewards and your booking link. From then on every nudge, win-back and birthday lineup goes out on time, in your shop's voice, while you're behind the chair.</p>
       </div>
       <div class="span-6 start-7">
         <div class="pnl">
           <p class="pnl__head">Your shop's program, as we run it</p>
           <ul class="pnl__list" aria-label="Retention moments switched on">
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="pnl__txt"><strong>Welcome stamps</strong><small>On their first cut</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Welcome stamps"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="pnl__txt"><strong>Rebook nudge</strong><small>When their usual cut is due</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Rebook nudge"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="pnl__txt"><strong>Appointment heads-up</strong><small>The day before they're booked</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Appointment heads-up"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="pnl__txt"><strong>Birthday touch</strong><small>Their birthday month</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Birthday touch"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="pnl__txt"><strong>We miss you</strong><small>When they pass their usual gap</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="We miss you"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="pnl__txt"><strong>Nearby alert</strong><small>When they walk past the shop</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Nearby alert"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg></span><span class="pnl__txt"><strong>Google review link</strong><small>The morning after a cut</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Google review link"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg></span><span class="pnl__txt"><strong>Stamp card</strong><small>9 cuts, the 10th free</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Stamp card"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="pnl__txt"><strong>Book button</strong><small>On the back of every card</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Book button"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="pnl__txt"><strong>Rebook nudge</strong><small>Before the fade grows out</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Rebook nudge"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="pnl__txt"><strong>Birthday lineup</strong><small>Free, in their birthday week</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Birthday lineup"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M14 14.6c.8-.4 1.6-.6 2.5-.6 2.8 0 5 2.2 5 5"/></svg></span><span class="pnl__txt"><strong>Referral stamp</strong><small>When a friend they send sits down</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Referral stamp"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="pnl__txt"><strong>Six-week win-back</strong><small>Six weeks since their last cut</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Six-week win-back"></button></li>
           </ul>
-          <p class="pnl__foot">Never more than 3 messages a week, and never on back-to-back days.</p>
+          <p class="pnl__foot">Never more than 2 messages a week, and never on back-to-back days.</p>
         </div>
       </div>
     </div>
@@ -591,53 +578,42 @@
       <div class="span-5 stack-5">
         <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>The card</p>
         <div class="section-head">
-          <h2 id="card-h">Progress they don't want to lose. <span class="muted">Your shop on the front, not ours.</span></h2>
+          <h2 id="card-h">Progress he won't walk away from. <span class="muted">Your shop on the front. Your booking on the back.</span></h2>
         </div>
-        <p>A client with five stamps on your card isn't trying the new place across town. Every cut moves them closer to a reward at your chair, and they can see it every time they open their wallet.</p>
+        <p>A client with six stamps on your card isn't trying the new place across town. Every cut moves him closer to a free one at your chair, and the count is in his wallet, not lost in last week's laundry.</p>
         <ul class="checks">
-          <li>Stamps for cuts, or points for cuts, beard work and product. You choose, we set it up</li>
+          <li>Nine cuts, the tenth on you. Simple enough to explain while you're sweeping up</li>
           <li>Joining takes a few taps: first name, last name, phone and birthday. No email, no app</li>
-          <li>Moving over from a paper punch card? We bring every stamp across</li>
+          <li>Moving over from paper punch cards? We bring every stamp across</li>
         </ul>
-        <div class="chips chips--types"><span class="chip">Stamps</span><span class="chip">Points</span><span class="chip">Membership</span></div>
       </div>
       <div class="span-6 start-7">
-        <div class="prog" aria-label="Stamp progress example: 7 of 8 stamps, one cut from a free one">
-          <p class="prog__k">One more cut and the next one's on you</p>
-          <div class="prog__row" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="gift"></i></div>
-          <div class="prog__msg">
-            <span class="prog__app"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205"></span>
-            <span class="prog__txt"><small>GOOD WILL GROOMING CO.</small><strong>7 down, 1 to go.</strong><em>Your next cut's on us. Grab a slot this week?</em></span>
+        <figure class="gw" aria-label="The Good Will Grooming Co stamp card in Apple Wallet: 6 of 9 stamps, the 10th cut free, with a Book button on the back">
+          <div class="gw__card">
+            <div class="gw__top"><span class="gw__logo">Good Will<small>Grooming Co.</small></span><span class="gw__hdr"><small>Cuts</small>6 / 9</span></div>
+            <div class="gw__strip"><img src="img/barber/goodwill-strip.jpg" alt="" width="1125" height="432"><div class="gw__stamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="gift"></i></div></div>
+            <div class="gw__fields"><span><small>Reward</small>10th cut free</span><span><small>Birthday</small>Free lineup</span><span><small>Member</small>Since 2026</span></div>
+            <div class="gw__code"><svg class="gw__qr" viewBox="-2 -2 29 29" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1z" fill="#0d0b08"/></svg><small>Powered by Member Key</small></div>
           </div>
-          <p class="prog__note">Example lock-screen message, written by us, sent from your card.</p>
-        </div>
+          <div class="gw__back" aria-hidden="true"><span>Back of card</span><b>Book your next cut</b><em>Opens your booking page</em></div>
+          <figcaption>Good Will Grooming Co. card, built on their real card master.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="reviews" aria-labelledby="reviews-h">
+  <section class="section" id="regulars" aria-labelledby="reg-h">
     <div class="wrap grid grid--middle">
-      <div class="span-5 stack-5">
-        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>Google reviews</p>
-        <div class="section-head">
-          <h2 id="reviews-h">The fresh cut is your best ad. <span class="muted">We make sure it ends up on Google.</span></h2>
-        </div>
-        <p class="t-lead lead-gold">New clients pick a barber from the map. Reviews decide who gets the call.</p>
-        <ul class="checks">
-          <li>Every client gets the same one-tap link to Google the morning after their cut. You never have to ask</li>
-          <li>A private suggestion box on your page, so you hear what clients want</li>
-          <li>Feedback earns a stamp, so speaking up is one more reason to come back</li>
-        </ul>
+      <div class="span-6">
+        <figure class="frame frame--photo reg__photo"><img src="img/barber/barber-handshake.jpg" srcset="img/barber/barber-handshake@sm.jpg 960w, img/barber/barber-handshake.jpg 1920w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A smiling barber in a black apron shakes hands with a regular client at the shop's door at golden hour" width="1920" height="1280" loading="lazy"></figure>
       </div>
-      <div class="span-6 start-7">
-        <div class="rv-card" aria-label="Example: the morning-after message with a link to leave a Google review">
-          <div class="rv-card__msg">
-            <span class="prog__app"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205"></span>
-            <span class="prog__txt"><small>GOOD WILL GROOMING CO. · 9:12 AM</small><strong>Still looking sharp?</strong><em>If you've got 30 seconds, a Google review helps us more than you know.</em></span>
-          </div>
-          <div class="rv-card__btn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>Write a review on Google</div>
-          <p class="prog__note">Every client gets the same link. No filtering.</p>
+      <div class="span-5 start-8 stack-5">
+        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>Regulars</p>
+        <div class="section-head">
+          <h2 id="reg-h">A regular is a booking every few weeks, for years. <span class="muted">Losing one costs more than a slow Tuesday.</span></h2>
         </div>
+        <p>You built that relationship one cut at a time. Member Key keeps it going between visits, so the guy you know by name keeps sitting in your chair, not the one that had an opening.</p>
+        <ul class="ticks ticks--col"><li>Messages go out from your shop, in your voice</li><li>Never more than 2 a week, never on back-to-back days</li><li>A Google review link the morning after, the same for every client</li></ul>
       </div>
     </div>
   </section>
@@ -650,9 +626,9 @@
       <div class="duo">
         <div class="tile">
           <span class="tile__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
-          <h3>Keep your booking app. We put it one tap away.</h3>
-          <p>Whatever you book with today, we add it to your card and your shop's page, so rebooking is one tap from the wallet they open every day.</p>
-          <div class="chips"><span class="chip">Book your next cut</span><span class="chip">Your barbers</span><span class="chip">Services</span><span class="chip">Products</span><span class="chip">Gift cards</span><span class="chip">Instagram</span></div>
+          <h3>Keep your booking app. We put it on the back of the card.</h3>
+          <p>Whatever you book with today, the Book button links straight to it. Clients go from wallet to booked without a DM, a tag or a phone call.</p>
+          <div class="chips"><span class="chip">Book your next cut</span><span class="chip">Your barbers</span><span class="chip">Services</span><span class="chip">Instagram</span></div>
         </div>
         <div class="tile">
           <span class="tile__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
@@ -670,9 +646,9 @@
         <h2 id="steps-h">Live in three easy steps.</h2>
       </div>
       <ol class="steps3 steps3--plain">
-        <li tabindex="0" data-step="0" class="is-on"><span class="steps3__n">01</span><h3>We build your card and page</h3><p>Your logo, your barbers, your booking link and rewards. You sign it off, we set it live.</p></li>
+        <li tabindex="0" data-step="0" class="is-on"><span class="steps3__n">01</span><h3>We build your card</h3><p>Your shop's name and look, your booking link on the back, your rewards. You sign it off, we set it live.</p></li>
         <li tabindex="0" data-step="1"><span class="steps3__n">02</span><h3>A stand goes on your counter</h3><p>Black and gold, with a tap chip and a QR code. Clients tap while they pay.</p></li>
-        <li tabindex="0" data-step="2"><span class="steps3__n">03</span><h3>Clients tap, we run the rest</h3><p>They leave as members and come back as regulars. You never log in.</p></li>
+        <li tabindex="0" data-step="2"><span class="steps3__n">03</span><h3>Clients tap, we run the rest</h3><p>They leave with your card and come back to your chair. You never log in.</p></li>
       </ol>
     </div>
   </section>
@@ -683,7 +659,7 @@
       <p class="qt__sub">One chair or ten, it's done for you.</p>
       <p class="qt__lede">A solo barber and a busy shop don't need the same program, so we don't price them the same. Tell us about your shop and we'll come back with a fair quote within one working day.</p>
       <p class="qt__eyebrow">Every program includes</p>
-      <div class="qt__marq"><div class="qt__track"><ul class="qt__list"><li>Your own branded wallet card</li><li>Stamps or points for cuts</li><li>Rebook nudges</li><li>"We miss you" win-backs</li><li>Birthday month touches</li><li>Google review requests</li><li>Up to 3 messages a week, never back to back</li><li>A counter stand</li></ul><ul class="qt__list" aria-hidden="true"><li>Your own branded wallet card</li><li>Stamps or points for cuts</li><li>Rebook nudges</li><li>"We miss you" win-backs</li><li>Birthday month touches</li><li>Google review requests</li><li>Up to 3 messages a week, never back to back</li><li>A counter stand</li></ul></div></div>
+      <div class="qt__marq"><div class="qt__track"><ul class="qt__list"><li>Your own wallet card</li><li>9 cuts, the 10th free</li><li>A Book button on the back</li><li>Rebook nudges</li><li>Six-week win-backs</li><li>Birthday week lineups</li><li>Referral stamps</li><li>A counter stand</li></ul><ul class="qt__list" aria-hidden="true"><li>Your own wallet card</li><li>9 cuts, the 10th free</li><li>A Book button on the back</li><li>Rebook nudges</li><li>Six-week win-backs</li><li>Birthday week lineups</li><li>Referral stamps</li><li>A counter stand</li></ul></div></div>
       <button class="btn btn--primary qt__btn" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button>
       <p class="qt__note">We set it up and we run it. You never log in.</p>
     </div>
@@ -755,8 +731,8 @@
       <div class="faq-fold">
         <details class="faq__q"><summary>Do I have to log in or learn a new system?</summary><p>No. Member Key is done for you. We run the card, the nudges and the rewards, and send you a short brief each week.</p></details>
         <details class="faq__q"><summary>Do my clients need an app?</summary><p>No. The card saves to Apple Wallet or Google Wallet in one tap and updates on its own.</p></details>
-        <details class="faq__q"><summary>Do I have to change my booking app?</summary><p>No. We link the one you already use from your card and your page, so rebooking is one tap away.</p></details>
-        <details class="faq__q"><summary>Won't my clients get spammed?</summary><p>Never. Three messages a week at most, and never on back-to-back days.</p></details>
+        <details class="faq__q"><summary>Do I have to change my booking app?</summary><p>No. The Book button on the back of the card links to the booking you already use.</p></details>
+        <details class="faq__q"><summary>Won't my clients get spammed?</summary><p>Never. Two messages a week at most, and never on back-to-back days.</p></details>
         <details class="faq__q"><summary>What do you collect from clients?</summary><p>First name, last name, phone number and birthday. That's it. No email.</p></details>
         <details class="faq__q"><summary>I rent a chair. Does this work for me?</summary><p>Yes. The card can carry your name and your booking link, so your clients come back to your chair wherever you cut.</p></details>
         <details class="faq__q"><summary>I already use paper punch cards. Can I switch?</summary><p>Yes. Send us what you have and we move everyone across, stamps included.</p></details>
@@ -772,7 +748,7 @@
       <div class="demo__band">
         <img class="demo__mark" src="img/brand/member-key-monogram.png" alt="" width="212" height="205">
         <h2 id="close-h" class="demo__h">Your clients. Your chair. Every time.</h2>
-        <p class="demo__sub">Stamps. Points. Rebook nudges. Win-backs. Birthdays. Google reviews.</p>
+        <p class="demo__sub">Stamps. Book button. Rebook nudges. Win-backs. Birthday lineups. Referrals.</p>
         <button class="btn demo__btn" type="button" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo</button>
         <p class="demo__note">We'll show you a live card on your own phone, at your shop.</p>
       </div>
@@ -784,7 +760,7 @@
           <p class="footer__lede">Done-for-you retention for barbershops. Charlotte, NC. Also for <a href="https://memberkey.online/">bars, lounges and restaurants</a>.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Program</h3><ul><li><a href="#leaks">The leaks</a></li><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#rewards">Autopilot</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Clients</h3><ul><li><a href="#card">The card</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#steps">Getting live</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Clients</h3><ul><li><a href="#card">The card</a></li><li><a href="#regulars">Regulars</a></li><li><a href="#steps">Getting live</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://memberkey.online/">memberkey.online</a></li></ul></div>
       </div>
       <div class="footer__legal">
