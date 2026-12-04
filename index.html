@@ -440,6 +440,21 @@
   .footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 18px; }
   .footer__area { margin-top: 10px; font-size: 13px; opacity: .8; max-width: 52ch; }
 </style>
+<style>
+  /* edition switcher (first nav item) */
+  .ed-switch { color: var(--p-accent, #c9a55a); }
+  .ed-switch__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent, #c9a55a); box-shadow: 0 0 10px rgba(201,165,90,.7); flex: none; }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .ed-list a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--p-accent, #c9a55a) 22%, transparent); transition: border-color .2s, background-color .2s; }
+  .ed-list a:hover, .ed-list a:focus-visible { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 8%, transparent); }
+  .ed-list a[aria-current="page"] { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 12%, transparent); }
+  .ed-list__n { font-family: var(--font-display); font-size: 21px; line-height: 1.1; color: var(--ink); }
+  .ed-list a[aria-current="page"] .ed-list__n::after { content: " \00b7  you're here"; font-family: var(--font-text); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--p-accent, #c9a55a); }
+  .ed-list__l { font-size: 13px; color: var(--muted); }
+  .ed-menu .t-label { color: var(--muted); margin: 0 0 14px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__item--ed ~ .nav__item:nth-last-child(-n+3) { display: none; } }
+  @media (max-width: 1023px) { .ed-list { grid-template-columns: minmax(0,1fr); gap: 6px; } .ed-list a { padding: 12px 14px; } .ed-list__n { font-size: 18px; } }
+</style>
 </head>
 <body>
 <!-- type: service (site-kind other)
@@ -454,6 +469,15 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top" aria-label="Member Key home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
     <nav class="nav__links" aria-label="Main">
+      <div class="nav__item nav__item--ed">
+        <a class="nav__link ed-switch" href="/" aria-label="Edition: Lounge. Switch edition"><span class="ed-switch__dot" aria-hidden="true"></span>Lounge <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu ed-menu">
+          <div class="wrap">
+            <p class="t-label">Member Key editions</p>
+            <ul class="ed-list"><li><a href="/" aria-current="page"><span class="ed-list__n">Lounge</span><span class="ed-list__l">Bars, lounges and restaurants</span></a></li><li><a href="/barbershop/"><span class="ed-list__n">Barber</span><span class="ed-list__l">Keep clients in your chair</span></a></li><li><a href="/salon/"><span class="ed-list__n">Salon</span><span class="ed-list__l">Every client back on the books</span></a></li><li><a href="/church/"><span class="ed-list__n">Church</span><span class="ed-list__l">Help every guest find their way back</span></a></li><li><a href="/cigars/"><span class="ed-list__n">Cigar Lounge</span><span class="ed-list__l">Walk-ins into locker members</span></a></li><li><a href="/hookah/"><span class="ed-list__n">Hookah Lounge</span><span class="ed-list__l">Full couches, midweek too</span></a></li><li><a href="/solopreneur/"><span class="ed-list__n">Solopreneur</span><span class="ed-list__l">A client book that never goes quiet</span></a></li><li><a href="/influencer/"><span class="ed-list__n">Influencer</span><span class="ed-list__l">Followers into members you own</span></a></li></ul>
+          </div>
+        </div>
+      </div>
       <div class="nav__item">
         <a class="nav__link" href="#lifecycle">How it works <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
@@ -838,7 +862,7 @@
           <p class="footer__area">Serving Charlotte and the metro: Concord, Gastonia, Huntersville, Matthews, Mint Hill, Pineville, Cornelius, Mooresville, Kannapolis, Belmont, Fort Mill and Rock Hill.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Program</h3><ul><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#rewards">Rewards</a></li><li><a href="#campaigns">Campaigns</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Who it's for</h3><ul><li><a href="/restaurants/">Restaurants</a></li><li><a href="/bars/">Bars</a></li><li><a href="/lounges/">Lounges</a></li><li><a href="/barbershop/">Barbershops</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who it's for</h3><ul><li><a href="/restaurants/">Restaurants</a></li><li><a href="/bars/">Bars</a></li><li><a href="/lounges/">Lounges</a></li><li><a href="/barbershop/">Barbershops</a></li><li><a href="/salon/">Salons</a></li><li><a href="/church/">Churches</a></li><li><a href="/cigars/">Cigar lounges</a></li><li><a href="/hookah/">Hookah lounges</a></li><li><a href="/solopreneur/">Solopreneurs</a></li><li><a href="/influencer/">Influencers</a></li></ul></div>
         <div class="span-2 footer__col" hidden><h3>Guests</h3><ul><li><a href="#card">The card</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#steps">Getting live</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       </div>

@@ -10,4 +10,10 @@ What it includes: a branded membership, stamps or points card in Apple Wallet an
 - [Bars](https://memberkey.online/bars/): loyalty and membership programs for Charlotte bars
 - [Lounges](https://memberkey.online/lounges/): membership and rewards programs for Charlotte lounges
 - [Barbershops](https://memberkey.online/barbershop/): 10-cut wallet stamp card, review requests and book reminders for Charlotte barbershops
+- [Salons](https://memberkey.online/salon/): done-for-you salon loyalty: rebook reminders timed to each service, reviews, referrals, birthday treats
+- [Churches](https://memberkey.online/church/): church guest follow-up and member engagement: welcome card, first-visit thank-you, group and event check-ins, care list for those who have been missed
+- [Cigar lounges](https://memberkey.online/cigars/): cigar lounge membership: tiers, points, event nights, locker renewals, birthday cigar
+- [Hookah lounges](https://memberkey.online/hookah/): hookah lounge loyalty: stamp per session, bring-the-group bonus, midweek campaigns, birthday hookah
+- [Solopreneurs](https://memberkey.online/solopreneur/): client loyalty for one-person businesses: rebooking, referrals, reviews, birthday treats
+- [Influencers](https://memberkey.online/influencer/): fan memberships for creators: early access to drops, tiers, meetup check-ins, an owned member list
 - [Privacy policy](https://memberkey.online/privacy/)
