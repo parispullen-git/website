@@ -1,0 +1,13 @@
+# Member Key
+
+> Member Key runs done-for-you loyalty, membership and rewards programs for restaurants, bars, lounges and barbershops in Charlotte, North Carolina and the Charlotte metro (Concord, Gastonia, Huntersville, Matthews, Mint Hill, Pineville, Cornelius, Mooresville, Kannapolis, Belmont, Fort Mill SC, Rock Hill SC). The venue never logs in: Member Key sets up and runs the program.
+
+What it includes: a branded membership, stamps or points card in Apple Wallet and Google Wallet; guests join by tapping a table stand; automated member messages (welcome, milestones, birthday reward, return reminders, win-backs), never more than 3 a week; one-tap Google review requests for every member plus a private suggestion box; campaigns for quiet nights and events; Nearby alerts when a member walks past. Members give first name, last name, phone and birthday, no email. Pricing is by quote.
+
+## Pages
+- [Home](https://memberkey.online/): overview of the done-for-you loyalty program
+- [Restaurants](https://memberkey.online/restaurants/): loyalty and rewards programs for Charlotte restaurants
+- [Bars](https://memberkey.online/bars/): loyalty and membership programs for Charlotte bars
+- [Lounges](https://memberkey.online/lounges/): membership and rewards programs for Charlotte lounges
+- [Barbershops](https://memberkey.online/barbershop/): 10-cut wallet stamp card, review requests and book reminders for Charlotte barbershops
+- [Privacy policy](https://memberkey.online/privacy/)

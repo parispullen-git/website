@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-<script>if(location.protocol==="http:"&&/memberkey\.online$/.test(location.hostname))location.replace("https://memberkey.online"+location.pathname+location.search+location.hash);</script>
+<script>if(location.protocol==="http:"&&/(^|\.)memberkey\.online$/.test(location.hostname))location.replace("https://"+location.hostname+location.pathname+location.search+location.hash);</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Member Key: done-for-you loyalty for bars and restaurants</title>
-<meta name="description" content="We run your loyalty program for you. Guests tap a stand at the table, the card lands in Apple or Google Wallet, and we send the rewards that bring them back.">
+<title>Loyalty, Membership &amp; Rewards Programs in Charlotte, NC | Member Key</title>
+<meta name="description" content="Done-for-you loyalty, membership and rewards programs for Charlotte restaurants, bars and lounges. Wallet cards, automated messages and Google reviews, run for you.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Member Key: done-for-you loyalty for bars and restaurants">
+<meta property="og:title" content="Member Key: loyalty and rewards programs, run for Charlotte venues">
+<meta property="og:site_name" content="Member Key">
+<meta property="og:locale" content="en_US">
 <meta property="og:description" content="One tap at the table. A members card in their wallet. We run the rest.">
 <link rel="canonical" href="https://memberkey.online/">
 <meta property="og:url" content="https://memberkey.online/">
@@ -16,6 +18,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://memberkey.online/#business","name":"Member Key","url":"https://memberkey.online/","logo":"https://memberkey.online/img/brand/member-key-monogram.png","image":"https://memberkey.online/img/share.jpg","description":"Done-for-you loyalty, membership and rewards programs for restaurants, bars, lounges and barbershops in Charlotte, NC and the Charlotte metro. Wallet cards, automated member messages, Google review requests and campaigns, run for the venue.","address":{"@type":"PostalAddress","addressLocality":"Charlotte","addressRegion":"NC","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Charlotte","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Concord","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Gastonia","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Huntersville","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Matthews","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Mint Hill","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Pineville","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Cornelius","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Mooresville","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Kannapolis","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Belmont","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Fort Mill","containedInPlace":{"@type":"State","name":"South Carolina"}},{"@type":"City","name":"Rock Hill","containedInPlace":{"@type":"State","name":"South Carolina"}}],"priceRange":"Quote on request","knowsAbout":["loyalty programs","membership programs","rewards programs","customer retention","Apple Wallet and Google Wallet cards","marketing automation","Google reviews","local marketing for restaurants and bars"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Member Key services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Loyalty program management","description":"We design and run a points, stamps or membership card program for the venue."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Membership programs","description":"Membership and tier cards that live in Apple Wallet and Google Wallet."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Rewards programs","description":"Rewards members can see and earn on every visit, run on schedule."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Marketing automation","description":"Automated member messages: welcome, milestones, birthday, return reminders and win-backs."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google review requests","description":"Every member gets the same one-tap link to leave a Google review."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Done-for-you campaigns","description":"Campaigns for quiet nights and events, written and sent for the venue."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nearby alerts","description":"A lock-screen alert when a member walks past the venue."}}]}},{"@type":"WebSite","@id":"https://memberkey.online/#site","name":"Member Key","url":"https://memberkey.online/","publisher":{"@id":"https://memberkey.online/#business"}}]}</script>
+
 <link rel="icon" href="img/brand/favicon.png" type="image/png">
 <meta name="theme-color" content="#0d0b08">
 <meta name="site-kind" content="other">
@@ -431,6 +435,10 @@
     .qd__main { padding: 18px 8px 8px; }
   }
   @media (prefers-reduced-motion: reduce) { .qd[open], .qd[open]::backdrop { animation: none; } }
+  .qd__legal { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--p-muted, #b3a58a); } .qd__legal a { color: inherit; text-decoration: underline; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 18px; }
+  .footer__area { margin-top: 10px; font-size: 13px; opacity: .8; max-width: 52ch; }
 </style>
 </head>
 <body>
@@ -743,7 +751,7 @@
         <div class="qd__form-wrap">
           <h2 id="qd-h" class="qd__h">Tell us about your business</h2>
           <p class="qd__p">Leave your details and we'll come back with a fair quote within one working day.</p>
-          <form class="form qd__form" data-endpoint="" novalidate>
+          <form class="form qd__form" data-leads="https://os.memberkey.site/lead.php" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
             <div class="field field--full"><label class="sr-only" for="q-name">Your name</label>
               <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="q-name-err">
               <p class="field__error" id="q-name-err" hidden>Write the name we should ask for.</p></div>
@@ -757,6 +765,7 @@
               <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone number (optional)"></div>
             <div class="btn-row"><button class="btn btn--primary qd__submit" type="submit">Get a quote</button></div>
             <p class="form__status" role="status" data-form-status></p>
+            <p class="qd__legal">By sending this you agree to our <a href="/terms/">terms</a>. We use your details only to reply about Member Key. See our <a href="/privacy/">privacy policy</a>.</p>
           </form>
         </div>
         <div class="qd__done" hidden>
@@ -803,6 +812,7 @@
         <details class="faq__q"><summary>Whose brand is on the card?</summary><p>Yours. Your logo, your photograph and your colours. Guests only ever see your venue.</p></details>
         <details class="faq__q"><summary>How fast can we go live?</summary><p>Once your card and rewards are signed off, the stands go on your tables and guests can join the same night.</p></details>
         <details class="faq__q"><summary>I already have a loyalty card. Can I switch?</summary><p>Yes. Send us your member list and we move everyone across, stamps included.</p></details>
+        <details class="faq__q"><summary>Do you work outside Charlotte?</summary><p>Yes. We're based in Charlotte and run programs across the metro, including Concord, Gastonia, Huntersville, Matthews, Mint Hill, Pineville, Cornelius, Mooresville, Kannapolis, Belmont, Fort Mill and Rock Hill.</p></details>
         <details class="faq__q"><summary>What does it cost?</summary><p>Every venue gets its own quote. Tell us about your business and we'll come back with a fair price within one working day.</p></details>
       </div>
     </div>
@@ -824,14 +834,16 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top" aria-label="Member Key home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
-          <p class="footer__lede">Done-for-you loyalty for bars, lounges and restaurants. Charlotte, NC.</p>
+          <p class="footer__lede">Done-for-you loyalty, membership and rewards programs for restaurants, bars, lounges and barbershops. Charlotte, NC.</p>
+          <p class="footer__area">Serving Charlotte and the metro: Concord, Gastonia, Huntersville, Matthews, Mint Hill, Pineville, Cornelius, Mooresville, Kannapolis, Belmont, Fort Mill and Rock Hill.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Program</h3><ul><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#rewards">Rewards</a></li><li><a href="#campaigns">Campaigns</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Guests</h3><ul><li><a href="#card">The card</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#steps">Getting live</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who it's for</h3><ul><li><a href="/restaurants/">Restaurants</a></li><li><a href="/bars/">Bars</a></li><li><a href="/lounges/">Lounges</a></li><li><a href="/barbershop/">Barbershops</a></li></ul></div>
+        <div class="span-2 footer__col" hidden><h3>Guests</h3><ul><li><a href="#card">The card</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#steps">Getting live</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Member Key</span>
+        <span>&copy; 2026 Member Key</span><span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
       </div>
     </div>
   </div>
@@ -871,7 +883,7 @@ function open(e){if(e)e.preventDefault();w.hidden=false;ok.hidden=true;if(d.show
 document.querySelectorAll('[data-quote-open], a[href="#quote"]').forEach(function(b){if(b.closest('.footer'))return;if(b.matches('a'))return;b.addEventListener('click',open);});
 d.querySelectorAll('[data-quote-close]').forEach(function(b){b.addEventListener('click',function(){d.close();});});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
-f.addEventListener('submit',function(e){if(e.defaultPrevented)return;e.preventDefault();f.reset();w.hidden=true;ok.hidden=false;ok.querySelector('button').focus();});
+f.addEventListener('submit',function(e){if(e.defaultPrevented)return;e.preventDefault();var st=f.querySelector('[data-form-status]'),b=f.querySelector('[type=submit]'),url=f.getAttribute('data-leads');var data={type:'quote',page:location.href};new FormData(f).forEach(function(v,k){data[k]=v;});if(b)b.disabled=true;if(st)st.textContent='Sending';fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j.ok)throw 0;f.reset();if(st)st.textContent='';w.hidden=true;ok.hidden=false;ok.querySelector('button').focus();}).catch(function(){if(st)st.textContent="That didn't send. Your details are still here, so try again in a minute.";}).finally(function(){if(b)b.disabled=false;});});
 if(location.hash==='#get-a-quote')open();})();
 </script>
 <script>
