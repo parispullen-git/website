@@ -107,6 +107,7 @@
   .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .screens img { width: 100%; height: auto; border-radius: 28px; border: 1px solid rgba(201,165,90,.55); background: #000; box-shadow: 0 24px 48px -28px rgba(13,11,8,.55); }
   .screens img + img { margin-top: 48px; }
+  .screens > img { align-self: start; }
   .brandframe { background: #0d0b08; display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 8%; }
   .brandframe img { width: 100%; height: auto; }
   .slot__tag { max-width: min(28ch, calc(100% - 48px)); }
@@ -320,6 +321,25 @@
   .ncar__nav button:disabled { opacity: .35; pointer-events: none; }
   @media (max-width: 639px) { .ncar { margin-top: 48px; } .ncar__slide { flex-basis: 86vw; } .ncar__slide img { border-radius: 16px; } .ncar__track { gap: 12px; } }
   @media (prefers-reduced-motion: reduce) { .ncar__slide img { transition: none; } }
+  .js { position: relative; aspect-ratio: 393 / 852; border-radius: 28px; overflow: hidden; border: 1px solid rgba(201,165,90,.55); background: #000; box-shadow: 0 24px 48px -28px rgba(13,11,8,.55); margin-top: 48px; container-type: inline-size; }
+  .js__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .js__dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .5s ease; }
+  .js.is-up .js__dim { opacity: 1; }
+  .js__sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 69%; background: #f6f4f1; border-radius: 7cqw 7cqw 0 0; padding: 3cqw 0 0; transform: translateY(102%); transition: transform .65s cubic-bezier(.2,.9,.25,1); display: flex; flex-direction: column; align-items: center; color: #111; }
+  .js.is-up .js__sheet { transform: none; }
+  .js__grab { width: 21cqw; height: 1.4cqw; border-radius: 1cqw; background: #cfcac2; }
+  .js__x { position: absolute; right: 5.5cqw; top: 6.5cqw; width: 11cqw; height: 11cqw; border-radius: 50%; background: #e7e3dd; display: grid; place-items: center; font-size: 7cqw; line-height: 1; color: #222; }
+  .js__h { align-self: flex-start; margin: 4cqw 0 0 5.5cqw; font: 700 8.2cqw/1.05 var(--font-display); max-width: 60%; letter-spacing: -.01em; }
+  .js__p { margin: 3cqw 7cqw 0; font-size: 3.6cqw; line-height: 1.45; text-align: center; color: #555; }
+  .js__track { position: relative; width: 100%; flex: 1; margin-top: 3cqw; }
+  .js__slide { position: absolute; top: 0; bottom: 0; left: 50%; width: 40cqw; margin-left: -20cqw; display: grid; place-items: center; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease; transform: translateX(var(--tx, 0)) scale(var(--sc, 1)); opacity: var(--op, 1); }
+  .js__slide img { width: 100%; height: auto; filter: drop-shadow(0 2.4cqw 3cqw rgba(0,0,0,.28)); }
+  .js__dots { display: flex; gap: 1.6cqw; margin: 2cqw 0; }
+  .js__dots i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #d8d2c8; transition: background .3s, width .3s; }
+  .js__dots i.on { background: #b08a3e; width: 5cqw; border-radius: 1cqw; }
+  .js__btn { width: calc(100% - 11cqw); margin: 0 0 6cqw; padding: 4.2cqw 0; border-radius: 4cqw; text-align: center; font: 700 4.6cqw/1 var(--font-display); color: #111; background: linear-gradient(100deg, #b8924a, #e6cf95 45%, #c39a52); box-shadow: 0 1.5cqw 3cqw -1.5cqw rgba(0,0,0,.35); }
+  .js__btn b { font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .js__sheet, .js__slide, .js__dim { transition: none; } }
   .steps-photo .frame { width: 100%; position: relative; }
   .steps-photo .slot::before { position: absolute; inset: 14px; width: auto; height: auto; }
   .steps-photo .slot__tag { position: absolute; }
@@ -474,7 +494,18 @@
       <div class="span-6 start-7">
         <div class="screens">
           <img src="img/photo/portal-home.jpg" alt="The Member Key member page on a phone: start earning rewards, view menu, book a reservation, this week, leave a review, suggestion box" width="393" height="852" loading="lazy">
-          <img src="img/photo/portal-join-sheet.jpg" alt="The join sheet on a phone: pick the Member, Points or Stamp card and add it to Apple Wallet or Google Wallet" width="393" height="852" loading="lazy">
+          <div class="js" role="img" aria-label="The Start earning rewards sheet pops up on the members page and swipes through the Member, Points and Stamp cards">
+            <img class="js__bg" src="img/photo/portal-home.jpg" alt="" width="393" height="852" loading="lazy">
+            <div class="js__dim"></div>
+            <div class="js__sheet">
+              <span class="js__grab"></span><span class="js__x">&times;</span>
+              <p class="js__h">Start earning rewards</p>
+              <p class="js__p">Pick your card and add it to Apple Wallet or Google Wallet in a few taps.</p>
+              <div class="js__track"><div class="js__slide is-on" data-name="Member"><img src="img/cards/mk-wallet-lounge.png" alt="Member Lounge membership card: status Active, member since 2026" width="1164" height="1680" loading="lazy"></div><div class="js__slide" data-name="Points"><img src="img/cards/mk-wallet-points.png" alt="Member Points card: balance 60, 125 points till the next reward" width="1164" height="1680" loading="lazy"></div><div class="js__slide" data-name="Stamp"><img src="img/cards/mk-wallet-cigars-stamps.png" alt="Member Cigars stamp card: 3 stamps collected, 7 until the reward" width="1164" height="1680" loading="lazy"></div></div>
+              <div class="js__dots"><i class="on"></i><i></i><i></i></div>
+              <div class="js__btn">Get the <b>Member</b> card</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -894,6 +925,15 @@ function stop(){clearInterval(timer);timer=null}
 ['pointerdown','wheel','touchstart'].forEach(function(ev){t.addEventListener(ev,stop,{passive:true})});
 if(!rm&&'IntersectionObserver'in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!timer&&timer!==0){timer=setInterval(function(){go(cur>=sl.length-1?0:cur+1)},4500)}else if(!x.isIntersecting&&timer){clearInterval(timer);timer=null}})},{threshold:.4}).observe(c);}
 set(0);})();
+</script>
+<script>
+(function(){var el=document.querySelector('.js');if(!el)return;var sl=[].slice.call(el.querySelectorAll('.js__slide')),dots=[].slice.call(el.querySelectorAll('.js__dots i')),nm=el.querySelector('.js__btn b'),k=0,timer=null,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){var d=j-k;if(d>1)d-=sl.length;if(d<-1)d+=sl.length;s.style.setProperty('--tx',(d*112)+'%');s.style.setProperty('--sc',d===0?1:.82);s.style.setProperty('--op',d===0?1:.55);s.style.zIndex=d===0?2:1;});dots.forEach(function(o,j){o.classList.toggle('on',j===k)});nm.textContent=sl[k].dataset.name;}
+show(0);if(rm){el.classList.add('is-up');return;}
+var step=0;function tick(){step++;if(step===1){el.classList.add('is-up');}else if(step<=3){show(step-1);}else if(step===4){el.classList.remove('is-up');}else{step=0;show(0);}}
+function start(){if(!timer){timer=setInterval(tick,1900);}}function stop(){clearInterval(timer);timer=null;}
+var sx=null;el.addEventListener('pointerdown',function(e){sx=e.clientX;});el.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>25){stop();el.classList.add('is-up');show(k+(dx<0?1:-1));setTimeout(start,5000);}});
+new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.35}).observe(el);})();
 </script>
 </body>
 </html>
