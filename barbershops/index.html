@@ -233,7 +233,7 @@
   html.mk-rv .rv-img.in { clip-path: inset(0 0 0 0 round 22px); }
   @media (min-width: 768px) {
     html.mk-pin .life-track { height: 360vh; }
-    html.mk-pin .life-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    html.mk-pin .life-pin { position: sticky; top: clamp(96px, calc(50vh - 250px), 28vh); }
     html.mk-pin .tl::after { transition: width .25s linear; }
     html.mk-pin #lifecycle .life-dash { display: flex; }
   }
