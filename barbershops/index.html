@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<script>if(location.protocol==="http:"&&/barbershops\.memberkey\.online$/.test(location.hostname))location.replace("https://barbershops.memberkey.online"+location.pathname+location.search+location.hash);</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Member Key for barbershops: keep your clients in your chair</title>
+<meta name="description" content="Done-for-you retention for barbers. Your card in every client's phone, rebook nudges, win-backs, stamps they won't want to lose and Google reviews. We run it. You cut.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Member Key for barbershops: keep your clients in your chair">
+<meta property="og:description" content="Clients drift to whoever's chair is open. We bring them back to yours.">
+<link rel="canonical" href="https://barbershops.memberkey.online/">
+<meta property="og:url" content="https://barbershops.memberkey.online/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/brand/favicon.png" type="image/png">
+<meta name="theme-color" content="#0d0b08">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0d0b08; --p-surface: #1a1611; --p-ink: #f3ead8; --p-muted: #b3a58a;
+  --p-accent: #c9a55a; --p-accent-ink: #0d0b08; --p-action: #c9a55a; --p-action-ink: #0d0b08;
+  --p-inv-bg: #f3ead8; --p-inv-surface: #e0d8c7; --p-inv-ink: #0d0b08; --p-inv-muted: #59554d;
+  --p-inv-accent: #0d0b08; --p-inv-accent-ink: #f3ead8; --p-inv-action: #0d0b08; --p-inv-action-ink: #f3ead8;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+.trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
+    .trio img { width:100%; height:auto; border-radius:18px; box-shadow:0 0 0 1px rgba(201,165,90,.45), 0 24px 48px -24px rgba(0,0,0,.8); }
+    .trio img:nth-child(2) { margin-top:40px; }
+    .trio img:nth-child(3) { margin-top:80px; }
+    @media (max-width: 1023px) { .trio { margin-top:24px; } }
+    @media (max-width: 640px) { .trio { gap:10px; } .trio img:nth-child(2){margin-top:20px;} .trio img:nth-child(3){margin-top:40px;} }
+    .walk { margin:0 auto; max-width:320px; }
+    .walk video { display:block; width:100%; height:auto; border-radius:32px; border:1px solid rgba(201,165,90,.55); background:#000; box-shadow:0 30px 60px -30px rgba(0,0,0,.9); }
+    .walk figcaption { margin-top:14px; text-align:center; font-size:14px; color:#b3a58a; }
+    @media (max-width: 1023px) { .walk { margin-top:32px; max-width:280px; } }
+    .trio--wallet img { border-radius:0; box-shadow:none; filter:drop-shadow(0 18px 28px rgba(13,11,8,.35)); }
+    .wstack { position:relative; width:min(65%, 299px); margin:0 auto; aspect-ratio:1164 / 2120; }
+    .wcard { position:absolute; left:0; right:0; padding:0; border:0; background:none; cursor:pointer; transition:top .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
+    .wcard img { display:block; width:100%; height:auto; filter:drop-shadow(0 -6px 14px rgba(13,11,8,.28)) drop-shadow(0 18px 30px rgba(13,11,8,.25)); }
+    .wcard[data-pos="0"] { top:0; z-index:1; }
+    .wcard[data-pos="1"] { top:10.4%; z-index:2; }
+    .wcard[data-pos="2"] { top:20.8%; z-index:3; cursor:default; }
+    .wcard:hover:not([data-pos="2"]) { transform:translateY(-10px); }
+    .wcard:focus-visible { outline:2px solid #c9a55a; outline-offset:4px; border-radius:24px; }
+    @media (max-width: 1023px) { .wstack { margin-top:32px; } }
+    @media (prefers-reduced-motion: reduce) { .wcard { transition:none; } }
+  </style>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<style>
+  /* the brand mark in the bar and the footer */
+  .nav__logo img { height: 34px; width: auto; }
+  .footer .nav__logo img { height: 44px; }
+  /* image slots: Foxx's approved photographs replace each one (slot letter in data-slot) */
+  .slot { position: relative; background: radial-gradient(120% 90% at 70% 30%, #2a2116 0%, #120f0b 60%, #0d0b08 100%); display: grid; place-items: center; overflow: hidden; }
+  .slot::before { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, #c9a55a 38%, transparent); border-radius: inherit; pointer-events: none; }
+  .slot img.slot__mark { width: clamp(72px, 12%, 140px); opacity: .55; position: static; }
+  .hero--photo .slot.hero__bg { position: absolute; inset: 0; border-radius: 0; }
+  .hero--photo .slot.hero__bg::before { inset: 24px; }
+  .slot__tag { position: absolute; right: 24px; bottom: 22px; font: 500 12px/1.3 var(--font-text); color: #c9a55a; max-width: 28ch; text-align: right; opacity: .85; }
+  /* wallet passes: built from each venue's real pass master */
+  .passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5, 24px); }
+  .pass { border-radius: 18px; background: #050403; color: #f3ead8; overflow: hidden; border: 1px solid #2b241a; display: grid; }
+  .pass__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; min-height: 64px; }
+  .pass__top img { height: 34px; width: auto; max-width: 60%; object-fit: contain; object-position: left center; }
+  .pass__label { font: 500 11px/1.3 var(--font-text); color: #c9a55a; text-transform: uppercase; letter-spacing: .04em; text-align: right; white-space: nowrap; }
+  .pass__val { font: 500 15px/1.2 var(--font-text); text-align: right; }
+  .pass__strip { aspect-ratio: 1125 / 432; background: center / cover no-repeat; }
+  .pass__strip--logo { background: #050403; display: grid; place-items: center; }
+  .pass__strip--logo img { width: 62%; }
+  .pass__row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px 16px; }
+  .stamps { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 16px; }
+  .stamps i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #c9a55a; }
+  .stamps i.on { background: #c9a55a; }
+  /* lifecycle: eight moments on a gold line */
+  .life { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; counter-reset: m; }
+  .life li { border-top: 1px solid color-mix(in srgb, var(--p-accent) 55%, transparent); padding-top: 18px; counter-increment: m; }
+  .life li::before { content: counter(m, decimal-leading-zero); display: block; font: 400 15px/1 var(--font-display); color: var(--p-accent); margin-bottom: 14px; }
+  .life h3 { margin: 0 0 8px; }
+  /* hero words straight on the photograph: a soft shade on the left keeps them legible */
+  .hero--photo[data-box="none"] { isolation: isolate; }
+  .hero__shade { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,6,4,.88) 0%, rgba(8,6,4,.72) 26%, rgba(8,6,4,.3) 38%, rgba(8,6,4,0) 47%); }
+  .hero--photo[data-box="none"] .wrap { position: relative; z-index: 1; }
+  .hero--photo[data-box="none"] .hero__text { max-width: 440px; }
+  .hero--photo[data-box="none"] h1, .hero--photo[data-box="none"] .hero__lead { color: #f3ead8; text-shadow: 0 1px 18px rgba(0,0,0,.55); }
+  @media (max-width: 1023px) { .hero__shade { display: none; } }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .screens img { width: 100%; height: auto; border-radius: 28px; border: 1px solid rgba(201,165,90,.55); background: #000; box-shadow: 0 24px 48px -28px rgba(13,11,8,.55); }
+  .screens img + img { margin-top: 48px; }
+  .brandframe { background: #0d0b08; display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 8%; }
+  .brandframe img { width: 100%; height: auto; }
+  .slot__tag { max-width: min(28ch, calc(100% - 48px)); }
+  .hero .slot__tag { right: auto; left: 50%; transform: translateX(-50%); text-align: center; bottom: 28px; }
+  @media (max-width: 1023px) { .life { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .life, .passes { grid-template-columns: minmax(0, 1fr); } .slot__tag { left: 24px; right: 24px; text-align: left; } }
+  /* ---- Candour-informed blocks, in our palette ---- */
+  :root { --gold: #c9a55a; } .ground-inverse { --gold: #8a6628; }
+  .ic { width: 22px; height: 22px; flex: none; }
+  .ic--sm { width: 16px; height: 16px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 600 12px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .eyebrow .ic { width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 16%, transparent); box-sizing: border-box; }
+  /* timeline */
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 20px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 8%; right: 8%; top: 28px; height: 1px; background: color-mix(in srgb, var(--gold) 45%, transparent); }
+  .tl__step { position: relative; text-align: center; display: grid; justify-items: center; align-content: start; }
+  .tl__dot { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1.5px solid var(--gold); color: var(--gold); position: relative; z-index: 1; }
+  .tl__step.is-key .tl__dot { background: var(--gold); color: #0d0b08; box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 18%, transparent); }
+  .tl__when { margin-top: 18px; font: 600 11px/1.2 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .tl__step.is-key .tl__when { background: var(--gold); color: #0d0b08; padding: 5px 9px; border-radius: 999px; margin-top: 16px; }
+  .tl h3 { margin: 10px 0 6px; font-size: 22px; }
+  .tl p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 22ch; }
+  @media (max-width: 1023px) {
+    .tl { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .tl::before { left: 27px; right: auto; top: 28px; bottom: 28px; width: 1px; height: auto; }
+    .tl__step { grid-template-columns: 56px 1fr; column-gap: 20px; text-align: left; justify-items: start; padding-bottom: 28px; }
+    .tl__dot { grid-row: span 3; }
+    .tl__when, .tl__step.is-key .tl__when { margin-top: 4px; }
+    .tl p { max-width: none; }
+  }
+  /* panels */
+  .pnl { background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent); border-radius: 20px; padding: 22px; box-shadow: 0 30px 60px -40px rgba(0,0,0,.8); }
+  .pnl__head { margin: 0 0 8px; font: 600 12px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .pnl__list { list-style: none; margin: 0; padding: 0; }
+  .pnl__list li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .pnl__list li:last-child { border-bottom: 0; }
+  .pnl__ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); flex: none; }
+  .pnl__ic .ic { width: 19px; height: 19px; }
+  .pnl__txt { flex: 1; display: grid; gap: 2px; }
+  .pnl__txt strong { font-weight: 600; font-size: 16px; }
+  .pnl__txt small { color: var(--muted); font-size: 13px; }
+  .sw { -webkit-appearance: none; appearance: none; border: 0; padding: 0; cursor: pointer; touch-action: pan-y; width: 48px; height: 28px; border-radius: 999px; position: relative; flex: none;
+    background: color-mix(in srgb, var(--ink) 16%, transparent); transition: background-color .3s ease, box-shadow .3s ease; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.4);
+    transform: translateX(var(--x, 0px)); transition: transform .32s cubic-bezier(.3,1.4,.5,1), background-color .3s ease; }
+  .sw[aria-checked="true"] { background: var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 35%, transparent); }
+  .sw[aria-checked="true"]::after { --x: 20px; background: #0d0b08; }
+  .sw.is-drag::after { transition: none; }
+  .sw:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .pnl__list li { transition: opacity .3s ease; }
+  .pnl__list li.is-off .pnl__txt, .pnl__list li.is-off .pnl__ic { opacity: .45; }
+  .pnl__foot { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .pnl__label { margin: 0 0 10px; font: 600 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pnl__row { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px; }
+  .pnl__val { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .pnl__val .ic { color: var(--gold); }
+  .pnl__end { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pill { background: var(--gold); color: #0d0b08; font: 600 13px/1 var(--font-text); padding: 10px 14px; border-radius: 999px; }
+  .bars { display: flex; gap: 14px; }
+  .bars span { display: grid; gap: 6px; font-size: 12px; color: var(--muted); width: 64px; }
+  .bars i { display: block; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold) calc(var(--v) * 100%), color-mix(in srgb, var(--gold) 20%, transparent) 0); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; background: var(--bg); }
+  .chip .ic { color: var(--gold); }
+  .chip.is-on { background: var(--gold); border-color: var(--gold); color: #0d0b08; }
+  .ticks { list-style: none; margin: 56px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--muted); font-size: 14px; }
+  .ticks li { display: flex; align-items: center; gap: 8px; }
+  .ticks li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 22%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23c9a55a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; flex: none; }
+  .lead-gold { color: var(--gold); font-weight: 500; }
+  /* works with */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+  .tile { background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent); border-radius: 22px; padding: 32px; display: grid; gap: 14px; align-content: start; }
+  .tile__ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); }
+  .tile h3 { margin: 6px 0 0; font-size: 26px; line-height: 1.2; max-width: 22ch; }
+  .tile p { margin: 0; color: var(--muted); }
+  .tile .chips { margin-top: 6px; }
+  .nums { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: n; display: grid; gap: 12px; }
+  .nums li { counter-increment: n; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+  .nums li::before { content: counter(n); width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #0d0b08; display: grid; place-items: center; font-size: 12px; flex: none; }
+  @media (max-width: 860px) { .duo { grid-template-columns: minmax(0,1fr); } .tile { padding: 24px; } }
+  /* three steps */
+  .steps-photo { width: 100%; margin: 0 0 40px; }
+  .steps-shot { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); }
+  .steps-shot img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1116; object-fit: cover; }
+  @media (max-width: 639px) { .steps-shot img { aspect-ratio: 4 / 3; object-position: 40% 50%; } }
+  .steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); border-radius: 22px; overflow: hidden; }
+  .steps3 li { padding: 32px; border-left: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); }
+  .steps3 li:first-child { border-left: 0; }
+  .steps3__n { display: block; font: 400 44px/1 var(--font-display); color: color-mix(in srgb, var(--gold) 55%, transparent); margin-bottom: 20px; }
+  .steps3 h3 { margin: 0 0 8px; font-size: 22px; }
+  .steps3 p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .steps3 { grid-template-columns: minmax(0,1fr); } .steps3 li { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); padding: 24px; } .steps3 li:first-child { border-top: 0; } }
+  .chips--types { margin-top: 20px; }
+  .steps-shot { position: relative; }
+  .steps-shot img:not(:first-child) { position: absolute; inset: 0; height: 100%; }
+  .steps-shot img { transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); opacity: 0; transform: scale(1.03); }
+  .steps-shot img.is-on { opacity: 1; transform: none; }
+  .steps3 li { cursor: pointer; position: relative; transition: background-color .3s ease; }
+  .steps3 li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .steps3 li.is-on { background: color-mix(in srgb, var(--gold) 7%, transparent); }
+  .steps3 li.is-on::before { transform: scaleX(1); }
+  .steps3 li.is-on .steps3__n { color: var(--gold); }
+  .steps3 li:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) { .steps-shot img, .steps3 li::before { transition: none; } }
+  @media (max-width: 639px) { .steps-shot img:not(:first-child) { aspect-ratio: auto; } footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 1; } footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto auto; row-gap: 56px; } }
+  .life-vid { margin: 64px 0 0; border-radius: 22px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); background: #0b0906; }
+  .life-vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (max-width: 639px) { .life-vid { margin-top: 40px; border-radius: 16px; } }
+  /* closing demo band */
+  .closing__cta.demo { display: block; }
+  .demo__band { position: relative; overflow: hidden; display: grid; justify-items: center; text-align: center; padding: clamp(56px, 8vw, 96px) 24px; border-radius: 26px;
+    background: radial-gradient(120% 140% at 50% 0%, #2a2116 0%, #0d0b08 62%); border: 1px solid rgba(201,165,90,.35); color: #f6f0e4; }
+  .demo__band::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(201,165,90,.18); border-radius: 18px; pointer-events: none; }
+  .demo__mark { width: 64px; height: auto; margin-bottom: 22px; }
+  .demo__h { margin: 0; max-width: 18ch; color: #f6f0e4; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; }
+  .demo__sub { margin: 16px 0 0; color: #c9a55a; font-size: clamp(15px, 1.4vw, 18px); letter-spacing: .01em; }
+  .demo__btn { margin-top: 32px; height: 52px; padding: 0 34px; border-radius: 999px; background: linear-gradient(180deg, #d9b871, #b8924a); color: #15110b; font-weight: 600; border: 0; box-shadow: 0 10px 30px rgba(201,165,90,.25); transition: transform .2s ease, box-shadow .2s ease; }
+  .demo__btn:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(201,165,90,.35); }
+  .demo__note { margin: 14px 0 0; font-size: 13px; color: rgba(246,240,228,.62); }
+  footer.closing { height: auto !important; min-height: 0 !important; }
+  footer.closing > .wrap { grid-template-rows: auto auto !important; row-gap: 72px !important; height: auto !important; }
+  @media (max-width: 639px) { footer.closing > .wrap { row-gap: 56px !important; } .demo__band { border-radius: 20px; } .demo__btn { width: 100%; } }
+  /* motion layer, after manychat.com: fade-up reveals, pinned lifecycle story, video that opens up */
+  html.mk-rv .rv { opacity: 0; transform: translateY(64px) scale(.98); transition: opacity .7s cubic-bezier(.2,.8,.2,1) var(--rd, 0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--rd, 0ms); }
+  html.mk-rv .rv.in { opacity: 1; transform: none; }
+  html.mk-rv .rv-img { clip-path: inset(10% 10% 10% 10% round 22px); transition: clip-path 1.1s cubic-bezier(.2,.8,.2,1); }
+  html.mk-rv .rv-img.in { clip-path: inset(0 0 0 0 round 22px); }
+  @media (min-width: 768px) {
+    html.mk-pin .life-track { height: 360vh; }
+    html.mk-pin .life-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    html.mk-pin .tl::after { transition: width .25s linear; }
+    html.mk-pin #lifecycle .life-dash { display: flex; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html.mk-pin .tl { grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; }
+    html.mk-pin .tl::before { left: 8%; right: 8%; top: 28px; bottom: auto; width: auto; height: 1px; }
+    html.mk-pin .tl::after { left: 8%; top: 28px; height: 2px; width: calc(84% * var(--p)); margin: -.5px 0 0; }
+    html.mk-pin .tl__step { display: grid; grid-template-columns: none; text-align: center; justify-items: center; padding-bottom: 0; }
+    html.mk-pin .tl__dot { grid-row: auto; }
+    html.mk-pin .tl h3 { font-size: 17px; } html.mk-pin .tl p { font-size: 13px; }
+  }
+  .mk-bar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; background: linear-gradient(90deg, #8a6628, #c9a55a, #e6cc8a); transform-origin: left; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+  .life-dash { display: none; gap: 8px; margin: 0 0 28px; }
+  .life-dash i { display: block; width: 36px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--gold) 25%, transparent); overflow: hidden; position: relative; }
+  .life-dash i::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(var(--f, 0)); transform-origin: left; }
+  html.mk-rv .life-vid { transform: scale(var(--vs, .88)); border-radius: var(--vr, 32px); transition: transform .12s linear; will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { html.mk-rv .rv, html.mk-rv .rv-img { opacity: 1; transform: none; clip-path: none; transition: none; } html.mk-rv .life-vid { transform: none; } }
+  /* nav: all caps */
+  .nav__link { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 600; }
+  .nav__menu .t-label { text-transform: uppercase; letter-spacing: .14em; }
+  .nav__logo { white-space: nowrap; }
+  .nav__actions .btn { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; font-weight: 600; }
+  @media (max-width: 1180px) { .nav__link { letter-spacing: .08em; font-size: 12px; } }
+  /* nearby: map with pulsing rings, walker, lock-screen note */
+  .near { position: relative; aspect-ratio: 1 / 1; max-width: 520px; margin-inline: auto; }
+  .near__map { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: radial-gradient(70% 70% at 50% 50%, #1d1812, #0d0b08); border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); color: #241e16; }
+  .near__streets { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .near__venue { position: absolute; left: 34%; top: 46%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #0d0b08; border: 1.5px solid #c9a55a; display: grid; place-items: center; box-shadow: 0 0 24px rgba(201,165,90,.35); z-index: 2; }
+  .near__venue img { width: 46px; height: auto; }
+  .near__ring { position: absolute; left: 34%; top: 46%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 1.5px solid #c9a55a; opacity: 0; animation: nearRing 3.6s cubic-bezier(.2,.6,.3,1) infinite; }
+  .near__ring:nth-of-type(2) { animation-delay: 1.2s; } .near__ring:nth-of-type(3) { animation-delay: 2.4s; }
+  @keyframes nearRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(5.2); opacity: 0; } }
+  .near__walker { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #f3ead8; box-shadow: 0 0 0 6px rgba(243,234,216,.18); left: 6%; top: 51%; animation: nearWalk 9s linear infinite; animation-delay: -4.6s; z-index: 2; }
+  @keyframes nearWalk { 0% { left: 2%; opacity: 0; } 6% { opacity: 1; } 90% { opacity: 1; } 100% { left: 58%; opacity: 0; } }
+  .near__phone { position: absolute; right: -3%; bottom: -5%; width: 44%; aspect-ratio: 9 / 15; border-radius: 34px; background: linear-gradient(160deg, #2a2116, #0b0906 70%); border: 6px solid #050403; box-shadow: 0 0 0 1px rgba(201,165,90,.4), 0 40px 70px -30px rgba(0,0,0,.9); padding: 26px 12px 12px; display: flex; flex-direction: column; z-index: 3; }
+  .near__time { text-align: center; color: #f3ead8; display: grid; }
+  .near__time small { font-size: 11px; opacity: .8; }
+  .near__time b { font: 300 40px/1 var(--font-display); letter-spacing: -.02em; }
+  .near__note { margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 18px; background: rgba(246,240,228,.14); backdrop-filter: blur(10px); color: #f3ead8; animation: nearNote 9s cubic-bezier(.2,.8,.2,1) infinite; animation-delay: -4.6s; }
+  @keyframes nearNote { 0%, 38% { opacity: 0; transform: translateY(18px) scale(.96); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+  .near__app { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #0d0b08; display: grid; place-items: center; border: 1px solid rgba(201,165,90,.5); }
+  .near__app img { width: 22px; height: auto; }
+  .near__txt { display: grid; gap: 2px; min-width: 0; }
+  .near__txt small { font-size: 9.5px; letter-spacing: .08em; color: #c9a55a; font-weight: 600; }
+  .near__txt strong { font-size: 13px; font-weight: 600; }
+  .near__txt em { font-style: normal; font-size: 12px; line-height: 1.35; opacity: .85; }
+  @media (max-width: 1023px) { .near { margin-top: 32px; } }
+  @media (max-width: 639px) { .near__phone { right: 0; bottom: -4%; width: 54%; border-radius: 26px; padding: 18px 8px 8px; } .near__time b { font-size: 30px; } .near__txt strong { font-size: 12px; } .near__txt em { font-size: 11px; } }
+  @media (prefers-reduced-motion: reduce) { .near__ring, .near__walker { animation: none; } .near__ring:first-of-type { opacity: .5; transform: scale(2.4); } .near__walker { left: 40%; } .near__note { animation: none; } }
+  /* nav quote button + demo popup */
+  .nav__actions { display: flex; align-items: center; gap: 10px; }
+  .nav__quote { background: transparent; color: var(--ink); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+  .nav__quote:hover { background: color-mix(in srgb, var(--gold) 12%, transparent); }
+  @media (max-width: 899px) { .nav:not(.is-open) .nav__quote { display: none; } }
+  .qd--demo { width: min(980px, calc(100vw - 32px)); }
+  .qd--demo .qd__in { grid-template-columns: 230px 1fr; }
+  .dd__cal { position: relative; min-height: 520px; border-radius: 14px; overflow: hidden; background: #fffdf8; border: 1px solid #e6dcc9; }
+  .dd__cal iframe { display: block; width: 100%; height: 620px; border: 0; }
+  .dd__wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 32px; color: #6b6255; }
+  .dd__wait svg { color: #b8924a; }
+  .dd__wait p { margin: 0; max-width: 34ch; font-size: 14px; line-height: 1.5; }
+  .dd__wait strong { color: #15110b; display: block; font-size: 16px; margin-bottom: 4px; }
+  .dd__wait .btn { width: auto; }
+  @media (max-width: 639px) { .qd--demo .qd__in { grid-template-columns: 1fr; } .dd__cal { min-height: 420px; } .dd__cal iframe { height: 560px; } }
+  .ncar { margin-top: 72px; }
+  .ncar__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - 1280px) / 2)); padding: 0 max(24px, calc((100vw - 1280px) / 2)) 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ncar__track::-webkit-scrollbar { display: none; }
+  .ncar__slide { flex: 0 0 min(78vw, 880px); scroll-snap-align: start; margin: 0; }
+  .ncar__slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent); background: #0b0906; transition: opacity .5s ease, transform .5s ease; opacity: .55; transform: scale(.97); }
+  .ncar__slide.is-on img { opacity: 1; transform: none; }
+  .ncar__slide figcaption { margin-top: 14px; display: flex; gap: 12px; align-items: baseline; color: var(--muted, #b8ad99); font-size: 15px; }
+  .ncar__slide figcaption b { color: var(--gold); font-weight: 600; letter-spacing: .12em; font-size: 12px; }
+  .ncar__slide figcaption strong { color: var(--ink, #f3ead8); font-weight: 600; }
+  .ncar__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+  .ncar__dots { display: flex; gap: 8px; }
+  .ncar__dots button { width: 28px; height: 3px; border: 0; padding: 0; border-radius: 2px; background: color-mix(in srgb, var(--gold) 28%, transparent); cursor: pointer; transition: background .3s, width .3s; }
+  .ncar__dots button[aria-current="true"] { background: var(--gold); width: 44px; }
+  .ncar__nav { display: flex; gap: 10px; }
+  .ncar__nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); background: transparent; color: var(--gold); display: grid; place-items: center; cursor: pointer; transition: background .25s, color .25s; }
+  .ncar__nav button:hover, .ncar__nav button:focus-visible { background: var(--gold); color: #0d0b08; }
+  .ncar__nav button:disabled { opacity: .35; pointer-events: none; }
+  @media (max-width: 639px) { .ncar { margin-top: 48px; } .ncar__slide { flex-basis: 86vw; } .ncar__slide img { border-radius: 16px; } .ncar__track { gap: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .ncar__slide img { transition: none; } }
+  .steps-photo .frame { width: 100%; position: relative; }
+  .steps-photo .slot::before { position: absolute; inset: 14px; width: auto; height: auto; }
+  .steps-photo .slot__tag { position: absolute; }
+  .ticks--col { margin: 8px 0 0; flex-direction: column; gap: 12px; }
+  /* sections size to their content: no forced full-screen height, even padding top and bottom */
+  main > section.section { height: auto !important; min-height: 0 !important; padding-top: 112px; padding-bottom: 112px; }
+  @media (max-width: 767px) { main > section.section { padding-top: 72px; padding-bottom: 72px; } }
+  /* FAQ: each answer folds into its question; tap to open (own class so the kit's always-open rule doesn't apply) */
+  .faq-fold { border-top: 1px solid var(--line); }
+  .faq-fold details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+  .faq-fold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; font: 500 var(--t-lead)/1.4 var(--font-text); }
+  .faq-fold summary::-webkit-details-marker { display: none; }
+  .faq-fold summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    background: linear-gradient(var(--gold), var(--gold)) center/12px 1.5px no-repeat, linear-gradient(var(--gold), var(--gold)) center/1.5px 12px no-repeat; transition: transform .35s ease; }
+  .faq-fold details[open] summary::after { transform: rotate(45deg); }
+  .faq-fold details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .4s cubic-bezier(.4,0,.2,1), opacity .3s ease, content-visibility .4s allow-discrete; }
+  .faq-fold details[open]::details-content { block-size: auto; opacity: 1; }
+  .faq-fold details p { margin: 0; padding: 0 56px 22px 0; color: var(--muted); max-width: 64ch; }
+  .faq-fold summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+  @media (max-width: 639px) { .faq-fold summary { padding: 18px 0; } }
+  /* lifecycle: the gold highlight travels from moment to moment on a loop */
+  .tl { --p: 0; }
+  .tl::after { content: ""; position: absolute; left: 8%; top: 28px; height: 2px; margin-top: -.5px; width: calc(84% * var(--p)); background: var(--gold); box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 60%, transparent); transition: width .7s cubic-bezier(.4,0,.2,1); z-index: 0; }
+  .tl__dot, .tl__when { transition: background-color .5s ease, color .5s ease, box-shadow .5s ease, padding .5s ease; }
+  .tl__step h3 { transition: color .5s ease; }
+  .tl__step.is-key h3 { color: var(--gold); }
+  @media (max-width: 1023px) { .tl::after { left: 27px; top: 28px; width: 2px; margin: 0 0 0 -.5px; height: calc((100% - 84px) * var(--p)); transition: height .7s cubic-bezier(.4,0,.2,1); } }
+  @media (prefers-reduced-motion: reduce) { .tl::after { display: none; } }
+
+
+  /* alignment pass */
+  .close__media.slot > img.slot__mark { position: static; inset: auto; width: clamp(64px, 10%, 112px); height: auto; max-width: none; object-fit: contain; opacity: .5; }
+  .close__media.slot { min-height: clamp(160px, 22svh, 220px); }
+  @media (max-width: 639px) { .close__media.slot { flex: 0 0 auto; height: 200px; min-height: 0; } }
+  #quote .qt > :not(.qt__marq) { max-width: 760px; }
+  #quote .qt__lede { max-width: 640px; }
+  #quote .qt__marq { max-width: 1100px; }
+  /* quote: centred text, button, popup */
+  #quote .qt { max-width: none; margin-inline: auto; text-align: center; display: grid; justify-items: center; }
+  .qt__h { margin: 0; }
+  .qt__sub { margin: 14px 0 0; font-weight: 600; font-size: 1.12rem; color: var(--ink); }
+  .qt__lede { margin: 18px 0 0; color: var(--muted); max-width: 640px; }
+  .qt__eyebrow { margin: 34px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .qt__marq { width: 100%; margin: 14px 0 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .qt__track { display: flex; width: max-content; animation: qtMarq 32s linear infinite; }
+  .qt__marq:hover .qt__track { animation-play-state: paused; }
+  .qt__list { display: flex; margin: 0; padding: 0; list-style: none; flex-shrink: 0; }
+  .qt__list li { white-space: nowrap; font-size: 1.05rem; line-height: 2; }
+  .qt__list li::after { content: "\00B7"; margin: 0 .9em; color: var(--gold); font-weight: 700; }
+  @keyframes qtMarq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .qt__track { animation: none; width: auto; } .qt__list { flex-wrap: wrap; justify-content: center; } .qt__list[aria-hidden] { display: none; } .qt__marq { -webkit-mask-image: none; mask-image: none; } .qt__list li { white-space: normal; } }
+  .qt__btn { margin-top: 34px; min-width: 180px; }
+  .qt__note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .qd { padding: 0; border: 0; border-radius: 22px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: #f6f0e4; color: #15110b; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: auto; }
+  .qd::backdrop { background: rgba(8,6,4,.62); backdrop-filter: blur(3px); }
+  .qd[open] { animation: qdIn .32s cubic-bezier(.2,.8,.2,1); }
+  .qd[open]::backdrop { animation: qdFade .32s ease; }
+  @keyframes qdIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  @keyframes qdFade { from { opacity: 0; } }
+  .qd__in { display: grid; grid-template-columns: 250px 1fr; gap: 0; padding: 14px; }
+  .qd__side { background: #0b0906; border-radius: 14px; padding: 32px 24px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px; }
+  .qd__side img { width: 104px; height: auto; }
+  .qd__kicker { margin: 8px 0 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #c9a55a; }
+  .qd__line { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(246,240,228,.72); }
+  .qd__main { position: relative; padding: 22px 22px 14px 28px; }
+  .qd__x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; line-height: 1; color: #6b6255; cursor: pointer; border-radius: 50%; }
+  .qd__x:hover { background: rgba(21,17,11,.06); color: #15110b; }
+  .qd__h { margin: 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; font-weight: 400; padding-right: 30px; color: #15110b; }
+  .qd__p { margin: 8px 0 18px; font-size: 14px; line-height: 1.5; color: #6b6255; }
+  .qd__form { grid-template-columns: 1fr; gap: 10px; }
+  .qd .field :is(input) { background: #fffdf8; border: 1px solid #ddd3c1; color: #15110b; border-radius: 10px; }
+  .qd .field input::placeholder { color: #9a917f; }
+  .qd .field input:focus { outline: none; border-color: #c9a55a; box-shadow: 0 0 0 3px rgba(201,165,90,.28); }
+  .qd .btn--primary { background: #15110b; color: #f6f0e4; width: 100%; }
+  .qd .btn--primary:hover { background: #2a2217; }
+  .qd .btn-row { margin-top: 4px; }
+  .qd .form__status { color: #15110b; }
+  .qd__done { display: grid; justify-items: start; gap: 0; padding-top: 18px; }
+  .qd__done[hidden] { display: none; }
+  .qd__done img { width: 56px; height: auto; margin-bottom: 14px; }
+  .qd__done .btn { width: auto; min-width: 140px; }
+  @media (max-width: 639px) {
+    .qd__in { grid-template-columns: 1fr; padding: 10px; }
+    .qd__side { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: 16px 18px; gap: 4px 14px; }
+    .qd__side img { width: 52px; grid-row: span 2; }
+    .qd__kicker { margin: 0; align-self: end; }
+    .qd__line { font-size: 13px; }
+    .qd__main { padding: 18px 8px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .qd[open], .qd[open]::backdrop { animation: none; } }
+</style>
+<style>
+  .bhero { padding: clamp(120px, 16vh, 180px) 0 clamp(72px, 10vh, 120px); background: radial-gradient(60% 70% at 78% 40%, rgba(201,165,90,.14), transparent 70%), var(--p-bg); }
+  .bhero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.4vw, 88px); line-height: 1.02; letter-spacing: -.025em; margin: 22px 0 22px; max-width: 12ch; }
+  .bhero .hero__lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--p-muted); max-width: 40ch; margin: 0 0 32px; line-height: 1.55; }
+  .bhero__proof { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 34px 0 0; padding: 0; font-size: 14px; color: var(--p-muted); }
+  .bhero__proof li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin: 0 10px 2px 0; }
+  .gw { margin: 0 auto; max-width: 380px; }
+  .gw__card { background: #0d0b08; border-radius: 20px; overflow: hidden; border: 1px solid rgba(201,165,90,.5); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 8px rgba(201,165,90,.06); transform: rotate(-2.5deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .gw:hover .gw__card { transform: rotate(0) translateY(-6px); }
+  .gw__top { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 14px; }
+  .gw__logo { font-family: var(--font-display); font-size: 22px; color: #f3ead8; line-height: 1; }
+  .gw__logo small { display: block; font-family: var(--font-text); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: #c9a55a; margin-top: 5px; }
+  .gw__hdr { text-align: right; font-size: 20px; color: #f3ead8; font-weight: 600; line-height: 1; }
+  .gw__hdr small, .gw__fields small { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #c9a55a; font-weight: 600; margin-bottom: 5px; }
+  .gw__strip { position: relative; aspect-ratio: 1125 / 432; }
+  .gw__strip img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); }
+  .gw__stamps { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; padding: 12px 26px; align-content: center; justify-items: center; }
+  .gw__stamps i, .prog__row i { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(243,234,216,.75); background: rgba(13,11,8,.35); position: relative; }
+  .gw__stamps i.on, .prog__row i.on { background: #c9a55a; border-color: #c9a55a; box-shadow: 0 0 14px rgba(201,165,90,.5); }
+  .gw__stamps i.on::after, .prog__row i.on::after { content: ""; position: absolute; inset: 7px; background: url(img/brand/member-key-monogram.png) center/contain no-repeat; filter: brightness(0); opacity: .75; }
+  .gw__stamps i.gift, .prog__row i.gift { border-style: dashed; border-color: #c9a55a; }
+  .gw__stamps i.gift::after, .prog__row i.gift::after { content: "\2605"; position: absolute; inset: 0; display: grid; place-items: center; color: #c9a55a; font-size: 14px; }
+  .gw__fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 18px; color: #f3ead8; font-size: 15px; }
+  .gw__code { display: grid; justify-items: center; gap: 8px; padding: 6px 18px 20px; }
+  .gw__qr { width: 104px; height: 104px; border-radius: 8px; display: block; }
+  .gw__code small { font-size: 11px; color: #b3a58a; letter-spacing: .04em; }
+  .gw figcaption { margin-top: 22px; text-align: center; font-size: 14px; color: var(--p-muted); }
+  .leaks__head { margin-bottom: clamp(40px, 6vw, 72px); }
+  .leaks__photo { margin: 0; }
+  .leaks__photo img { display: block; width: 100%; height: auto; border-radius: 22px; }
+  .leaks { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+  .leak { padding: 26px 24px 28px; border-radius: 20px; background: var(--p-inv-surface); display: grid; align-content: start; gap: 12px; }
+  .leak__p { margin: 0; font-size: 15px; color: var(--p-inv-muted); } .leak__p s { text-decoration-color: rgba(13,11,8,.4); }
+  .leak__p b { display: block; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a6628; margin-bottom: 6px; }
+  .leak h3 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.15; }
+  .leak > p:last-child { margin: 0; font-size: 15px; line-height: 1.55; color: var(--p-inv-muted); }
+  @media (max-width: 1023px) { .leaks { grid-template-columns: repeat(2, minmax(0,1fr)); } .leaks__photo { margin-top: 28px; } }
+  @media (max-width: 639px) { .leaks { grid-template-columns: minmax(0,1fr); gap: 14px; } }
+  .prog, .rv-card { max-width: 460px; margin: 0 auto; padding: 30px 28px; border-radius: 26px; background: #0d0b08; border: 1px solid rgba(201,165,90,.35); color: #f3ead8; }
+  .prog__k { margin: 0 0 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c9a55a; font-weight: 600; }
+  .prog__row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; justify-items: center; margin-bottom: 26px; }
+  .prog__row i { width: 100%; max-width: 40px; height: auto; aspect-ratio: 1; }
+  .prog__msg, .rv-card__msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px; border-radius: 18px; background: rgba(243,234,216,.08); backdrop-filter: blur(6px); }
+  .prog__app { width: 40px; height: 40px; border-radius: 10px; background: #0d0b08; border: 1px solid rgba(201,165,90,.6); display: grid; place-items: center; }
+  .prog__app img { width: 28px; height: auto; }
+  .prog__txt { display: grid; gap: 2px; font-size: 14px; line-height: 1.35; }
+  .prog__txt small { font-size: 10px; letter-spacing: .12em; color: #c9a55a; font-weight: 600; }
+  .prog__txt em { font-style: normal; color: #d8ccb3; }
+  .prog__note { margin: 16px 0 0; font-size: 13px; color: #b3a58a; text-align: center; }
+  .rv-card__btn { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 999px; background: #c9a55a; color: #0d0b08; font-weight: 600; font-size: 15px; }
+  .steps3--plain { margin-top: 8px; }
+  html.mk-pin .life-track { height: 300vh; }
+  @media (max-width: 1023px) { .bhero .gw { margin-top: 48px; } .bhero h1 { max-width: none; } }
+  @media (prefers-reduced-motion: reduce) { .gw__card { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Member Key for barbershops, home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#leaks">How it works <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4"><p class="t-label">Keep them coming back</p><a href="#leaks">Where the money leaks<span>And how we plug each one</span></a><a href="#lifecycle">The client lifecycle<span>First cut to regular</span></a><a href="#rewards">Retention on autopilot<span>Rebook, reminders, win-backs</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">For your clients</p><a href="#card">The card<span>Stamps or points they won't want to lose</span></a><a href="#reviews">Google reviews<span>Every client, the morning after</span></a><a href="#steps">Three steps<span>Live in about a week</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#card">The card</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="btn btn--secondary nav__quote" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button>
+      <a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="bhero" aria-labelledby="hero-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-6 bhero__text">
+        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>For barbershops</p>
+        <h1 id="hero-h">Keep your clients in your chair.</h1>
+        <p class="hero__lead">Clients drift to whoever's chair is open. Member Key puts your card in their phone and brings them back on schedule. We run it. You cut.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button></div>
+        <ul class="bhero__proof"><li>No app for your clients</li><li>No login for you</li><li>Live in about a week</li></ul>
+      </div>
+      <div class="span-5 start-8">
+        <figure class="gw" aria-label="Example: a Good Will Grooming Co stamp card in Apple Wallet, 5 of 8 stamps, next cut due Friday">
+          <div class="gw__card">
+            <div class="gw__top"><span class="gw__logo">Good Will<small>Grooming Co.</small></span><span class="gw__hdr"><small>Stamps</small>5 / 8</span></div>
+            <div class="gw__strip"><img src="img/barber/goodwill-strip.jpg" alt="" width="1125" height="432"><div class="gw__stamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="gift"></i></div></div>
+            <div class="gw__fields"><span><small>Member</small>Since 2026</span><span><small>Next cut</small>Due Friday</span><span><small>Reward</small>8th on us</span></div>
+            <div class="gw__code"><svg class="gw__qr" viewBox="-2 -2 29 29" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1z" fill="#0d0b08"/></svg><small>Powered by Member Key</small></div>
+          </div>
+          <figcaption>Example card for a real shop: Good Will Grooming Co.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="leaks" aria-labelledby="leaks-h">
+    <div class="wrap">
+      <div class="grid grid--middle leaks__head">
+        <div class="span-6 stack-5">
+          <div class="section-head">
+            <h2 id="leaks-h">Where a barber's money leaks. <span class="muted">Not on the cut. On the clients who don't come back.</span></h2>
+          </div>
+          <p class="t-lead">Every client who drifts to the shop by their office was a booking on your sheet every few weeks.</p>
+          <p>You don't lose them in one go. They miss a rebook, try someone who had an opening, and three months later they're somebody else's regular. Member Key closes each of those gaps for you, without you sending a single text.</p>
+        </div>
+        <div class="span-5 start-8">
+          <figure class="frame frame--photo leaks__photo"><img src="img/barber/goodwill-strip.jpg" alt="Barbers at Good Will Grooming Co clean their clippers at a row of black barber chairs" width="1125" height="432" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="leaks">
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Clients who don't rebook</s></p><h3>Rebook before they forget.</h3><p>A Book your next cut button lives on their card, and a nudge lands when their usual cut comes round. The slot's taken before the shop down the road gets a look in.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Walk-ins who never come back</s></p><h3>First cut, first stamps.</h3><p>They tap at the counter and leave with your card in their wallet, one or two stamps already on it. Now there's a reason to come back to you.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>Regulars who quietly disappear</s></p><h3>"We miss you" before they're gone.</h3><p>When a regular goes past their usual gap, a win-back lands on their lock screen. A nudge at five weeks beats a lost client at five months.</p></article>
+        <article class="leak"><p class="leak__p"><b>The leak</b><s>No-shows</s></p><h3>Show up, get stamped.</h3><p>Stamps only land when they're in the chair, and booked clients get a heads-up the day before. An empty slot costs them progress too.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lifecycle" aria-labelledby="life-h" style="--h: 1">
+    <div class="wrap">
+      <div class="life-track"><div class="life-pin">
+        <div class="life-dash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="section-head">
+        <h2 id="life-h">From first cut to "the usual." <span class="muted">We run every moment, on schedule.</span></h2>
+      </div>
+      <ol class="tl">
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><span class="tl__when">At the counter</span><h3>The tap</h3><p>One tap on the stand opens your shop's page. No app to download.</p></li>
+        <li class="tl__step is-key"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.5l2 2 4-4"/></svg></span><span class="tl__when">Before they pay</span><h3>Member</h3><p>Name, phone and birthday. Your card drops into their wallet.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="tl__when">First cut</span><h3>Welcome stamps</h3><p>They start with one or two stamps, so the card is never empty.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="tl__when">Still in the chair</span><h3>Book the next one</h3><p>Your booking link sits on the card, one tap from their next slot.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="tl__when">When it's due</span><h3>Time for a cut</h3><p>A nudge lands around their usual gap. Three messages a week at most.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="tl__when">Their birthday month</span><h3>Birthday touch</h3><p>A treat on the card, timed for a fresh cut before the big night.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="tl__when">When they go quiet</span><h3>We miss you</h3><p>Past their usual gap? A win-back goes out before they settle somewhere new.</p></li>
+      </ol>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="rewards" aria-labelledby="rewards-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5 stack-5">
+        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg>Retention on autopilot</p>
+        <div class="section-head">
+          <h2 id="rewards-h">You cut. We keep the book full. <span class="muted">Set it once, we run it every week.</span></h2>
+        </div>
+        <p>On day one we agree what your clients get and when. From then on every nudge, reminder and reward goes out on time, written in your voice, while you're behind the chair.</p>
+      </div>
+      <div class="span-6 start-7">
+        <div class="pnl">
+          <p class="pnl__head">Your shop's program, as we run it</p>
+          <ul class="pnl__list" aria-label="Retention moments switched on">
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="pnl__txt"><strong>Welcome stamps</strong><small>On their first cut</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Welcome stamps"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="pnl__txt"><strong>Rebook nudge</strong><small>When their usual cut is due</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Rebook nudge"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="pnl__txt"><strong>Appointment heads-up</strong><small>The day before they're booked</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Appointment heads-up"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="pnl__txt"><strong>Birthday touch</strong><small>Their birthday month</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Birthday touch"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="pnl__txt"><strong>We miss you</strong><small>When they pass their usual gap</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="We miss you"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="pnl__txt"><strong>Nearby alert</strong><small>When they walk past the shop</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Nearby alert"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg></span><span class="pnl__txt"><strong>Google review link</strong><small>The morning after a cut</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Google review link"></button></li>
+          </ul>
+          <p class="pnl__foot">Never more than 3 messages a week, and never on back-to-back days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="card" aria-labelledby="card-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5 stack-5">
+        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>The card</p>
+        <div class="section-head">
+          <h2 id="card-h">Progress they don't want to lose. <span class="muted">Your shop on the front, not ours.</span></h2>
+        </div>
+        <p>A client with five stamps on your card isn't trying the new place across town. Every cut moves them closer to a reward at your chair, and they can see it every time they open their wallet.</p>
+        <ul class="checks">
+          <li>Stamps for cuts, or points for cuts, beard work and product. You choose, we set it up</li>
+          <li>Joining takes a few taps: first name, last name, phone and birthday. No email, no app</li>
+          <li>Moving over from a paper punch card? We bring every stamp across</li>
+        </ul>
+        <div class="chips chips--types"><span class="chip">Stamps</span><span class="chip">Points</span><span class="chip">Membership</span></div>
+      </div>
+      <div class="span-6 start-7">
+        <div class="prog" aria-label="Stamp progress example: 7 of 8 stamps, one cut from a free one">
+          <p class="prog__k">One more cut and the next one's on you</p>
+          <div class="prog__row" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="gift"></i></div>
+          <div class="prog__msg">
+            <span class="prog__app"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205"></span>
+            <span class="prog__txt"><small>GOOD WILL GROOMING CO.</small><strong>7 down, 1 to go.</strong><em>Your next cut's on us. Grab a slot this week?</em></span>
+          </div>
+          <p class="prog__note">Example lock-screen message, written by us, sent from your card.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5 stack-5">
+        <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>Google reviews</p>
+        <div class="section-head">
+          <h2 id="reviews-h">The fresh cut is your best ad. <span class="muted">We make sure it ends up on Google.</span></h2>
+        </div>
+        <p class="t-lead lead-gold">New clients pick a barber from the map. Reviews decide who gets the call.</p>
+        <ul class="checks">
+          <li>Every client gets the same one-tap link to Google the morning after their cut. You never have to ask</li>
+          <li>A private suggestion box on your page, so you hear what clients want</li>
+          <li>Feedback earns a stamp, so speaking up is one more reason to come back</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="rv-card" aria-label="Example: the morning-after message with a link to leave a Google review">
+          <div class="rv-card__msg">
+            <span class="prog__app"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205"></span>
+            <span class="prog__txt"><small>GOOD WILL GROOMING CO. · 9:12 AM</small><strong>Still looking sharp?</strong><em>If you've got 30 seconds, a Google review helps us more than you know.</em></span>
+          </div>
+          <div class="rv-card__btn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>Write a review on Google</div>
+          <p class="prog__note">Every client gets the same link. No filtering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="works-with" aria-labelledby="works-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="works-h">Works with how you already book. <span class="muted">Nothing to switch.</span></h2>
+      </div>
+      <div class="duo">
+        <div class="tile">
+          <span class="tile__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+          <h3>Keep your booking app. We put it one tap away.</h3>
+          <p>Whatever you book with today, we add it to your card and your shop's page, so rebooking is one tap from the wallet they open every day.</p>
+          <div class="chips"><span class="chip">Book your next cut</span><span class="chip">Your barbers</span><span class="chip">Services</span><span class="chip">Products</span><span class="chip">Gift cards</span><span class="chip">Instagram</span></div>
+        </div>
+        <div class="tile">
+          <span class="tile__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+          <h3>Paper punch cards? We move every stamp over.</h3>
+          <p>Send us your client list or snap your punch cards and we bring clients and their stamps across. Nobody loses progress, and you don't start from zero.</p>
+          <ol class="nums"><li>Send us what you have</li><li>We move clients and stamps across</li><li>You keep cutting, nothing lost</li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="steps-h">Live in three easy steps.</h2>
+      </div>
+      <ol class="steps3 steps3--plain">
+        <li tabindex="0" data-step="0" class="is-on"><span class="steps3__n">01</span><h3>We build your card and page</h3><p>Your logo, your barbers, your booking link and rewards. You sign it off, we set it live.</p></li>
+        <li tabindex="0" data-step="1"><span class="steps3__n">02</span><h3>A stand goes on your counter</h3><p>Black and gold, with a tap chip and a QR code. Clients tap while they pay.</p></li>
+        <li tabindex="0" data-step="2"><span class="steps3__n">03</span><h3>Clients tap, we run the rest</h3><p>They leave as members and come back as regulars. You never log in.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="quote" aria-labelledby="quote-h">
+    <div class="wrap qt">
+      <h2 id="quote-h" class="qt__h">A fair price for your shop.</h2>
+      <p class="qt__sub">One chair or ten, it's done for you.</p>
+      <p class="qt__lede">A solo barber and a busy shop don't need the same program, so we don't price them the same. Tell us about your shop and we'll come back with a fair quote within one working day.</p>
+      <p class="qt__eyebrow">Every program includes</p>
+      <div class="qt__marq"><div class="qt__track"><ul class="qt__list"><li>Your own branded wallet card</li><li>Stamps or points for cuts</li><li>Rebook nudges</li><li>"We miss you" win-backs</li><li>Birthday month touches</li><li>Google review requests</li><li>Up to 3 messages a week, never back to back</li><li>A counter stand</li></ul><ul class="qt__list" aria-hidden="true"><li>Your own branded wallet card</li><li>Stamps or points for cuts</li><li>Rebook nudges</li><li>"We miss you" win-backs</li><li>Birthday month touches</li><li>Google review requests</li><li>Up to 3 messages a week, never back to back</li><li>A counter stand</li></ul></div></div>
+      <button class="btn btn--primary qt__btn" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button>
+      <p class="qt__note">We set it up and we run it. You never log in.</p>
+    </div>
+  </section>
+  <dialog class="qd" id="quote-dlg" aria-labelledby="qd-h">
+    <div class="qd__in">
+      <aside class="qd__side" aria-hidden="true">
+        <img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">
+        <p class="qd__kicker">Done for you</p>
+        <p class="qd__line">We build your card, run your rewards and send the brief. You never log in.</p>
+      </aside>
+      <div class="qd__main">
+        <button class="qd__x" type="button" data-quote-close aria-label="Close">&times;</button>
+        <div class="qd__form-wrap">
+          <h2 id="qd-h" class="qd__h">Tell us about your business</h2>
+          <p class="qd__p">Leave your details and we'll come back with a fair quote within one working day.</p>
+          <form class="form qd__form" data-endpoint="" novalidate>
+            <div class="field field--full"><label class="sr-only" for="q-name">Your name</label>
+              <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="q-name-err">
+              <p class="field__error" id="q-name-err" hidden>Write the name we should ask for.</p></div>
+            <div class="field field--full"><label class="sr-only" for="q-venue">Business name</label>
+              <input id="q-venue" name="business" type="text" autocomplete="organization" placeholder="Business name" required aria-describedby="q-venue-err">
+              <p class="field__error" id="q-venue-err" hidden>Write your business's name.</p></div>
+            <div class="field field--full"><label class="sr-only" for="q-email">Email</label>
+              <input id="q-email" name="email" type="email" autocomplete="email" placeholder="Email" required aria-describedby="q-email-err">
+              <p class="field__error" id="q-email-err" hidden>Write an email we can reply to.</p></div>
+            <div class="field field--full"><label class="sr-only" for="q-phone">Phone (optional)</label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone number (optional)"></div>
+            <div class="btn-row"><button class="btn btn--primary qd__submit" type="submit">Get a quote</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <div class="qd__done" hidden>
+          <img src="img/brand/member-key-monogram.png" alt="" width="64" height="62">
+          <h2 class="qd__h">Thank you.</h2>
+          <p class="qd__p">We'll come back with your quote within one working day.</p>
+          <button class="btn btn--primary" type="button" data-quote-close>Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Book a demo: Google Calendar appointment schedule. Paste the schedule's embed URL into data-cal. -->
+  <dialog class="qd qd--demo" id="demo-dlg" aria-labelledby="dd-h" data-cal="">
+    <div class="qd__in">
+      <aside class="qd__side" aria-hidden="true">
+        <img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">
+        <p class="qd__kicker">20 minutes</p>
+        <p class="qd__line">We'll show you a live card on your own phone, and how we'd run it for your shop.</p>
+      </aside>
+      <div class="qd__main">
+        <button class="qd__x" type="button" data-demo-close aria-label="Close">&times;</button>
+        <h2 id="dd-h" class="qd__h">Book a demo</h2>
+        <p class="qd__p">Pick a day and time that suits you. You'll get a calendar invite straight away.</p>
+        <div class="dd__cal">
+          <div class="dd__wait">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <p><strong>Booking calendar connects here.</strong> Until it's live, leave your details and we'll find a time with you.</p>
+            <button class="btn btn--primary" type="button" data-demo-to-quote>Leave my details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h">Questions barbers ask us.</h2></div>
+      <div class="faq-fold">
+        <details class="faq__q"><summary>Do I have to log in or learn a new system?</summary><p>No. Member Key is done for you. We run the card, the nudges and the rewards, and send you a short brief each week.</p></details>
+        <details class="faq__q"><summary>Do my clients need an app?</summary><p>No. The card saves to Apple Wallet or Google Wallet in one tap and updates on its own.</p></details>
+        <details class="faq__q"><summary>Do I have to change my booking app?</summary><p>No. We link the one you already use from your card and your page, so rebooking is one tap away.</p></details>
+        <details class="faq__q"><summary>Won't my clients get spammed?</summary><p>Never. Three messages a week at most, and never on back-to-back days.</p></details>
+        <details class="faq__q"><summary>What do you collect from clients?</summary><p>First name, last name, phone number and birthday. That's it. No email.</p></details>
+        <details class="faq__q"><summary>I rent a chair. Does this work for me?</summary><p>Yes. The card can carry your name and your booking link, so your clients come back to your chair wherever you cut.</p></details>
+        <details class="faq__q"><summary>I already use paper punch cards. Can I switch?</summary><p>Yes. Send us what you have and we move everyone across, stamps included.</p></details>
+        <details class="faq__q"><summary>What does it cost?</summary><p>Every shop gets its own quote. Tell us about yours and we'll come back with a fair price within one working day.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta demo">
+      <div class="demo__band">
+        <img class="demo__mark" src="img/brand/member-key-monogram.png" alt="" width="212" height="205">
+        <h2 id="close-h" class="demo__h">Your clients. Your chair. Every time.</h2>
+        <p class="demo__sub">Stamps. Points. Rebook nudges. Win-backs. Birthdays. Google reviews.</p>
+        <button class="btn demo__btn" type="button" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo</button>
+        <p class="demo__note">We'll show you a live card on your own phone, at your shop.</p>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="Member Key home"><img src="img/brand/member-key-monogram.png" alt="" width="212" height="205">Member Key</a>
+          <p class="footer__lede">Done-for-you retention for barbershops. Charlotte, NC. Also for <a href="https://memberkey.online/">bars, lounges and restaurants</a>.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Program</h3><ul><li><a href="#leaks">The leaks</a></li><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#rewards">Autopilot</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Clients</h3><ul><li><a href="#card">The card</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#steps">Getting live</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://memberkey.online/">memberkey.online</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Member Key</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+(function(){var st=document.querySelector('.wstack');if(!st)return;
+st.addEventListener('click',function(e){var c=e.target.closest('.wcard');if(!c||c.dataset.pos==='2')return;
+var p=+c.dataset.pos;st.querySelectorAll('.wcard').forEach(function(o){var q=+o.dataset.pos;if(o===c)o.dataset.pos='2';else if(q>p)o.dataset.pos=String(q-1);});});})();
+</script>
+<script>
+(function(){var tl=document.querySelector('.tl');if(!tl)return;var st=[].slice.call(tl.querySelectorAll('.tl__step'));if(!st.length)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var i=0,t=null;function go(n){i=n%st.length;st.forEach(function(e,k){e.classList.toggle('is-key',k===i)});tl.style.setProperty('--p',st.length>1?i/(st.length-1):0);}
+function start(){if(document.documentElement.classList.contains('mk-pin'))return;if(!t){t=setInterval(function(){go(i+1)},2200);}}function stop(){clearInterval(t);t=null;}
+go(0);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.3}).observe(tl);}else start();
+st.forEach(function(e,k){e.addEventListener('mouseenter',function(){if(document.documentElement.classList.contains('mk-pin'))return;stop();go(k)});e.addEventListener('mouseleave',start);});
+window.mkLifeGo=function(k,p){stop();if(k!==i)go(k);tl.style.setProperty('--p',p);};})();
+</script>
+<script>
+(function(){document.querySelectorAll('.pnl .sw').forEach(function(b){var li=b.closest('li');
+function set(v){b.setAttribute('aria-checked',v?'true':'false');if(li)li.classList.toggle('is-off',!v);b.style.removeProperty('--x');}
+var sx=null,moved=false,start=0;
+b.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;start=b.getAttribute('aria-checked')==='true'?20:0;b.setPointerCapture(e.pointerId);});
+b.addEventListener('pointermove',function(e){if(sx===null)return;var dx=e.clientX-sx;if(Math.abs(dx)>3){moved=true;b.classList.add('is-drag');b.style.setProperty('--x',Math.max(0,Math.min(20,start+dx))+'px');}});
+b.addEventListener('pointerup',function(e){if(sx===null)return;b.classList.remove('is-drag');if(moved){var x=Math.max(0,Math.min(20,start+e.clientX-sx));set(x>10);}sx=null;});
+b.addEventListener('pointercancel',function(){sx=null;b.classList.remove('is-drag');b.style.removeProperty('--x');});
+b.addEventListener('click',function(e){if(moved){moved=false;e.preventDefault();return;}set(b.getAttribute('aria-checked')!=='true');});});})();
+</script>
+<script type="module">
+(function(){var d=document.getElementById('quote-dlg');if(!d)return;var f=d.querySelector('form'),w=d.querySelector('.qd__form-wrap'),ok=d.querySelector('.qd__done');
+function open(e){if(e)e.preventDefault();w.hidden=false;ok.hidden=true;if(d.showModal)d.showModal();else d.setAttribute('open','');var n=d.querySelector('#q-name');n&&n.focus();}
+document.querySelectorAll('[data-quote-open], a[href="#quote"]').forEach(function(b){if(b.closest('.footer'))return;if(b.matches('a'))return;b.addEventListener('click',open);});
+d.querySelectorAll('[data-quote-close]').forEach(function(b){b.addEventListener('click',function(){d.close();});});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+f.addEventListener('submit',function(e){if(e.defaultPrevented)return;e.preventDefault();f.reset();w.hidden=true;ok.hidden=false;ok.querySelector('button').focus();});
+if(location.hash==='#get-a-quote')open();})();
+</script>
+<script>
+(function(){var sec=document.getElementById('steps');if(!sec)return;var imgs=[].slice.call(sec.querySelectorAll('.steps-shot img')),lis=[].slice.call(sec.querySelectorAll('.steps3 li'));
+function go(k){imgs.forEach(function(m,j){m.classList.toggle('is-on',j===k)});lis.forEach(function(l,j){l.classList.toggle('is-on',j===k)});}
+lis.forEach(function(l,k){l.addEventListener('mouseenter',function(){go(k)});l.addEventListener('focus',function(){go(k)});l.addEventListener('click',function(){go(k)});});
+imgs.slice(1).forEach(function(m){var i=new Image();i.src=m.src;});})();
+</script>
+<script>
+(function(){var H=document.documentElement,R=matchMedia('(prefers-reduced-motion: reduce)').matches;if(R||!('IntersectionObserver' in window))return;
+H.classList.add('mk-rv');var bar=document.createElement('div');bar.className='mk-bar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+var groups=['.section-head','.eyebrow','main section .wrap > p','.stack-5 > p','.stack-5 > ul','.ticks','.checks','.chips','.pnl','.wstack','.near','.tile','.steps3 li','.faq-fold details','.qt > *','.tl__step','.demo__band > *','.footer__lede','.review-phone','.duo > *'];
+var seen=new Set();groups.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(seen.has(el)||el.closest('.hero')||el.closest('dialog'))return;seen.add(el);el.classList.add('rv');});});
+document.querySelectorAll('.steps-shot').forEach(function(el){el.classList.add('rv-img');});
+// stagger siblings
+seen.forEach(function(el){var p=el.parentElement;if(!p)return;var sib=[].filter.call(p.children,function(c){return c.classList.contains('rv')});var k=sib.indexOf(el);if(k>0)el.style.setProperty('--rd',Math.min(k,6)*90+'ms');});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0.01});
+document.querySelectorAll('.rv,.rv-img').forEach(function(el){io.observe(el)});
+// pinned lifecycle (desktop): scroll drives the six moments
+var tr=document.querySelector('.life-track'),tl=document.querySelector('.tl'),dash=[].slice.call(document.querySelectorAll('.life-dash i'));
+var mq=matchMedia('(min-width: 768px) and (min-height: 520px)');
+var vid=document.querySelector('.life-vid');
+function tick(){var vh=innerHeight;var de=document.documentElement;bar.style.setProperty('--sp',(scrollY/Math.max(1,de.scrollHeight-vh)).toFixed(4));
+ if(H.classList.contains('mk-pin')&&tr&&tl){var r=tr.getBoundingClientRect();var p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));var n=dash.length||7,k=Math.min(n-1,Math.floor(p*n*0.999));
+  window.mkLifeGo&&window.mkLifeGo(k,p);dash.forEach(function(d,j){d.style.setProperty('--f',Math.min(1,Math.max(0,p*n-j)))});}
+ if(vid){var q=vid.getBoundingClientRect();var t=Math.min(1,Math.max(0,(vh-q.top)/(vh*0.75)));vid.style.setProperty('--vs',(0.88+0.12*t).toFixed(3));vid.style.setProperty('--vr',(32-14*t).toFixed(1)+'px');}
+}
+function setPin(){H.classList.toggle('mk-pin',mq.matches);tick();}
+mq.addEventListener?mq.addEventListener('change',setPin):mq.addListener(setPin);setPin();
+var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();})},{passive:true});addEventListener('resize',tick);
+})();
+</script>
+<script type="module">
+(function(){var d=document.getElementById('demo-dlg');if(!d)return;var box=d.querySelector('.dd__cal'),url=(d.dataset.cal||'').trim(),loaded=false;
+function load(){if(loaded||!/^https:\/\/calendar\.google\.com\//.test(url))return;loaded=true;box.innerHTML='';var f=document.createElement('iframe');f.src=url;f.title='Pick a time for your Member Key demo';f.loading='lazy';box.appendChild(f);}
+function open(e){if(e)e.preventDefault();load();if(d.showModal)d.showModal();else d.setAttribute('open','');}
+document.querySelectorAll('[data-demo-open]').forEach(function(b){b.addEventListener('click',open);});
+d.querySelectorAll('[data-demo-close]').forEach(function(b){b.addEventListener('click',function(){d.close();});});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+var tq=d.querySelector('[data-demo-to-quote]');if(tq)tq.addEventListener('click',function(){d.close();var q=document.querySelector('.qt__btn');q&&q.click();});
+if(location.hash==='#book-a-demo')open();})();
+</script>
+</body>
+</html>
