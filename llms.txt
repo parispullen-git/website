@@ -16,4 +16,11 @@ What it includes: a branded membership, stamps or points card in Apple Wallet an
 - [Hookah lounges](https://memberkey.online/hookah/): hookah lounge loyalty: stamp per session, bring-the-group bonus, midweek campaigns, birthday hookah
 - [Solopreneurs](https://memberkey.online/solopreneur/): client loyalty for one-person businesses: rebooking, referrals, reviews, birthday treats
 - [Influencers](https://memberkey.online/influencer/): fan memberships for creators: early access to drops, tiers, meetup check-ins, an owned member list
+- [Music artists](https://memberkey.online/music/): fan memberships for music artists: members hear drops first, front row early access, entry table sign-up
+- [Coffee shops](https://memberkey.online/coffee/): stamp, points and coffee club cards, Nearby nudges, birthday drinks
+- [Gyms](https://memberkey.online/gym/): check-in streaks, class updates and win-backs before members cancel
+- [Pilates studios](https://memberkey.online/pilates/): intro offer follow-up, class pack reminders, streaks
+- [Nail salons](https://memberkey.online/nails/): fill reminders timed to each service, reviews and birthday treats
+- [Creative studios](https://memberkey.online/studios/): one membership across every studio, booking priority
+- [Co-working spaces](https://memberkey.online/coworking/): front-desk join, member events, day pass conversion
 - [Privacy policy](https://memberkey.online/privacy/)

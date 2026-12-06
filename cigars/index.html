@@ -484,7 +484,7 @@
   /* edition switcher (first nav item) */
   .ed-switch { color: var(--p-accent, #c9a55a); }
   .ed-switch__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent, #c9a55a); box-shadow: 0 0 10px rgba(201,165,90,.7); flex: none; }
-  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
   .ed-list a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--p-accent, #c9a55a) 22%, transparent); transition: border-color .2s, background-color .2s; }
   .ed-list a:hover, .ed-list a:focus-visible { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 8%, transparent); }
   .ed-list a[aria-current="page"] { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 12%, transparent); }
@@ -535,6 +535,66 @@
   .ec .gw__back { bottom: auto; top: 68%; }
   .slot--video, .slot--photo { min-height: 0; width: 100%; }
   .ec figcaption { text-align: left; padding-left: 26px; }
+  /* card picker: Membership / Stamps / Points */
+  .cpick { display: grid; gap: 18px; }
+  .cpick__tabs { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid rgba(201,165,90,.35); justify-self: start; background: rgba(13,11,8,.4); }
+  .cpick__tabs button { all: unset; cursor: pointer; padding: 10px 18px; border-radius: 999px; font: 600 14px/1 var(--font-text); letter-spacing: .02em; color: #d8ccb3; transition: background-color .2s, color .2s; }
+  .cpick__tabs button[aria-selected="true"] { background: #c9a55a; color: #0d0b08; }
+  .cpick__tabs button:focus-visible { outline: 2px solid #c9a55a; outline-offset: 2px; }
+  .cpick__fit { margin: 0 0 14px; color: #d8ccb3; font-size: 15px; max-width: 46ch; }
+  .cpick__panel[hidden] { display: none; }
+  .ec__prog--mem .ec__tier { font-size: 34px; letter-spacing: .01em; }
+  /* video frames: four card states */
+  .vf { margin: 40px 0 0; }
+  .vf__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .vf__f { position: relative; display: grid; gap: 12px; align-content: start; padding: 16px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--gold, #c9a55a) 24%, transparent); background: var(--card, #15110b); }
+  .vf__n { position: absolute; top: 12px; right: 14px; font: 600 11px/1 var(--font-text); letter-spacing: .14em; color: #c9a55a; }
+  .vf__f p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .vf__f p strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .vf figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .mc { display: grid; border-radius: 14px; overflow: hidden; background: #0f0c08; border: 1px solid rgba(201,165,90,.35); color: #f3ead8; box-shadow: 0 18px 36px -24px rgba(0,0,0,.9); }
+  .mc__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; }
+  .mc__top b { font: 400 16px/1 var(--font-display); }
+  .mc__top small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #c9a55a; }
+  .mc__strip { position: relative; display: grid; place-items: center; aspect-ratio: 1125 / 432; }
+  .mc__dots { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n), 14px); gap: 7px; }
+  .mc__dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(243,234,216,.55); }
+  .mc__dots i.on { background: #c9a55a; border-color: #c9a55a; box-shadow: 0 0 8px rgba(201,165,90,.6); }
+  .mc__big { position: relative; z-index: 1; font: 400 22px/1.1 var(--font-display); text-align: center; padding: 0 10px; }
+  .mc__foot { padding: 9px 12px 11px; font-size: 12px; color: #d8ccb3; }
+  @media (max-width: 1023px) { .vf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .vf__list { grid-template-columns: minmax(0, 1fr); } }
+  /* nearby without a phone frame: the alert floats on the map */
+  .near--note .nn { position: absolute; right: -2%; bottom: 7%; width: 74%; z-index: 3; margin: 0; background: rgba(28,22,15,.92); border: 1px solid rgba(201,165,90,.45); box-shadow: 0 30px 60px -28px rgba(0,0,0,.9); animation: none; }
+  .near--note .near__txt strong { font-size: 15px; }
+  .near--note .near__txt em { font-size: 13px; }
+  .pnl__ex { margin: 14px 0 0; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  /* reviews flow (no phone screens) */
+  .rvw { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .rvw li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 20px; background: var(--card, #15110b); border: 1px solid color-mix(in srgb, var(--gold, #c9a55a) 22%, transparent); }
+  .rvw li.is-gold { border-color: #c9a55a; background: color-mix(in srgb, #c9a55a 10%, var(--card, #15110b)); }
+  .rvw__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #c9a55a; background: rgba(201,165,90,.12); }
+  .rvw__ic .ic { width: 20px; height: 20px; }
+  .rvw li > span:last-child { display: grid; gap: 3px; }
+  .rvw small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #c9a55a; font-weight: 600; }
+  .rvw strong { font-size: 17px; font-weight: 600; }
+  .rvw em { font-style: normal; color: var(--muted); font-size: 14px; }
+  .rvw__stars { color: #e6cf95; letter-spacing: 2px; font-weight: 400; margin-right: 4px; }
+  /* card section sits on the cream ground: dark copy for picker text */
+  #card .cpick__fit { color: #4a4235; }
+  #card .cpick__tabs { background: rgba(13,11,8,.88); }
+  #card .ec figcaption { color: #6b6255; margin-top: 56px; }
+  /* journey strip slots */
+  .jstrip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+  .jstrip__f { margin: 0; display: grid; gap: 12px; }
+  .slot--strip { aspect-ratio: 16 / 10; min-height: 0; width: 100%; }
+  .jstrip__f.is-held .slot--strip { border-style: dotted; }
+  .jstrip figcaption { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .jstrip figcaption b { font: 600 12px/1 var(--font-text); letter-spacing: .14em; color: #c9a55a; }
+  .jstrip figcaption strong { color: var(--ink); }
+  .slot--strip .slot__tag { white-space: normal; text-align: right; max-width: 80%; }
+  @media (max-width: 1023px) { .jstrip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 559px) { .jstrip { grid-template-columns: minmax(0,1fr); } }
 
 </style>
 </head>
@@ -550,7 +610,7 @@
         <div class="nav__menu ed-menu">
           <div class="wrap">
             <p class="t-label">Member Key editions</p>
-            <ul class="ed-list"><li><a href="/"><span class="ed-list__n">Lounge</span><span class="ed-list__l">Bars, lounges and restaurants</span></a></li><li><a href="/barbershop/"><span class="ed-list__n">Barber</span><span class="ed-list__l">Keep clients in your chair</span></a></li><li><a href="/salon/"><span class="ed-list__n">Salon</span><span class="ed-list__l">Every client back on the books</span></a></li><li><a href="/church/"><span class="ed-list__n">Church</span><span class="ed-list__l">Help every guest find their way back</span></a></li><li><a href="/cigars/" aria-current="page"><span class="ed-list__n">Cigar Lounge</span><span class="ed-list__l">Walk-ins into locker members</span></a></li><li><a href="/hookah/"><span class="ed-list__n">Hookah Lounge</span><span class="ed-list__l">Full couches, midweek too</span></a></li><li><a href="/solopreneur/"><span class="ed-list__n">Solopreneur</span><span class="ed-list__l">A client book that never goes quiet</span></a></li><li><a href="/influencer/"><span class="ed-list__n">Influencer</span><span class="ed-list__l">Followers into members you own</span></a></li></ul>
+            <ul class="ed-list"><li><a href="/"><span class="ed-list__n">Lounge</span><span class="ed-list__l">Bars, lounges and restaurants</span></a></li><li><a href="/barbershop/"><span class="ed-list__n">Barber</span><span class="ed-list__l">Keep clients in your chair</span></a></li><li><a href="/salon/"><span class="ed-list__n">Salon</span><span class="ed-list__l">Every client back on the books</span></a></li><li><a href="/church/"><span class="ed-list__n">Church</span><span class="ed-list__l">Help every guest find their way back</span></a></li><li><a href="/cigars/" aria-current="page"><span class="ed-list__n">Cigar Lounge</span><span class="ed-list__l">Walk-ins into locker members</span></a></li><li><a href="/hookah/"><span class="ed-list__n">Hookah Lounge</span><span class="ed-list__l">Full couches, midweek too</span></a></li><li><a href="/solopreneur/"><span class="ed-list__n">Solopreneur</span><span class="ed-list__l">A client book that never goes quiet</span></a></li><li><a href="/influencer/"><span class="ed-list__n">Influencer</span><span class="ed-list__l">Followers into members you own</span></a></li><li><a href="/music/"><span class="ed-list__n">Music Artist</span><span class="ed-list__l">Fans who hear it first</span></a></li><li><a href="/coffee/"><span class="ed-list__n">Coffee</span><span class="ed-list__l">Make your shop the daily habit</span></a></li><li><a href="/gym/"><span class="ed-list__n">Gym</span><span class="ed-list__l">Keep members showing up</span></a></li><li><a href="/pilates/"><span class="ed-list__n">Pilates</span><span class="ed-list__l">From intro offer to lifer</span></a></li><li><a href="/nails/"><span class="ed-list__n">Nails</span><span class="ed-list__l">Every fill back in your chair</span></a></li><li><a href="/studios/"><span class="ed-list__n">Creative Studios</span><span class="ed-list__l">One membership, every studio</span></a></li><li><a href="/coworking/"><span class="ed-list__n">Co-working</span><span class="ed-list__l">Day passes into members</span></a></li></ul>
           </div>
         </div>
       </div>
@@ -577,7 +637,7 @@
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <div class="slot hero__bg slot--hero" data-slot="A" role="img" aria-label="Deep leather armchairs in a dark wood cigar lounge; a member in a casual blazer taps his phone on a black and gold Member Key stand beside a crystal ashtray and a pour of bourbon; soft smoke in warm amber light"><!-- SLOT A (Hero photo) for Foxx: Deep leather armchairs in a dark wood cigar lounge; a member in a casual blazer taps his phone on a black and gold Member Key stand beside a crystal ashtray and a pour of bourbon; soft smoke in warm amber light --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Hero photo A &middot; in production</span></div>
+    <img class="hero__bg" src="/img/heroes/cigars-hero.webp" alt="Friends in a cigar lounge laugh over cigars while one member taps his phone on a gold-lit Tap for menu stand" width="2048" height="1152" fetchpriority="high" decoding="async" style="--ly-pos: 60% 50%; --ly-pos-phone: 60% 50%">
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
@@ -620,10 +680,11 @@
         <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><span class="tl__when">Tier up</span><h3>Locker member</h3><p>The card upgrades as they climb: a locker, first look at limited releases, a seat at the members' table.</p></li>
       </ol>
       </div></div>
-      <figure class="life-vid"><div class="slot slot--video" data-slot="V" role="img" aria-label="Cigar lounge version of the hero video: a walk-in taps the stand, card lands in Wallet, points add up, a rep night alert lands on his lock screen, he returns with a friend and the card shows a new tier"><!-- SLOT V (Video) for Foxx: Cigar lounge version of the hero video: a walk-in taps the stand, card lands in Wallet, points add up, a rep night alert lands on his lock screen, he returns with a friend and the card shows a new tier --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Video V &middot; in production</span></div></figure>
+      <figure class="life-vid"><div class="slot slot--video" data-slot="V" role="img" aria-label="Cigar lounge version of the hero video: a walk-in taps the stand, card lands in Wallet, points add up, a rep night alert lands on his lock screen, he returns with a friend and the card shows a new tier"><!-- SLOT V (Video) for Foxx: Cigar lounge version of the hero video: a walk-in taps the stand, card lands in Wallet, points add up, a rep night alert lands on his lock screen, he returns with a friend and the card shows a new tier --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Video V &middot; awaiting Foxx</span></div></figure>
     </div>
   </section>
 
+<section class="section" id="journey" aria-labelledby="journey-h"><div class="wrap"><div class="section-head"><h2 id="journey-h">The whole journey. <span class="muted">Tap to toast.</span></h2></div><div class="jstrip"><figure class="jstrip__f"><div class="slot slot--strip" data-slot="J1" role="img" aria-label="Journey step 1: Tap the stand. (awaiting Foxx)"><!-- SLOT J1 (Scene) for Foxx: Journey step 1: Tap the stand. (awaiting Foxx) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Scene J1 &middot; awaiting Foxx</span></div><figcaption><b>01</b><span><strong>Tap the stand.</strong> One tap at the lounge and their card opens. No app, no sign-up line.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J2" role="img" aria-label="Journey step 2: Your lounge, one page. (held pending Paris)"><!-- SLOT J2 (Phone screen (held)) for Foxx: Journey step 2: Your lounge, one page. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J2 &middot; on hold</span></div><figcaption><b>02</b><span><strong>Your lounge, one page.</strong> Rewards, menu, booking, this week and reviews, all in your colours.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J3" role="img" aria-label="Journey step 3: Saved to their wallet. (held pending Paris)"><!-- SLOT J3 (Phone screen (held)) for Foxx: Journey step 3: Saved to their wallet. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J3 &middot; on hold</span></div><figcaption><b>03</b><span><strong>Saved to their wallet.</strong> The card lives next to their boarding passes, ready every visit.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J4" role="img" aria-label="Journey step 4: Tonight&#x27;s humidor. (held pending Paris)"><!-- SLOT J4 (Phone screen (held)) for Foxx: Journey step 4: Tonight&#x27;s humidor. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J4 &middot; on hold</span></div><figcaption><b>04</b><span><strong>Tonight's humidor.</strong> What's new in the walk-in and what's pouring tonight.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J5" role="img" aria-label="Journey step 5: This week, on their phone. (held pending Paris)"><!-- SLOT J5 (Phone screen (held)) for Foxx: Journey step 5: This week, on their phone. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J5 &middot; on hold</span></div><figcaption><b>05</b><span><strong>This week, on their phone.</strong> What's on before they make other plans.</span></figcaption></figure><figure class="jstrip__f"><div class="slot slot--strip" data-slot="J6" role="img" aria-label="Journey step 6: The toast. (awaiting Foxx)"><!-- SLOT J6 (Scene) for Foxx: Journey step 6: The toast. (awaiting Foxx) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Scene J6 &middot; awaiting Foxx</span></div><figcaption><b>06</b><span><strong>The toast.</strong> Two glasses, one good cigar, and a member who brought a friend.</span></figcaption></figure></div></div></section>
   <section class="section ground-surface" id="rewards" aria-labelledby="rewards-h">
     <div class="wrap grid grid--middle">
       <div class="span-5 stack-5">
@@ -650,6 +711,7 @@
     </div>
   </section>
 
+
   <section class="section ground-inverse" id="card" aria-labelledby="card-h">
     <div class="wrap grid grid--middle">
       <div class="span-5 stack-5">
@@ -675,10 +737,11 @@
     </div>
   </section>
 
+
   <section class="section" id="regulars" aria-labelledby="reg-h">
     <div class="wrap grid grid--middle">
       <div class="span-6">
-        <figure class="reg__photo"><div class="slot slot--photo" data-slot="B" role="img" aria-label="Two regulars laughing in club chairs, cigars in hand, the walk-in humidor glowing behind them; natural, candid"><!-- SLOT B (Photo) for Foxx: Two regulars laughing in club chairs, cigars in hand, the walk-in humidor glowing behind them; natural, candid --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Photo B &middot; in production</span></div></figure>
+        <figure class="reg__photo"><div class="slot slot--photo" data-slot="B" role="img" aria-label="Two regulars laughing in club chairs, cigars in hand, the walk-in humidor glowing behind them; natural, candid"><!-- SLOT B (Photo) for Foxx: Two regulars laughing in club chairs, cigars in hand, the walk-in humidor glowing behind them; natural, candid --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Photo B &middot; awaiting Foxx</span></div></figure>
       </div>
       <div class="span-5 start-8 stack-5">
         <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.8.8 3 2.7 3 5"/></svg>Regulars</p>
@@ -835,7 +898,7 @@
           <p class="footer__lede">Done-for-you membership and loyalty for cigar lounges. Charlotte, NC.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Program</h3><ul><li><a href="#gaps">The gaps</a></li><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#rewards">Autopilot</a></li><li><a href="#card">The card</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Editions</h3><ul><li><a href="/">Lounge</a></li><li><a href="/barbershop/">Barber</a></li><li><a href="/salon/">Salon</a></li><li><a href="/church/">Church</a></li><li><a href="/cigars/" aria-current="page">Cigar Lounge</a></li><li><a href="/hookah/">Hookah Lounge</a></li><li><a href="/solopreneur/">Solopreneur</a></li><li><a href="/influencer/">Influencer</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Editions</h3><ul><li><a href="/">Lounge</a></li><li><a href="/barbershop/">Barber</a></li><li><a href="/salon/">Salon</a></li><li><a href="/church/">Church</a></li><li><a href="/cigars/" aria-current="page">Cigar Lounge</a></li><li><a href="/hookah/">Hookah Lounge</a></li><li><a href="/solopreneur/">Solopreneur</a></li><li><a href="/influencer/">Influencer</a></li><li><a href="/music/">Music Artist</a></li><li><a href="/coffee/">Coffee</a></li><li><a href="/gym/">Gym</a></li><li><a href="/pilates/">Pilates</a></li><li><a href="/nails/">Nails</a></li><li><a href="/studios/">Creative Studios</a></li><li><a href="/coworking/">Co-working</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quote">Get a quote</a></li><li><a href="#faq">FAQ</a></li><li><a href="/">memberkey.online</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -920,6 +983,11 @@ d.querySelectorAll('[data-demo-close]').forEach(function(b){b.addEventListener('
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 var tq=d.querySelector('[data-demo-to-quote]');if(tq)tq.addEventListener('click',function(){d.close();var q=document.querySelector('.qt__btn');q&&q.click();});
 if(location.hash==='#book-a-demo')open();})();
+</script>
+<script>
+(function(){var w=document.querySelector('.cpick');if(!w)return;var tabs=[].slice.call(w.querySelectorAll('[role=tab]'));
+function sel(k,f){tabs.forEach(function(t,j){var on=j===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(f)tabs[k].focus();}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){sel(k)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();sel((k+1)%tabs.length,1)}if(e.key==='ArrowLeft'){e.preventDefault();sel((k+tabs.length-1)%tabs.length,1)}});});})();
 </script>
 </body>
 </html>

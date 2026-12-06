@@ -441,7 +441,7 @@
   .leaks__head { margin-bottom: clamp(40px, 6vw, 72px); }
   .leaks__photo { margin: 0; }
   .leaks__photo img { display: block; width: 100%; height: auto; border-radius: 22px; }
-  .leaks { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+  .leaks { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 20px; }
   .leak { padding: 26px 24px 28px; border-radius: 20px; background: var(--p-inv-surface); display: grid; align-content: start; gap: 12px; }
   .leak__p { margin: 0; font-size: 15px; color: var(--p-inv-muted); } .leak__p s { text-decoration-color: rgba(13,11,8,.4); }
   .leak__p b { display: block; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a6628; margin-bottom: 6px; }
@@ -482,7 +482,7 @@
   /* edition switcher (first nav item) */
   .ed-switch { color: var(--p-accent, #c9a55a); }
   .ed-switch__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent, #c9a55a); box-shadow: 0 0 10px rgba(201,165,90,.7); flex: none; }
-  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
   .ed-list a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--p-accent, #c9a55a) 22%, transparent); transition: border-color .2s, background-color .2s; }
   .ed-list a:hover, .ed-list a:focus-visible { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 8%, transparent); }
   .ed-list a[aria-current="page"] { border-color: var(--p-accent, #c9a55a); background: color-mix(in srgb, var(--p-accent, #c9a55a) 12%, transparent); }
@@ -492,6 +492,116 @@
   .ed-menu .t-label { color: var(--muted); margin: 0 0 14px; }
   @media (min-width: 1024px) and (max-width: 1279px) { .nav__item--ed ~ .nav__item:nth-last-child(-n+3) { display: none; } }
   @media (max-width: 1023px) { .ed-list { grid-template-columns: minmax(0,1fr); gap: 6px; } .ed-list a { padding: 12px 14px; } .ed-list__n { font-size: 18px; } }
+</style>
+<style>
+.pay__in{padding:30px 28px 24px}
+.pay__list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.pay__r{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border:1.5px solid #15110b;border-radius:16px;background:#fff}
+.pay__logo{flex:none;width:46px;height:46px;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pay__logo svg{width:100%;height:100%;display:block}
+.pay__t{flex:1;display:grid;gap:2px}.pay__t b{font:600 18px/1.15 var(--font-display)}.pay__t small{font-size:13px;color:#6b6255}
+.pay__ex{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b6255}
+</style>
+<style>  /* edition extras */
+  .ed-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #c9a55a; font-weight: 600; }
+  .ed-kicker::before { content: ""; width: 26px; height: 1px; background: #c9a55a; }
+  /* marked imagery slots: Foxx's photographs go here once Paris approves them (never stock) */
+  .slot { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 260px;
+    background: radial-gradient(70% 80% at 72% 38%, rgba(201,165,90,.20), transparent 62%), radial-gradient(50% 60% at 15% 90%, rgba(201,165,90,.10), transparent 70%), linear-gradient(160deg, #1d1810, #0d0b08 70%);
+    border: 1px dashed rgba(201,165,90,.38); border-radius: 22px; }
+  .slot::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(201,165,90,.035) 0 2px, transparent 2px 14px); pointer-events: none; }
+  .slot__mark { width: 84px; height: auto; opacity: .22; filter: grayscale(.2); }
+  .slot__tag { position: absolute; right: 16px; bottom: 14px; z-index: 1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(243,234,216,.55); border: 1px solid rgba(201,165,90,.35); border-radius: 999px; padding: 6px 12px; background: rgba(13,11,8,.55); }
+  .hero--photo > .slot--hero { border: 0; border-radius: 0; min-height: 0; }
+  .hero--photo > .slot--hero .slot__mark { width: clamp(140px, 18vw, 260px); opacity: .16; position: absolute; right: 12%; top: 50%; transform: translateY(-50%); }
+  .hero--photo > .slot--hero .slot__tag { bottom: 22px; right: 22px; }
+  .slot--photo { aspect-ratio: 3 / 2; }
+  .slot--video { aspect-ratio: 16 / 9; border-radius: 22px; }
+  .life-vid:has(.slot) { border: 0; background: none; }
+  @media (max-width: 1023px) { .hero--photo > .slot--hero .slot__mark { right: 50%; transform: translate(50%, -50%); top: 30%; } }
+  /* edition card (a tier / progress strip instead of stamps) */
+  .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(201,165,90,.35), transparent 60%), linear-gradient(120deg, #2a2116, #120f0a); }
+  .ec--plum .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(201,165,90,.30), transparent 60%), linear-gradient(120deg, #2a1622, #120a10); }
+  .ec--sage .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(201,165,90,.30), transparent 60%), linear-gradient(120deg, #1c231a, #0c100b); }
+  .ec--ember .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(214,140,70,.35), transparent 60%), linear-gradient(120deg, #2b1a10, #120b07); }
+  .ec--smoke .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(150,120,200,.28), transparent 60%), linear-gradient(120deg, #1d1827, #0d0b12); }
+  .ec--ivory .ec__strip { background: radial-gradient(80% 120% at 80% 0%, rgba(243,234,216,.22), transparent 60%), linear-gradient(120deg, #2a2418, #14110b); }
+  .ec__strip::before { content: ""; position: absolute; inset: 0; background: url(/img/brand/member-key-monogram.png) 88% 50% / 22% auto no-repeat; opacity: .10; }
+  .ec__prog { position: absolute; inset: 0; display: grid; align-content: center; gap: 10px; padding: 0 22px; color: #f3ead8; }
+  .ec__tier { font-family: var(--font-display); font-size: 30px; line-height: 1; }
+  .ec__bar { display: block; height: 8px; border-radius: 99px; background: rgba(243,234,216,.16); overflow: hidden; }
+  .ec__bar i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: linear-gradient(90deg, #b8924a, #e6cf95); }
+  .ec__prog small { font-size: 12px; color: #d8ccb3; letter-spacing: .02em; }
+  .ec .gw__back { gap: 6px; }
+  .ec .gw__back b + b { background: transparent; color: #0d0b08; border: 1px solid rgba(13,11,8,.25); }
+  .slot__tag { white-space: nowrap; }
+  .hero--photo > .slot--hero .slot__tag { position: absolute !important; left: auto !important; top: auto !important; }
+  .reg__photo .slot { width: 100%; }
+  .life-vid:has(.slot)::before, .life-vid:has(.slot)::after { display: none; }
+  .life-vid:has(.slot) { overflow: visible; }
+  .ec .gw__back { bottom: auto; top: 68%; }
+  .slot--video, .slot--photo { min-height: 0; width: 100%; }
+  .ec figcaption { text-align: left; padding-left: 26px; }
+  /* card picker: Membership / Stamps / Points */
+  .cpick { display: grid; gap: 18px; }
+  .cpick__tabs { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid rgba(201,165,90,.35); justify-self: start; background: rgba(13,11,8,.4); }
+  .cpick__tabs button { all: unset; cursor: pointer; padding: 10px 18px; border-radius: 999px; font: 600 14px/1 var(--font-text); letter-spacing: .02em; color: #d8ccb3; transition: background-color .2s, color .2s; }
+  .cpick__tabs button[aria-selected="true"] { background: #c9a55a; color: #0d0b08; }
+  .cpick__tabs button:focus-visible { outline: 2px solid #c9a55a; outline-offset: 2px; }
+  .cpick__fit { margin: 0 0 14px; color: #d8ccb3; font-size: 15px; max-width: 46ch; }
+  .cpick__panel[hidden] { display: none; }
+  .ec__prog--mem .ec__tier { font-size: 34px; letter-spacing: .01em; }
+  /* video frames: four card states */
+  .vf { margin: 40px 0 0; }
+  .vf__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .vf__f { position: relative; display: grid; gap: 12px; align-content: start; padding: 16px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--gold, #c9a55a) 24%, transparent); background: var(--card, #15110b); }
+  .vf__n { position: absolute; top: 12px; right: 14px; font: 600 11px/1 var(--font-text); letter-spacing: .14em; color: #c9a55a; }
+  .vf__f p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .vf__f p strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .vf figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .mc { display: grid; border-radius: 14px; overflow: hidden; background: #0f0c08; border: 1px solid rgba(201,165,90,.35); color: #f3ead8; box-shadow: 0 18px 36px -24px rgba(0,0,0,.9); }
+  .mc__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; }
+  .mc__top b { font: 400 16px/1 var(--font-display); }
+  .mc__top small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #c9a55a; }
+  .mc__strip { position: relative; display: grid; place-items: center; aspect-ratio: 1125 / 432; }
+  .mc__dots { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n), 14px); gap: 7px; }
+  .mc__dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(243,234,216,.55); }
+  .mc__dots i.on { background: #c9a55a; border-color: #c9a55a; box-shadow: 0 0 8px rgba(201,165,90,.6); }
+  .mc__big { position: relative; z-index: 1; font: 400 22px/1.1 var(--font-display); text-align: center; padding: 0 10px; }
+  .mc__foot { padding: 9px 12px 11px; font-size: 12px; color: #d8ccb3; }
+  @media (max-width: 1023px) { .vf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .vf__list { grid-template-columns: minmax(0, 1fr); } }
+  /* nearby without a phone frame: the alert floats on the map */
+  .near--note .nn { position: absolute; right: -2%; bottom: 7%; width: 74%; z-index: 3; margin: 0; background: rgba(28,22,15,.92); border: 1px solid rgba(201,165,90,.45); box-shadow: 0 30px 60px -28px rgba(0,0,0,.9); animation: none; }
+  .near--note .near__txt strong { font-size: 15px; }
+  .near--note .near__txt em { font-size: 13px; }
+  .pnl__ex { margin: 14px 0 0; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  /* reviews flow (no phone screens) */
+  .rvw { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .rvw li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 20px; background: var(--card, #15110b); border: 1px solid color-mix(in srgb, var(--gold, #c9a55a) 22%, transparent); }
+  .rvw li.is-gold { border-color: #c9a55a; background: color-mix(in srgb, #c9a55a 10%, var(--card, #15110b)); }
+  .rvw__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #c9a55a; background: rgba(201,165,90,.12); }
+  .rvw__ic .ic { width: 20px; height: 20px; }
+  .rvw li > span:last-child { display: grid; gap: 3px; }
+  .rvw small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #c9a55a; font-weight: 600; }
+  .rvw strong { font-size: 17px; font-weight: 600; }
+  .rvw em { font-style: normal; color: var(--muted); font-size: 14px; }
+  .rvw__stars { color: #e6cf95; letter-spacing: 2px; font-weight: 400; margin-right: 4px; }
+  /* card section sits on the cream ground: dark copy for picker text */
+  #card .cpick__fit { color: #4a4235; }
+  #card .cpick__tabs { background: rgba(13,11,8,.88); }
+  #card .ec figcaption { color: #6b6255; margin-top: 56px; }
+  /* journey strip slots */
+  .jstrip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+  .jstrip__f { margin: 0; display: grid; gap: 12px; }
+  .slot--strip { aspect-ratio: 16 / 10; min-height: 0; width: 100%; }
+  .jstrip__f.is-held .slot--strip { border-style: dotted; }
+  .jstrip figcaption { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .jstrip figcaption b { font: 600 12px/1 var(--font-text); letter-spacing: .14em; color: #c9a55a; }
+  .jstrip figcaption strong { color: var(--ink); }
+  .slot--strip .slot__tag { white-space: normal; text-align: right; max-width: 80%; }
+  @media (max-width: 1023px) { .jstrip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 559px) { .jstrip { grid-template-columns: minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -505,7 +615,7 @@
         <div class="nav__menu ed-menu">
           <div class="wrap">
             <p class="t-label">Member Key editions</p>
-            <ul class="ed-list"><li><a href="/"><span class="ed-list__n">Lounge</span><span class="ed-list__l">Bars, lounges and restaurants</span></a></li><li><a href="/barbershop/" aria-current="page"><span class="ed-list__n">Barber</span><span class="ed-list__l">Keep clients in your chair</span></a></li><li><a href="/salon/"><span class="ed-list__n">Salon</span><span class="ed-list__l">Every client back on the books</span></a></li><li><a href="/church/"><span class="ed-list__n">Church</span><span class="ed-list__l">Help every guest find their way back</span></a></li><li><a href="/cigars/"><span class="ed-list__n">Cigar Lounge</span><span class="ed-list__l">Walk-ins into locker members</span></a></li><li><a href="/hookah/"><span class="ed-list__n">Hookah Lounge</span><span class="ed-list__l">Full couches, midweek too</span></a></li><li><a href="/solopreneur/"><span class="ed-list__n">Solopreneur</span><span class="ed-list__l">A client book that never goes quiet</span></a></li><li><a href="/influencer/"><span class="ed-list__n">Influencer</span><span class="ed-list__l">Followers into members you own</span></a></li></ul>
+            <ul class="ed-list"><li><a href="/"><span class="ed-list__n">Lounge</span><span class="ed-list__l">Bars, lounges and restaurants</span></a></li><li><a href="/barbershop/" aria-current="page"><span class="ed-list__n">Barber</span><span class="ed-list__l">Keep clients in your chair</span></a></li><li><a href="/salon/"><span class="ed-list__n">Salon</span><span class="ed-list__l">Every client back on the books</span></a></li><li><a href="/church/"><span class="ed-list__n">Church</span><span class="ed-list__l">Help every guest find their way back</span></a></li><li><a href="/cigars/"><span class="ed-list__n">Cigar Lounge</span><span class="ed-list__l">Walk-ins into locker members</span></a></li><li><a href="/hookah/"><span class="ed-list__n">Hookah Lounge</span><span class="ed-list__l">Full couches, midweek too</span></a></li><li><a href="/solopreneur/"><span class="ed-list__n">Solopreneur</span><span class="ed-list__l">A client book that never goes quiet</span></a></li><li><a href="/influencer/"><span class="ed-list__n">Influencer</span><span class="ed-list__l">Followers into members you own</span></a></li><li><a href="/music/"><span class="ed-list__n">Music Artist</span><span class="ed-list__l">Fans who hear it first</span></a></li><li><a href="/coffee/"><span class="ed-list__n">Coffee</span><span class="ed-list__l">Make your shop the daily habit</span></a></li><li><a href="/gym/"><span class="ed-list__n">Gym</span><span class="ed-list__l">Keep members showing up</span></a></li><li><a href="/pilates/"><span class="ed-list__n">Pilates</span><span class="ed-list__l">From intro offer to lifer</span></a></li><li><a href="/nails/"><span class="ed-list__n">Nails</span><span class="ed-list__l">Every fill back in your chair</span></a></li><li><a href="/studios/"><span class="ed-list__n">Creative Studios</span><span class="ed-list__l">One membership, every studio</span></a></li><li><a href="/coworking/"><span class="ed-list__n">Co-working</span><span class="ed-list__l">Day passes into members</span></a></li></ul>
           </div>
         </div>
       </div>
@@ -532,13 +642,13 @@
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/barber/barber-chair.jpg" srcset="img/barber/barber-chair@sm.jpg 960w, img/barber/barber-chair.jpg 1920w" sizes="100vw" alt="A barber in a black apron gives a client a skin fade in a leather barber chair, warm light and brass fittings behind them" width="1920" height="1280" fetchpriority="high" style="--ly-pos: 30% 50%; --ly-pos-phone: 62% 50%">
+    <img class="hero__bg" src="/img/heroes/barbershop-hero.webp" alt="A barber and a client smile as the client taps his phone on a gold-lit Tap to become a member stand in a warm barbershop" width="2048" height="1152" fetchpriority="high" decoding="async" style="--ly-pos: 55% 50%; --ly-pos-phone: 62% 50%">
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Keep your clients in your chair</h1>
         <p class="hero__lead">Clients drift to whoever's chair is open. Member Key puts your card in their wallet and reminds them to book two weeks after every cut. We run it. You cut.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button><button class="btn btn--secondary" type="button" data-pay-open aria-haspopup="dialog" aria-controls="pay-dlg">Pay Here</button></div>
       </div>
     </div></div>
   </section>
@@ -577,6 +687,7 @@
     </div>
   </section>
 
+  <section class="section" id="journey" aria-labelledby="journey-h"><div class="wrap"><div class="section-head"><h2 id="journey-h">The whole journey. <span class="muted">Tap to handshake.</span></h2></div><div class="jstrip"><figure class="jstrip__f"><div class="slot slot--strip" data-slot="J1" role="img" aria-label="Journey step 1: Tap the stand. (awaiting Foxx)"><!-- SLOT J1 (Scene) for Foxx: Journey step 1: Tap the stand. (awaiting Foxx) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Scene J1 &middot; awaiting Foxx</span></div><figcaption><b>01</b><span><strong>Tap the stand.</strong> One tap at the shop and their card opens. No app, no sign-up line.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J2" role="img" aria-label="Journey step 2: Your shop, one page. (held pending Paris)"><!-- SLOT J2 (Phone screen (held)) for Foxx: Journey step 2: Your shop, one page. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J2 &middot; on hold</span></div><figcaption><b>02</b><span><strong>Your shop, one page.</strong> Rewards, menu, booking, this week and reviews, all in your colours.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J3" role="img" aria-label="Journey step 3: Saved to their wallet. (held pending Paris)"><!-- SLOT J3 (Phone screen (held)) for Foxx: Journey step 3: Saved to their wallet. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J3 &middot; on hold</span></div><figcaption><b>03</b><span><strong>Saved to their wallet.</strong> The card lives next to their boarding passes, ready every visit.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J4" role="img" aria-label="Journey step 4: The service menu. (held pending Paris)"><!-- SLOT J4 (Phone screen (held)) for Foxx: Journey step 4: The service menu. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J4 &middot; on hold</span></div><figcaption><b>04</b><span><strong>The service menu.</strong> Cuts, add-ons and your Book button, without a DM.</span></figcaption></figure><figure class="jstrip__f is-held"><div class="slot slot--strip" data-slot="J5" role="img" aria-label="Journey step 5: This week, on their phone. (held pending Paris)"><!-- SLOT J5 (Phone screen (held)) for Foxx: Journey step 5: This week, on their phone. (held pending Paris) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Phone screen (held) J5 &middot; on hold</span></div><figcaption><b>05</b><span><strong>This week, on their phone.</strong> What's on before they make other plans.</span></figcaption></figure><figure class="jstrip__f"><div class="slot slot--strip" data-slot="J6" role="img" aria-label="Journey step 6: The handshake. (awaiting Foxx)"><!-- SLOT J6 (Scene) for Foxx: Journey step 6: The handshake. (awaiting Foxx) --><img class="slot__mark" src="/img/brand/member-key-monogram.png" alt="" width="212" height="205"><span class="slot__tag">Scene J6 &middot; awaiting Foxx</span></div><figcaption><b>06</b><span><strong>The handshake.</strong> Fresh cut, firm handshake. See you in two weeks.</span></figcaption></figure></div></div></section>
   <section class="section ground-surface" id="rewards" aria-labelledby="rewards-h">
     <div class="wrap grid grid--middle">
       <div class="span-5 stack-5">
@@ -693,6 +804,15 @@
       <p class="qt__note">We set it up and we run it. You never log in.</p>
     </div>
   </section>
+    <dialog class="qd pay" id="pay-dlg" aria-labelledby="pay-h">
+    <div class="pay__in">
+      <button class="qd__x" type="button" data-pay-close aria-label="Close">&times;</button>
+      <h2 id="pay-h" class="qd__h">Pay Here</h2>
+      <p class="qd__p">Every barber's page gets a Pay Here button. Clients pick how they pay and it opens the barber's own account. Money goes straight to the barber. We never touch it.</p>
+      <ul class="pay__list"><li class="pay__r"><span class="pay__logo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#000"/><path fill="#fff" d="M17.6 17.3c-1.6 0-3.2 1.2-4 2.9-1.4 2.7-.9 6.8 1.1 9.8.9 1.4 2.1 2.6 3.4 2.6 1.1 0 1.5-.7 2.9-.7s1.8.7 2.9.7 2.3-1.1 3.2-2.5c.6-.9 1-1.8 1.3-2.4-1.9-.7-3.1-2.5-3.1-4.6 0-1.8.9-3.2 2.3-4-.8-1.1-2-1.8-3.5-1.8-1.2 0-2.1.7-2.9.7-.9 0-1.7-.7-2.6-.7zm5.9-3.4c-.9.7-1.4 1.7-1.3 2.8 1.1 0 2.1-.6 2.7-1.4.6-.7 1-1.7.9-2.7-1 .1-1.8.5-2.3 1.3z" transform="translate(0 -3) scale(1)"/><text x="24" y="42" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="9.5" fill="#fff">Pay</text></svg></span><span class="pay__t"><b>Apple Pay</b><small>Tap to pay from your iPhone</small></span><span class="pay__ex">Set per barber</span></li><li class="pay__r"><span class="pay__logo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#00D632"/><path fill="#fff" d="M26.3 10.5v2.6c2.6.4 4.6 1.7 5.7 3.6l-3.4 2.1c-.6-1.2-1.8-2-3.5-2-1.9 0-3 .9-3 2.1 0 1.4 1.4 1.9 4 2.6 3.6 1 6.4 2.4 6.4 6 0 3-2.2 5.2-5.8 5.7v2.6h-3.2v-2.5c-3.3-.4-5.7-2.2-6.6-4.8l3.7-1.7c.6 1.8 2.1 3 4.3 3 2 0 3.2-.9 3.2-2.3 0-1.5-1.4-2.1-4.3-2.9-3.2-.9-6-2.1-6-5.6 0-2.7 2-4.7 5.2-5.2v-2.6z"/></svg></span><span class="pay__t"><b>Cash App</b><small>Pay your barber's $cashtag</small></span><span class="pay__ex">Set per barber</span></li><li class="pay__r"><span class="pay__logo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#3D95CE"/><path fill="#fff" d="M35.3 11.6c1 1.7 1.4 3.4 1.4 5.6 0 7-6 16-10.9 22.4H14.6L10 12.6l9.8-1 2.5 20c2.3-3.7 5.2-9.5 5.2-13.4 0-2.1-.4-3.6-.9-4.8z"/></svg></span><span class="pay__t"><b>Venmo</b><small>Pay your barber's Venmo</small></span><span class="pay__ex">Set per barber</span></li><li class="pay__r"><span class="pay__logo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#6D1ED4"/><path fill="#fff" d="M13 13h22v5.6L21.6 31.4H35V37H13v-5.4l13.4-12.9H13z"/><rect x="21.2" y="9" width="5.6" height="30" rx="1.2" fill="#fff"/></svg></span><span class="pay__t"><b>Zelle</b><small>Send from your bank app</small></span><span class="pay__ex">Set per barber</span></li></ul>
+      <p class="qd__legal">Each rail goes live once the barber's handle is added. Apple Pay uses the barber's own checkout link.</p>
+    </div>
+  </dialog>
   <dialog class="qd" id="quote-dlg" aria-labelledby="qd-h">
     <div class="qd__in">
       <aside class="qd__side" aria-hidden="true">
@@ -876,5 +996,6 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});
 var tq=d.querySelector('[data-demo-to-quote]');if(tq)tq.addEventListener('click',function(){d.close();var q=document.querySelector('.qt__btn');q&&q.click();});
 if(location.hash==='#book-a-demo')open();})();
 </script>
+<script>(function(){var d=document.getElementById('pay-dlg');if(!d)return;document.querySelectorAll('[data-pay-open]').forEach(function(x){x.addEventListener('click',function(){d.showModal?d.showModal():d.setAttribute('open','')})});d.querySelectorAll('[data-pay-close]').forEach(function(x){x.addEventListener('click',function(){d.close()})});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
 </body>
 </html>
