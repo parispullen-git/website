@@ -197,7 +197,9 @@
   .figs__h { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 38px); margin: 48px 0 0; }
   .figs__src { font-size: 13px; opacity: .6; margin-top: 18px; max-width: 900px; line-height: 1.5; }
   .pos { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-  .pos li { list-style: none; background: #f4efe6; border-radius: 14px; padding: 18px 26px; display: grid; place-items: center; min-width: 190px; }
+  .pos li { list-style: none; border: 1px solid rgba(201,165,90,.28); border-radius: 14px; padding: 18px 26px; display: grid; place-items: center; min-width: 190px; }
+  .pos__t { grid-auto-flow: column; gap: 10px; font-weight: 600; font-size: 20px; color: #f4efe6; }
+  .pos .pos__t img { height: 26px; width: 26px; }
   .pos img { height: 34px; width: auto; max-width: 150px; object-fit: contain; }
   @media (max-width: 640px) { .pos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .pos li { min-width: 0; padding: 16px 12px; } .pos img { height: 28px; max-width: 120px; } }
   .integ { margin-top: 28px; font-size: 16px; line-height: 1.6; max-width: 900px; }
@@ -762,8 +764,8 @@
           <ol class="nums"><li>Send us your member list or export</li><li>We bring members and their stamps across</li><li>You carry on, with nothing lost</li></ol>
         </div>
       </div>
-      <ul class="pos" aria-label="Point of sale systems we connect with" style="padding:0"><li><img src="img/pos/toast.png" alt="Toast" loading="lazy" width="264" height="72"></li><li><img src="img/pos/square.png" alt="Square" loading="lazy" width="286" height="76"></li><li><img src="img/pos/clover.png" alt="Clover" loading="lazy" width="287" height="73"></li><li><img src="img/pos/lightspeed.png" alt="Lightspeed" loading="lazy" width="280" height="67"></li></ul>
-      <p class="integ"><strong>Also connects with</strong>Shopify, Lightspeed (retail), Stripe, PayPal, Zapier, Make, and API and webhooks. We start beside your current system so nothing changes behind the bar on day one, and each connection is confirmed for your setup before launch.</p>
+      <ul class="pos" aria-label="Point of sale systems we connect with" style="padding:0"><li><img src="img/pos/toast.png" alt="Toast" loading="lazy" width="264" height="72"></li><li><img src="img/pos/square.png" alt="Square" loading="lazy" width="286" height="76"></li><li><img src="img/pos/clover.png" alt="Clover" loading="lazy" width="287" height="73"></li><li><img src="img/pos/lightspeed.png" alt="Lightspeed" loading="lazy" width="280" height="67"></li><li class="pos__t"><img src="img/pos/shopify.svg" alt="" width="26" height="26" loading="lazy"><span>Shopify</span></li><li class="pos__t"><img src="img/pos/stripe.svg" alt="" width="26" height="26" loading="lazy"><span>Stripe</span></li><li class="pos__t"><img src="img/pos/paypal.svg" alt="" width="26" height="26" loading="lazy"><span>PayPal</span></li><li class="pos__t"><img src="img/pos/zapier.svg" alt="" width="26" height="26" loading="lazy"><span>Zapier</span></li><li class="pos__t"><img src="img/pos/make.svg" alt="" width="26" height="26" loading="lazy"><span>Make</span></li></ul>
+      <p class="integ"><strong>Also</strong>API and webhooks for anything else. Lightspeed is for retail venues. We start beside your current system so nothing changes behind the bar on day one, and each connection is confirmed for your setup before launch.</p>
     </div>
   </section>
 
