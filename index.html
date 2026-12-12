@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loyalty, Membership &amp; Rewards Programs in Charlotte, NC | Member Key</title>
-<meta name="description" content="Done-for-you loyalty, membership and rewards programs for Charlotte restaurants, bars and lounges. Wallet cards, automated messages and Google reviews, run for you.">
+<meta name="description" content="Done-for-you loyalty, membership and rewards programs for Charlotte restaurants, bars and lounges. Tap-to-join stands, wallet cards, automated messages and Google reviews, run for you.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Member Key: loyalty and rewards programs, run for Charlotte venues">
 <meta property="og:site_name" content="Member Key">
@@ -190,6 +190,15 @@
   .tile .chips { margin-top: 6px; }
   .nums { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: n; display: grid; gap: 12px; }
   .nums li { counter-increment: n; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin: 36px 0 12px; }
+  .fig { display: grid; gap: 10px; align-content: start; padding: 28px; border-radius: 20px; border: 1px solid rgba(201,165,90,.28); background: rgba(201,165,90,.05); }
+  .fig strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; color: var(--gold); letter-spacing: -.02em; }
+  .fig span { font-size: 17px; line-height: 1.45; }
+  .figs__h { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 38px); margin: 48px 0 0; }
+  .figs__src { font-size: 13px; opacity: .6; margin-top: 18px; max-width: 900px; line-height: 1.5; }
+  .integ { margin-top: 28px; font-size: 16px; line-height: 1.6; max-width: 900px; }
+  .integ strong { color: var(--gold); letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin-right: 8px; }
+  @media (max-width: 760px) { .figs { grid-template-columns: minmax(0,1fr); gap: 14px; } }
   .nums li::before { content: counter(n); width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #0d0b08; display: grid; place-items: center; font-size: 12px; flex: none; }
   @media (max-width: 860px) { .duo { grid-template-columns: minmax(0,1fr); } .tile { padding: 24px; } }
   /* three steps */
@@ -507,7 +516,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Loyalty for your bar, run for you</h1>
-        <p class="hero__lead">Guests tap a stand at the table and a members card lands in Apple or Google Wallet. We run the rewards, messages and Google reviews.</p>
+        <p class="hero__lead">Guests tap a stand at the table and a members card lands in Apple or Google Wallet. No app, no email. We run the rewards, the messages and the Google reviews.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#contact" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#quote">Get a quote</a></div>
       </div>
     </div></div>
@@ -519,8 +528,8 @@
         <div class="section-head">
           <h2 id="why-h">Built so owners can stay on the floor. <span class="muted">Loyalty software hands you one more dashboard. We hand you regulars.</span></h2>
         </div>
-        <p class="t-lead">The big groups have marketing teams that know every guest by name. An independent owner has a bar to run.</p>
-        <p>So we built the whole program as a service. Your guests get a members page like this one: menu, reservations, the week ahead, and a card in their wallet in a few taps. You get the guests back and a short brief each week. You never log in to anything.</p>
+        <p class="t-lead">You run the room. We run the retention. The big groups have marketing teams that know every guest by name. An independent owner has a bar to run.</p>
+        <p>So we built the whole program as a service. Guests tap a stand and get a members page like this one: menu, reservations, the week ahead, and a card in their wallet in under a minute. You get the guests back and a short brief each week. You never log in to anything.</p>
         <p>Member Key started in Charlotte, with venues we drink in ourselves.</p>
       </div>
       <div class="span-6 start-7">
@@ -543,6 +552,27 @@
     </div>
   </section>
 
+  <section class="section ground-surface" id="reach" aria-labelledby="reach-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reach-h">Stop renting your reach. <span class="muted">Own a spot next to their boarding pass.</span></h2>
+      </div>
+      <p class="t-lead">You built the following. The algorithm decides who sees it. A wallet card lives on the phone they check all day, and when it changes, they see it.</p>
+      <div class="figs">
+        <div class="fig"><strong>3 to 5%</strong><span>of your followers see a typical Instagram post</span></div>
+        <div class="fig"><strong>Under 2%</strong><span>is where promo email clicks often land</span></div>
+        <div class="fig"><strong>20 to 40%</strong><span>tap rates wallet vendors report in well-run programs</span></div>
+      </div>
+      <h3 class="figs__h">The fourth visit is where regulars are made.</h3>
+      <div class="figs">
+        <div class="fig"><strong>46%</strong><span>of first-time guests come back. Fewer than half.</span></div>
+        <div class="fig"><strong>About 90%</strong><span>come back again once they have made four visits</span></div>
+        <div class="fig"><strong>25.2&times;</strong><span>is what a guest with ten or more visits is worth next to a one-visit guest</span></div>
+      </div>
+      <p class="figs__src">Instagram reach: Socialinsider 2025 to 2026 study. Email and wallet figures: Passmint, vendor-reported rather than an audited study. Return rates and guest value: Paytronix 2026 Loyalty Report, full-service restaurants.</p>
+    </div>
+  </section>
+
   <section class="section" id="lifecycle" aria-labelledby="life-h" style="--h: 1">
     <div class="wrap">
       <div class="life-track"><div class="life-pin">
@@ -551,13 +581,13 @@
         <h2 id="life-h">Every guest, from first tap to regular. <span class="muted">We run each moment for you, on schedule.</span></h2>
       </div>
       <ol class="tl">
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><span class="tl__when">At the table</span><h3>The tap</h3><p>One tap on the stand opens your page. No app to download.</p></li>
-        <li class="tl__step is-key"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.5l2 2 4-4"/></svg></span><span class="tl__when">In a few taps</span><h3>Member</h3><p>Name, phone and birthday. The card drops into their wallet.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><span class="tl__when">At the table</span><h3>The tap</h3><p>One tap or a scan opens your page. No app, no password.</p></li>
+        <li class="tl__step is-key"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11.5l2 2 4-4"/></svg></span><span class="tl__when">In a few taps</span><h3>Member</h3><p>First name, last name, phone and birthday. No email. The card drops into their wallet.</p></li>
         <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="tl__when">On day one</span><h3>Welcome stamps</h3><p>They start with one or two stamps, so the card is never empty.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tl__when">Between visits</span><h3>This week</h3><p>Your events land on their lock screen. Three a week at most.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tl__when">Between visits</span><h3>This week</h3><p>Your real lineup lands on their lock screen, paced so nobody tunes out.</p></li>
         <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="tl__when">Walking past</span><h3>Nearby</h3><p>A few steps from your door, their card lights up with a reason to come in.</p></li>
         <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="tl__when">Their birthday month</span><h3>Birthday treat</h3><p>A gift on the card, timed to bring a table of friends.</p></li>
-        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="tl__when">When they go quiet</span><h3>Win-back</h3><p>A month away? An offer goes out before they find somewhere new.</p></li>
+        <li class="tl__step"><span class="tl__dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="tl__when">When they go quiet</span><h3>Win-back</h3><p>Quiet for 45 days? An offer goes out before they find somewhere new.</p></li>
       </ol>
       </div></div>
       <figure class="life-vid">
@@ -573,7 +603,7 @@
         <div class="section-head">
           <h2 id="rewards-h">Rewards on autopilot. <span class="muted">You pick them once. We keep them running.</span></h2>
         </div>
-        <p>On day one we agree which rewards you want and switch them on. From then on each one reaches the right guest at the right moment, while you get on with running the room.</p>
+        <p>On day one we agree which rewards you want and switch them on. From then on each one reaches the right guest at the right moment. You never pull a list or write a campaign, and a short weekly brief tells you what ran.</p>
       </div>
       <div class="span-6 start-7">
         <div class="pnl">
@@ -582,11 +612,11 @@
             <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.6-3.6-6-3.8-6-1.4C6 8 9.5 8 12 8zm0 0c1.6-3.6 6-3.8 6-1.4C18 8 14.5 8 12 8z"/></svg></span><span class="pnl__txt"><strong>Welcome stamps</strong><small>The moment they join</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Welcome stamps"></button></li>
             <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="pnl__txt"><strong>Milestone reward</strong><small>5th and 10th visit</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Milestone reward"></button></li>
             <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6.5a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17c2.2 1.4 4.8 1.4 7 0s4.8-1.4 7 0M12 13V9.5M12 4.5c.9 1 .9 2.2 0 2.9-.9-.7-.9-1.9 0-2.9z"/></svg></span><span class="pnl__txt"><strong>Birthday treat</strong><small>Their birthday month</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Birthday treat"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="pnl__txt"><strong>Win-back</strong><small>After 30 days away</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Win-back"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/></svg></span><span class="pnl__txt"><strong>Win-back</strong><small>After 45 days away</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Win-back"></button></li>
             <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="pnl__txt"><strong>Nearby alert</strong><small>When they walk past your door</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Nearby alert"></button></li>
-            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg></span><span class="pnl__txt"><strong>Google review link</strong><small>The morning after a visit</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Google review link"></button></li>
+            <li><span class="pnl__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg></span><span class="pnl__txt"><strong>Google review link</strong><small>The afternoon after a visit</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Google review link"></button></li>
           </ul>
-          <p class="pnl__foot">Never more than 3 messages a week, and never on back-to-back days.</p>
+          <p class="pnl__foot">Every message sits under a hard weekly limit, and none go out on back-to-back days.</p>
         </div>
       </div>
     </div>
@@ -677,7 +707,7 @@
       </div>
       <div class="span-6 start-7 stack-5">
         <div class="wstack" aria-label="Member Key wallet cards, stacked like Apple Wallet. Tap a card to bring it to the front.">
-          <button class="wcard" type="button" data-pos="0" title="Bring to front"><img src="img/cards/mk-wallet-lounge.png" alt="Member Lounge membership card: status Active, Tailored level, member since 2026, valid until unlimited" width="1164" height="1680" loading="lazy"></button>
+          <button class="wcard" type="button" data-pos="0" title="Bring to front"><img src="img/cards/mk-wallet-lounge.png" alt="Member Lounge membership card: status Active, member since 2026, valid until unlimited" width="1164" height="1680" loading="lazy"></button>
           <button class="wcard" type="button" data-pos="1" title="Bring to front"><img src="img/cards/mk-wallet-points.png" alt="Member Points card: balance 60, 125 points till the next reward" width="1164" height="1680" loading="lazy"></button>
           <button class="wcard" type="button" data-pos="2" title="Bring to front"><img src="img/cards/mk-wallet-cigars-stamps.png" alt="Member Cigars stamp card: 3 stamps collected, 7 until the reward" width="1164" height="1680" loading="lazy"></button>
         </div>
@@ -690,13 +720,13 @@
       <div class="span-5 stack-5">
         <p class="eyebrow"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Feedback</p>
         <div class="section-head">
-          <h2 id="reviews-h">More Google reviews. Fewer bad surprises.</h2>
+          <h2 id="reviews-h">More Google reviews, on autopilot.</h2>
         </div>
-        <p class="t-lead lead-gold">Every member gets a private line to you and a one-tap link to Google.</p>
+        <p class="t-lead lead-gold">The afternoon after a visit, every member gets the same one-tap link to your Google page.</p>
         <ul class="checks">
-          <li>A rough night can come to you first through the suggestion box, while you can still fix it</li>
-          <li>Everyone gets the same one-tap link to post on Google. You never have to ask</li>
-          <li>Feedback to you earns a stamp, so a one-off visit becomes a reason to return</li>
+          <li>Steady, recent reviews help you show up when someone searches for the best bar near them</li>
+          <li>Everyone gets the same link, so the reviews are honest and your page stays inside Google's rules. You never have to ask</li>
+          <li>A suggestion box is always one tap away on the members page, for anything a guest would rather tell you directly</li>
           <li>We send you the patterns in what guests say, not just single comments</li>
         </ul>
       </div>
@@ -728,6 +758,7 @@
           <ol class="nums"><li>Send us your member list or export</li><li>We bring members and their stamps across</li><li>You carry on, with nothing lost</li></ol>
         </div>
       </div>
+      <p class="integ"><strong>Connects with</strong>Toast, Square, Clover, Shopify, Lightspeed (retail), Stripe, PayPal, Zapier, Make, and API and webhooks. We start beside your current system so nothing changes behind the bar on day one, and each connection is confirmed for your setup before launch.</p>
     </div>
   </section>
 
@@ -744,8 +775,8 @@
         </figure>
       </div>
       <ol class="steps3">
-        <li tabindex="0" data-step="0" class="is-on"><span class="steps3__n">01</span><h3>We build your card and page</h3><p>Your logo, photographs, menu and rewards. You sign it off, we set it live.</p></li>
-        <li tabindex="0" data-step="1"><span class="steps3__n">02</span><h3>We put stands on your tables</h3><p>Black and gold, with a tap chip and a QR code. Guests tap and it just works.</p></li>
+        <li tabindex="0" data-step="0" class="is-on"><span class="steps3__n">01</span><h3>We build your card and page</h3><p>We study your own website, menu and photos, then build your card, page and rewards. You sign it off, we set it live.</p></li>
+        <li tabindex="0" data-step="1"><span class="steps3__n">02</span><h3>We put stands on your tables</h3><p>Black and gold, with a tap chip (no battery needed) and a QR code. Guests tap and it just works.</p></li>
         <li tabindex="0" data-step="2"><span class="steps3__n">03</span><h3>Guests tap, we run the rest</h3><p>They leave as members, Google reviewers and regulars who come back. You never log in.</p></li>
       </ol>
     </div>
@@ -757,7 +788,7 @@
       <p class="qt__sub">Done for you, whether you run one bar or five.</p>
       <p class="qt__lede">A neighbourhood bar and a growing group don't need the same program, so we don't price them the same. Tell us about your business and we'll come back with a fair quote within one working day.</p>
       <p class="qt__eyebrow">Every program includes</p>
-      <div class="qt__marq"><div class="qt__track"><ul class="qt__list"><li>Your own branded wallet card</li><li>Memberships, stamps or points</li><li>Google review requests</li><li>Birthday month rewards</li><li>Up to 3 messages a week, never back to back</li><li>Table stands for every table</li><li>A short weekly brief</li></ul><ul class="qt__list" aria-hidden="true"><li>Your own branded wallet card</li><li>Memberships, stamps or points</li><li>Google review requests</li><li>Birthday month rewards</li><li>Up to 3 messages a week, never back to back</li><li>Table stands for every table</li><li>A short weekly brief</li></ul></div></div>
+      <div class="qt__marq"><div class="qt__track"><ul class="qt__list"><li>Your own branded wallet card</li><li>Memberships, stamps or points</li><li>Google review requests</li><li>Birthday month rewards</li><li>Free for your guests to join</li><li>A hard weekly message limit, never back to back</li><li>Table stands for every table</li><li>A short weekly brief</li></ul><ul class="qt__list" aria-hidden="true"><li>Your own branded wallet card</li><li>Memberships, stamps or points</li><li>Google review requests</li><li>Birthday month rewards</li><li>Free for your guests to join</li><li>A hard weekly message limit, never back to back</li><li>Table stands for every table</li><li>A short weekly brief</li></ul></div></div>
       <button class="btn btn--primary qt__btn" type="button" data-quote-open aria-haspopup="dialog" aria-controls="quote-dlg">Get a quote</button>
       <p class="qt__note">We set it up and we run it. You never log in.</p>
     </div>
@@ -830,11 +861,14 @@
       <div class="section-head"><h2 id="faq-h">Questions owners ask us.</h2></div>
       <div class="faq-fold">
         <details class="faq__q"><summary>Do I have to log in or learn a new system?</summary><p>No. Member Key is done for you. We run the card, the rewards and the messages, and send you a short brief each week.</p></details>
-        <details class="faq__q"><summary>Do my guests need an app?</summary><p>No. The card saves to Apple Wallet or Google Wallet in one tap and updates on its own.</p></details>
+        <details class="faq__q"><summary>Do my guests need an app?</summary><p>No. They tap the stand or scan the code, and the card saves to Apple Wallet or Google Wallet in one go and updates on its own. Joining is always free.</p></details>
         <details class="faq__q"><summary>What do you collect from members?</summary><p>First name, last name, phone number and birthday. That's it. No email.</p></details>
-        <details class="faq__q"><summary>Won't my guests get spammed?</summary><p>Never. Members get three messages a week at most, and never on back-to-back days.</p></details>
+        <details class="faq__q"><summary>Won't my guests get spammed?</summary><p>Never. Every message counts toward a hard weekly limit, none go out on back-to-back days, and members keep control of notifications in their Wallet settings.</p></details>
+        <details class="faq__q"><summary>How do guests join?</summary><p>They tap the stand with their phone, or scan the QR code. They enter first name, last name, phone and birthday, and the card lands in their wallet. Under a minute, no app, no email.</p></details>
+        <details class="faq__q"><summary>Why not just build an email list?</summary><p>Promo email clicks often land under 2%, and sign-up forms put guests off. A wallet card sits on the lock screen, needs no app and never asks for an email.</p></details>
+        <details class="faq__q"><summary>Does it work with my point of sale?</summary><p>Yes. We start beside what you use now, so nothing changes behind the bar on day one. When you are ready we connect it. Toast, Square, Clover, Shopify, Zapier, Make and API and webhooks are on the list, each confirmed for your setup before launch.</p></details>
         <details class="faq__q"><summary>Whose brand is on the card?</summary><p>Yours. Your logo, your photograph and your colours. Guests only ever see your venue.</p></details>
-        <details class="faq__q"><summary>How fast can we go live?</summary><p>Once your card and rewards are signed off, the stands go on your tables and guests can join the same night.</p></details>
+        <details class="faq__q"><summary>How fast can we go live?</summary><p>Most venues are live in about a week. Once your card and rewards are signed off, the stands go on your tables and guests can join the same night.</p></details>
         <details class="faq__q"><summary>I already have a loyalty card. Can I switch?</summary><p>Yes. Send us your member list and we move everyone across, stamps included.</p></details>
         <details class="faq__q"><summary>Do you work outside Charlotte?</summary><p>Yes. We're based in Charlotte and run programs across the metro, including Concord, Gastonia, Huntersville, Matthews, Mint Hill, Pineville, Cornelius, Mooresville, Kannapolis, Belmont, Fort Mill and Rock Hill.</p></details>
         <details class="faq__q"><summary>What does it cost?</summary><p>Every venue gets its own quote. Tell us about your business and we'll come back with a fair price within one working day.</p></details>
@@ -848,8 +882,8 @@
     <div class="closing__cta demo">
       <div class="demo__band">
         <img class="demo__mark" src="img/brand/member-key-monogram.png" alt="" width="212" height="205">
-        <h2 id="close-h" class="demo__h">One tap. Everything they come back for.</h2>
-        <p class="demo__sub">Memberships. Stamps. Points. Google reviews. Menus. Birthdays.</p>
+        <h2 id="close-h" class="demo__h">You run the room. We run the retention.</h2>
+        <p class="demo__sub">One tap. Everything they come back for. Memberships, stamps, points, Google reviews, menus and birthdays.</p>
         <button class="btn demo__btn" type="button" data-demo-open aria-haspopup="dialog" aria-controls="demo-dlg">Book a demo</button>
         <p class="demo__note">We'll show you a live card on your own phone, at your bar.</p>
       </div>
