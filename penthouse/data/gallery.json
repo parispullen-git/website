@@ -1,10 +1,391 @@
-{"note":"Every show is a list. Change src, title or kind here and the wall changes. kind is still or video.","shows":[
-{"id":"house","name":"The house collection","line":"Paris, in the rooms and the city that made the story.","tv":["img/me/bespoke.webp","img/me/lobby.webp","img/yt/kDK8-psUjzY.webp","img/me/rooftop.webp","img/yt/VvYl1a1Px5Y.webp"],"works":[
-{"id":"boardroom","kind":"still","src":"img/art/boardroom.webp","title":"The boardroom","a":1.78},{"id":"bespoke","kind":"still","src":"img/art/bespoke.webp","title":"Cuffs first","a":0.8},{"id":"rooftop","kind":"still","src":"img/art/rooftop.webp","title":"Rooftop, after midnight","a":1.78},{"id":"pinstripe","kind":"still","src":"img/art/pinstripe.webp","title":"Pinstripe","a":0.62},
-{"id":"surrounded","kind":"still","src":"img/art/surrounded.webp","title":"Surrounded","a":0.91},{"id":"charlotte","kind":"still","src":"img/art/charlotte.webp","title":"Charlotte, last light","a":2.2},{"id":"kit","kind":"still","src":"img/art/kit.webp","title":"What he carries","a":1.49},{"id":"hero","kind":"still","src":"img/art/hero.webp","title":"The lobby, standing still","a":1.6},{"id":"pushin","kind":"video","src":"img/art/pushin.mp4","poster":"img/art/pushin.webp","title":"The lobby, moving","a":1.79}]},
-{"id":"hotel","name":"The hotel by night","line":"The Compliment Hotel with the lights low and the doors open.","tv":["img/art/lobby.webp","img/art/gala.webp","img/art/skyline.webp","img/art/bar.webp"],"works":[
-{"id":"lobby","kind":"still","src":"img/art/lobby.webp","title":"The staircase","a":1.78},{"id":"bar","kind":"still","src":"img/art/bar.webp","title":"The long bar","a":1.3},{"id":"arrival","kind":"video","src":"img/art/arrival.mp4","poster":"img/art/arrival.webp","title":"Arrivals","a":1.79},{"id":"chamber","kind":"still","src":"img/art/chamber.webp","title":"Twelve chairs","a":1.6},
-{"id":"skyline","kind":"still","src":"img/art/skyline.webp","title":"The Skyline Club","a":1.78},{"id":"network","kind":"still","src":"img/art/network.webp","title":"The operations room","a":1.3},{"id":"penthouse","kind":"still","src":"img/art/penthouse.webp","title":"The first penthouse","a":1.78},{"id":"gala","kind":"still","src":"img/art/gala.webp","title":"Three hundred guests","a":1.6},{"id":"ballroom","kind":"video","src":"img/art/ballroom.mp4","poster":"img/art/ballroom.webp","title":"The ballroom","a":1.78}]},
-{"id":"motor","name":"The motor club","line":"Cars behind glass, and what a man wears to drive them.","tv":["img/art/motorclub-still.webp","img/art/compliment-still.webp","img/art/kit.webp"],"works":[
-{"id":"club","kind":"still","src":"img/art/motorclub-still.webp","title":"Behind the glass","a":1.78},{"id":"kit2","kind":"still","src":"img/art/kit.webp","title":"Gloves off, watch on","a":1.2},{"id":"valet","kind":"still","src":"img/art/compliment-still.webp","title":"Keys to the valet","a":1.78},{"id":"suit","kind":"still","src":"img/art/bespoke.webp","title":"The driving suit","a":0.8},
-{"id":"atelier","kind":"still","src":"img/art/atelier.webp","title":"The atelier","a":1.6},{"id":"night","kind":"video","src":"img/art/arrival.mp4","poster":"img/art/arrival.webp","title":"Rain on the drive","a":1.79},{"id":"city","kind":"still","src":"img/art/charlotte.webp","title":"The road home","a":2.2},{"id":"vault","kind":"still","src":"img/art/vault.webp","title":"The key room","a":1.5},{"id":"motorclub","kind":"video","src":"img/art/motorclub.mp4","poster":"img/art/motorclub.webp","title":"The motor club","a":1.79}]}]}
+{
+ "note": "Every show is a list. Change src, title or kind here and the wall changes. kind is still or video.",
+ "shows": [
+  {
+   "id": "art001",
+   "name": "ART 001",
+   "line": "Black tie, driving gloves and the city after dark.",
+   "tv": [
+    "img/art/001-ballroom-tv.webp",
+    "img/art/001-nightcar-tv.webp",
+    "img/art/001-window-tv.webp",
+    "img/art/001-cafe-tv.webp"
+   ],
+   "works": [
+    {
+     "id": "fedora",
+     "kind": "still",
+     "src": "img/art/001-fedora.webp",
+     "title": "The red fedora",
+     "a": 0.568
+    },
+    {
+     "id": "train",
+     "kind": "still",
+     "src": "img/art/001-train.webp",
+     "title": "Doors open",
+     "a": 0.568
+    },
+    {
+     "id": "coffee",
+     "kind": "still",
+     "src": "img/art/001-coffee.webp",
+     "title": "Black tie, black coffee",
+     "a": 0.707
+    },
+    {
+     "id": "window",
+     "kind": "still",
+     "src": "img/art/001-window.webp",
+     "title": "The corner window",
+     "a": 0.778
+    },
+    {
+     "id": "cards",
+     "kind": "still",
+     "src": "img/art/001-cards.webp",
+     "title": "A quiet table",
+     "a": 0.738
+    },
+    {
+     "id": "nightcar",
+     "kind": "still",
+     "src": "img/art/001-nightcar.webp",
+     "title": "Parked, engine warm",
+     "a": 0.807
+    },
+    {
+     "id": "waistcoat",
+     "kind": "still",
+     "src": "img/art/001-waistcoat.webp",
+     "title": "The blue chair",
+     "a": 0.571
+    },
+    {
+     "id": "cafe",
+     "kind": "still",
+     "src": "img/art/001-cafe.webp",
+     "title": "Outside the cafe",
+     "a": 0.754
+    },
+    {
+     "id": "ballroom",
+     "kind": "still",
+     "src": "img/art/001-ballroom.webp",
+     "title": "The quartet plays on",
+     "a": 1.819
+    }
+   ]
+  },
+  {
+   "id": "art001b",
+   "name": "ART 001, in motion",
+   "line": "Cars, a jet, a boat and a way off the roof.",
+   "tv": [
+    "img/art/001-yacht-tv.webp",
+    "img/art/001-showroom-tv.webp",
+    "img/art/001-runway-tv.webp",
+    "img/art/001-convertible-tv.webp",
+    "img/art/001-bench-tv.webp"
+   ],
+   "works": [
+    {
+     "id": "showroom",
+     "kind": "still",
+     "src": "img/art/001-showroom.webp",
+     "title": "Through the glass",
+     "a": 0.754
+    },
+    {
+     "id": "runway",
+     "kind": "still",
+     "src": "img/art/001-runway.webp",
+     "title": "Two papers, one runway",
+     "a": 0.667
+    },
+    {
+     "id": "yacht",
+     "kind": "still",
+     "src": "img/art/001-yacht.webp",
+     "title": "Red sun, white shoes",
+     "a": 0.754
+    },
+    {
+     "id": "courtyard",
+     "kind": "still",
+     "src": "img/art/001-courtyard.webp",
+     "title": "Four in the courtyard",
+     "a": 0.754
+    },
+    {
+     "id": "helipad",
+     "kind": "still",
+     "src": "img/art/001-helipad.webp",
+     "title": "The helipad",
+     "a": 0.568
+    },
+    {
+     "id": "lake",
+     "kind": "still",
+     "src": "img/art/001-lake.webp",
+     "title": "Cream suit, blue water",
+     "a": 0.562
+    },
+    {
+     "id": "redcar",
+     "kind": "still",
+     "src": "img/art/001-redcar.webp",
+     "title": "Parked upstairs",
+     "a": 0.743
+    },
+    {
+     "id": "convertible",
+     "kind": "still",
+     "src": "img/art/001-convertible.webp",
+     "title": "Top down, Charlotte",
+     "a": 0.807
+    },
+    {
+     "id": "bench",
+     "kind": "still",
+     "src": "img/art/001-bench.webp",
+     "title": "The red wall",
+     "a": 1.5
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "name": "The house collection",
+   "line": "Paris, in the rooms and the city that made the story.",
+   "tv": [
+    "img/me/bespoke.webp",
+    "img/me/lobby.webp",
+    "img/yt/kDK8-psUjzY.webp",
+    "img/me/rooftop.webp",
+    "img/yt/VvYl1a1Px5Y.webp"
+   ],
+   "works": [
+    {
+     "id": "boardroom",
+     "kind": "still",
+     "src": "img/art/boardroom.webp",
+     "title": "The boardroom",
+     "a": 1.78
+    },
+    {
+     "id": "bespoke",
+     "kind": "still",
+     "src": "img/art/bespoke.webp",
+     "title": "Cuffs first",
+     "a": 0.8
+    },
+    {
+     "id": "rooftop",
+     "kind": "still",
+     "src": "img/art/rooftop.webp",
+     "title": "Rooftop, after midnight",
+     "a": 1.78
+    },
+    {
+     "id": "pinstripe",
+     "kind": "still",
+     "src": "img/art/pinstripe.webp",
+     "title": "Pinstripe",
+     "a": 0.62
+    },
+    {
+     "id": "surrounded",
+     "kind": "still",
+     "src": "img/art/surrounded.webp",
+     "title": "Surrounded",
+     "a": 0.91
+    },
+    {
+     "id": "charlotte",
+     "kind": "still",
+     "src": "img/art/charlotte.webp",
+     "title": "Charlotte, last light",
+     "a": 2.2
+    },
+    {
+     "id": "kit",
+     "kind": "still",
+     "src": "img/art/kit.webp",
+     "title": "What he carries",
+     "a": 1.49
+    },
+    {
+     "id": "hero",
+     "kind": "still",
+     "src": "img/art/hero.webp",
+     "title": "The lobby, standing still",
+     "a": 1.6
+    },
+    {
+     "id": "pushin",
+     "kind": "video",
+     "src": "img/art/pushin.mp4",
+     "poster": "img/art/pushin.webp",
+     "title": "The lobby, moving",
+     "a": 1.79
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "name": "The hotel by night",
+   "line": "The Compliment Hotel with the lights low and the doors open.",
+   "tv": [
+    "img/art/lobby.webp",
+    "img/art/gala.webp",
+    "img/art/skyline.webp",
+    "img/art/bar.webp"
+   ],
+   "works": [
+    {
+     "id": "lobby",
+     "kind": "still",
+     "src": "img/art/lobby.webp",
+     "title": "The staircase",
+     "a": 1.78
+    },
+    {
+     "id": "bar",
+     "kind": "still",
+     "src": "img/art/bar.webp",
+     "title": "The long bar",
+     "a": 1.3
+    },
+    {
+     "id": "arrival",
+     "kind": "video",
+     "src": "img/art/arrival.mp4",
+     "poster": "img/art/arrival.webp",
+     "title": "Arrivals",
+     "a": 1.79
+    },
+    {
+     "id": "chamber",
+     "kind": "still",
+     "src": "img/art/chamber.webp",
+     "title": "Twelve chairs",
+     "a": 1.6
+    },
+    {
+     "id": "skyline",
+     "kind": "still",
+     "src": "img/art/skyline.webp",
+     "title": "The Skyline Club",
+     "a": 1.78
+    },
+    {
+     "id": "network",
+     "kind": "still",
+     "src": "img/art/network.webp",
+     "title": "The operations room",
+     "a": 1.3
+    },
+    {
+     "id": "penthouse",
+     "kind": "still",
+     "src": "img/art/penthouse.webp",
+     "title": "The first penthouse",
+     "a": 1.78
+    },
+    {
+     "id": "gala",
+     "kind": "still",
+     "src": "img/art/gala.webp",
+     "title": "Three hundred guests",
+     "a": 1.6
+    },
+    {
+     "id": "ballroom",
+     "kind": "video",
+     "src": "img/art/ballroom.mp4",
+     "poster": "img/art/ballroom.webp",
+     "title": "The ballroom",
+     "a": 1.78
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "The motor club",
+   "line": "Cars behind glass, and what a man wears to drive them.",
+   "tv": [
+    "img/art/motorclub-still.webp",
+    "img/art/compliment-still.webp",
+    "img/art/kit.webp"
+   ],
+   "works": [
+    {
+     "id": "club",
+     "kind": "still",
+     "src": "img/art/motorclub-still.webp",
+     "title": "Behind the glass",
+     "a": 1.78
+    },
+    {
+     "id": "kit2",
+     "kind": "still",
+     "src": "img/art/kit.webp",
+     "title": "Gloves off, watch on",
+     "a": 1.2
+    },
+    {
+     "id": "valet",
+     "kind": "still",
+     "src": "img/art/compliment-still.webp",
+     "title": "Keys to the valet",
+     "a": 1.78
+    },
+    {
+     "id": "suit",
+     "kind": "still",
+     "src": "img/art/bespoke.webp",
+     "title": "The driving suit",
+     "a": 0.8
+    },
+    {
+     "id": "atelier",
+     "kind": "still",
+     "src": "img/art/atelier.webp",
+     "title": "The atelier",
+     "a": 1.6
+    },
+    {
+     "id": "night",
+     "kind": "video",
+     "src": "img/art/arrival.mp4",
+     "poster": "img/art/arrival.webp",
+     "title": "Rain on the drive",
+     "a": 1.79
+    },
+    {
+     "id": "city",
+     "kind": "still",
+     "src": "img/art/charlotte.webp",
+     "title": "The road home",
+     "a": 2.2
+    },
+    {
+     "id": "vault",
+     "kind": "still",
+     "src": "img/art/vault.webp",
+     "title": "The key room",
+     "a": 1.5
+    },
+    {
+     "id": "motorclub",
+     "kind": "video",
+     "src": "img/art/motorclub.mp4",
+     "poster": "img/art/motorclub.webp",
+     "title": "The motor club",
+     "a": 1.79
+    }
+   ]
+  }
+ ]
+}

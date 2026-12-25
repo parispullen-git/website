@@ -63,7 +63,7 @@ export function lookView([a, b, c]) {
 
 const row = (p, im, t, s, cls = '') => go(p, `${im ? img(im, t) : ''}<span><b>${e(t)}</b>${s ? `<small>${e(s)}</small>` : ''}</span>`, 'row ' + cls);
 // A missing address stays null until Paris gives it: never guess a profile link.
-const SOCIAL = [['Instagram', 'instagram', 'https://www.instagram.com/parispullen'], ['Pinterest', 'pinterest', null], ['Threads', 'threads', 'https://www.threads.net/@parispullen']].filter(s => s[2]);
+const SOCIAL = [['Instagram', 'instagram', 'https://www.instagram.com/parispullen'], ['Pinterest', 'pinterest', 'https://www.pinterest.com/byparispullen/'], ['Threads', 'threads', 'https://www.threads.net/@parispullen']].filter(s => s[2]);
 const social = () => `<div class="social">${SOCIAL.map(([n, k, u]) => { const x = `<img src="img/logo/${k}.svg" alt=""><span><b>${n}</b><small>${u ? 'Follow Paris' : 'Link on its way'}</small></span>`; return u ? out(u, x, '') : `<div>${x}</div>`; }).join('')}</div>`;
 const signin = id => `<div class="signin"><img src="img/logo/spotify.svg" alt="Spotify"><p>${window.EMBED ? 'Without a sign-in, Spotify plays short previews. Sign in, come back, and the player reloads.' : 'Sign in to Spotify for full tracks. Records open in Spotify.'}</p><a class="btn" data-spot href="https://accounts.spotify.com/login?continue=${encodeURIComponent('https://open.spotify.com/' + (id || ''))}" target="_blank" rel="noopener">Sign in to Spotify</a></div>`;
 const film = t => DB.films.find(f => f.title === t) || DB.films[0];
@@ -159,7 +159,7 @@ export const channels = () => { const n = today(), L = lawOf(n), J = DB.journal[
     { t: 'Your compliment', s: k, img: 'img/me/lobby.webp', go: 'note:' + JSON.stringify(['Your compliment', k]), tag: 'Daily compliment' },
     { t: J.title, s: J.stand, img: J.img, go: 'read:' + J.slug, tag: 'Journal' },
     { t: 'Going out in Charlotte', s: 'Seven neighborhoods, and where to sit in each one.', img: 'img/me/charlotte.webp', go: 'city', tag: 'City guide' },
-    { t: 'The gallery', s: DB.gallery.shows[0].line, img: 'img/art/rooftop.webp', go: 'gallery', tag: 'Now showing' },
+    { t: 'The gallery', s: DB.gallery.shows[0].line, img: 'img/art/001-ballroom.webp', go: 'gallery', tag: 'Now showing' },
     { t: 'Ask the concierge', s: 'Say who you are with and how late you want to go. You get a list for the night.', img: 'img/art/lobby.webp', go: 'concierge', tag: 'Front desk' },
     { t: DB.drinks[d].name, s: DB.drinks[d].note, img: DB.drinks[d].img, go: 'drink:' + d, tag: 'Tonight’s pour' },
     { t: DB.food[f].name, s: DB.food[f].time, img: DB.food[f].img, go: 'food:' + f, tag: 'Dinner' }]],

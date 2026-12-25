@@ -8,7 +8,7 @@ export function keep(item) { const L = kept(), i = L.findIndex(x => x.ref === it
 export const venueItem = v => ({ ref: 'city:v' + v.id, t: v.name, s: v.cat, img: v.photo || (v.img ? `img/city/${v.img}.webp` : ''), k: 'Charlotte' });
 
 /* ---------- the briefcase ---------- */
-const HOME = [['city', 'Find a table', 'img/me/charlotte.webp'], ['drinks', 'Pick a drink', 'img/pour/0.webp'], ['style', 'Lay out a look', 'img/look/navy.webp'], ['gallery', 'Walk the gallery', 'img/art/rooftop.webp']];
+const HOME = [['city', 'Find a table', 'img/me/charlotte.webp'], ['drinks', 'Pick a drink', 'img/pour/0.webp'], ['style', 'Lay out a look', 'img/look/navy.webp'], ['gallery', 'Walk the gallery', 'img/art/001-ballroom.webp']];
 export function briefcase(house) {
   const L = kept(), N = night(), who = store.get('name', ''), G = [...new Set(L.map(i => i.k))], pic = i => i.img ? `<img src="${e(i.img)}" alt="" loading="lazy">` : `<span class="blank">${e(i.t)}</span>`;
   return `<header class="lid"><h2 tabindex="-1">${who ? e(who) + (/s$/i.test(who) ? '’' : '’s') + ' briefcase' : 'Your briefcase'}</h2><label class="owner"><span>Name on the handle</span><input id="owner" autocomplete="off" maxlength="24" value="${e(who)}" placeholder="Your name"></label></header>
