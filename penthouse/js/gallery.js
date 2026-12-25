@@ -32,7 +32,7 @@ const BV = `precision highp float;attribute vec3 a;attribute vec3 b;uniform mat4
 const BF = `precision highp float;varying float e;uniform float night,hot;void main(){float g=pow(1.-abs(e),2.);float core=smoothstep(.22,.0,abs(e));gl_FragColor=vec4((vec3(1.,.04,.03)*g*.55+vec3(1.,.55,.5)*core*.9)*night*(1.+hot),0.);}`;
 
 export function gallery({ el, data, tv, calm, store, snd, hint, isKept, keep, onclose, onshow }) {
-  let gl, P = {}, ready = false, show = 0, W = [], at = -1, night = 0, nightT = 0, dim = 1, on = false, room, beams, aspect = 1, held = null, moved = 0, from = null, scale = Math.min(devicePixelRatio || 1, tv ? 1 : 1.6), slow = 0, last = 0, hot = 0, vb = {};
+  let gl, P = {}, ready = false, show = 0, W = [], at = -1, night = 0, nightT = 0, dim = 1, on = false, room, beams, aspect = 1, held = null, moved = 0, from = null, scale = Math.min(devicePixelRatio || 1, tv ? 1.4 : 1.6), slow = 0, last = 0, hot = 0, vb = {};
   const cam = { x: 0, y: 1.6, a: 0, p: .02 }, keys = {}, cv = document.createElement('canvas'), phone = () => !tv && innerWidth < 760;
   el.innerHTML = `<div class="gtop"><div><h2 tabindex="-1">The gallery</h2><p class="gline"></p></div><div class="gtools"><button data-g="shows">Change the show</button><button data-g="night" aria-pressed="false">Lights out</button><button data-g="out" class="gx">Back inside</button></div></div>
     <div class="gcard" aria-live="polite"></div><div class="gnav"><button data-g="prev">Previous</button><button data-g="next">Next piece</button></div>`; el.prepend(cv);

@@ -1,10 +1,10 @@
-import { Stage, ease } from './stage.js?v=1224e';
-import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224e';
-import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224e';
-import * as snd from './sound.js?v=1224e';
-import { guide } from './city.js?v=1224e';
-import { gallery } from './gallery.js?v=1224e';
-import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224e';
+import { Stage, ease } from './stage.js?v=1224f';
+import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224f';
+import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224f';
+import * as snd from './sound.js?v=1224f';
+import { guide } from './city.js?v=1224f';
+import { gallery } from './gallery.js?v=1224f';
+import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224f';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const flags = location.hash + location.search, root = document.documentElement;
@@ -221,7 +221,7 @@ function closeMap(id) {
   if (map.classList.contains('panel')) { hide(map); return $('#blift').focus({ preventScroll: true }); }
   const el = id ? $(`[data-room=${id}]`, map) : $('.here', map), k = $('.house', map).zoomFrom(el);
   snd.whoosh(); const an = $('.house', map).animate([{ transformOrigin: k.transformOrigin, transform: 'none' }, k], { duration: calm ? 1 : 800, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
-  an.finished.then(async () => { if (BEYOND[id]) open(id); else if (id && id !== here) await jump(id); hide(map); setTimeout(() => an.cancel(), 450); });
+  an.finished.then(async () => { if (BEYOND[id]) open(id); else if (id && id !== here) await jump(id); hide(map); if (TV && !BEYOND[id]) setTimeout(focusFirst, 60); setTimeout(() => an.cancel(), 450); });
 }
 async function jump(id) { if (!stage) return enter(id); const r = await stage.load(id); here = id; stage.tweens = []; stage.show(r, ROOMS[id]); Object.assign(stage.cam, { k: 0, zoom: 1.12, warp: 0, fade: 1, tv: id === 'living' ? tvOn : 0 }); furnish(); spots.classList.remove('hide'); stage.tween({ zoom: 1 }, 1100, ease.out); if (TV) setTimeout(focusFirst, 500); }
 
@@ -290,7 +290,12 @@ function move(dx, dy) {
 }
 const mid = n => { const r = n.getBoundingClientRect(); return (r.left + r.right) / 2; };
 const focusFirst = () => { if (topLayer()) return; root.classList.add('keys'); ($('.spot.big:not(.off)', spots) || $('.spot:not(.off)', spots))?.focus({ preventScroll: true }); };
+// the remote runs the film on a TV: OK pauses, left and right skip ten seconds
+const film = { t: 0, on: 1 }; const reel = (func, ...args) => $('iframe.vidp', sheet)?.contentWindow?.postMessage(JSON.stringify(func ? { event: 'command', func, args } : { event: 'listening', id: 1 }), '*');
+addEventListener('message', ev => { if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(ev.origin)) return; try { const i = JSON.parse(ev.data).info; if (i?.currentTime != null) film.t = i.currentTime; if (i?.playerState != null) film.on = i.playerState !== 2 && i.playerState !== 0; } catch {} });
+if (TV) sheet.addEventListener('load', ev => { if (ev.target.matches?.('iframe.vidp')) { film.t = 0; film.on = 1; reel(); } }, true);
 function key(k, held) {
+  if (TV && topLayer() === sheet && $('iframe.vidp', sheet)) { if (k === 'Select' || k === 'Enter' || k === ' ' || k === 'MediaPlayPause') { reel(film.on ? 'pauseVideo' : 'playVideo'); film.on = !film.on; return true; } if (k === 'ArrowLeft' || k === 'ArrowRight') { film.t = Math.max(0, film.t + (k === 'ArrowLeft' ? -10 : 10)); reel('seekTo', film.t, true); return true; } if (k === 'ArrowUp' || k === 'ArrowDown') return true; }
   const typing = document.activeElement?.matches?.('input');
   if (!typing && topLayer() === cityEl && cityUI?.key(k, held)) return true; if (!typing && topLayer() === galEl && galUI?.key(k)) return true;
   const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (m) { if (typing && m[0]) return false; move(...m); return true; }
