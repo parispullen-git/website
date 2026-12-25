@@ -1,10 +1,10 @@
-import { Stage, ease } from './stage.js';
-import { ROOMS, FLOORS, CODE, BEYOND } from './house.js';
-import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js';
-import * as snd from './sound.js';
-import { guide } from './city.js';
-import { gallery } from './gallery.js';
-import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js';
+import { Stage, ease } from './stage.js?v=1224b';
+import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224b';
+import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224b';
+import * as snd from './sound.js?v=1224b';
+import { guide } from './city.js?v=1224b';
+import { gallery } from './gallery.js?v=1224b';
+import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224b';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const flags = location.hash + location.search, root = document.documentElement;
@@ -35,16 +35,16 @@ function furnish() {
   spots.innerHTML = r.doors.map(d => `<button class="spot door ${d.dir}" data-id="${d.id}"><i></i><span>${d.name}</span></button>`).join('')
     + r.items.map(i => `<button class="spot ${i.secret ? 'secret' : ''} ${i.big ? 'big' : ''} ${found.has(here + '.' + i.id) ? 'seen' : ''}" data-id="${i.id}"><i></i><span>${i.name}</span></button>`).join('');
   spots.pos = [...r.doors, ...r.items].map((o, n) => ({ o, el: spots.children[n] }));
-  where();
+  where(); dock();
 }
 function place() {
   if (!spots.pos || busy) return;
-  const W = innerWidth, H = innerHeight, ph = phone(), top = TV ? 130 : ph ? 76 : 98, bot = ph ? 176 : TV ? 120 : 96, side = TV ? 96 : 34;
+  const W = innerWidth, H = innerHeight, ph = phone(), top = TV ? 130 : ph ? 84 : 98, bot = ph ? 178 : TV ? 120 : 110, side = TV ? 96 : 34;
   for (const { o, el } of spots.pos) {
-    const p = stage ? stage.project(o.x, o.y) : flatPos(o.x, o.y); let show = !!p, x = 0, y = 0;
-    if (p) {
+    const p = stage ? stage.project(o.x, o.y) : flatPos(o.x, o.y); let show = !!p && !(ph && o.to), x = 0, y = 0;
+    if (p && !(ph && o.to)) {
       x = p.x; y = p.y;
-      if (o.to) { const m = o.dir === 'up' || o.dir === 'down' ? side + 26 : side; x = Math.min(W - m, Math.max(m, x)); y = Math.min(H - (x < 440 && !ph ? bot + 80 : bot), Math.max(top, y)); if (o.dir === 'down' && ph) { x = W / 2; y = H - 178; } }
+      if (o.to) { const m = o.dir === 'up' || o.dir === 'down' ? side + 26 : side; x = Math.min(W - m, Math.max(m, x)); y = Math.min(H - (x < 440 && !ph ? bot + 80 : bot), Math.max(top, y)); }
       else if (x < 8 || x > W - 8 || y < (TV ? 34 : top - 26) || y > H - bot + 30) show = false;
       if (o.secret) { const d = stage ? Math.hypot(x - stage.torch.x * W, y - stage.torch.y * H) / Math.min(H, W * 1.3) : 0; show = show && dark && (TV || d < .3); }
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.classList.toggle('flip', x > W - (ph ? 150 : 220));
@@ -93,7 +93,7 @@ function land() { at = null; return stage ? stage.tween({ k: 0, zoom: 1 }, 1000)
 
 /* ---------- lights ---------- */
 function lights() {
-  dark = !dark; root.classList.toggle('dark', dark); $('#blight').setAttribute('aria-pressed', dark); $('#blight').textContent = dark ? 'Lights on' : 'Lights out'; snd.clunk();
+  dark = !dark; root.classList.toggle('dark', dark); $$('[data-act=lights]').forEach(b => { b.setAttribute('aria-pressed', dark); b.textContent = dark ? 'Lights on' : 'Lights out'; }); snd.clunk();
   stage?.tween({ dark: dark ? 1 : 0 }, 700); if (stage && phone()) stage.torch = { x: .5, y: .42 };
   if (dark) hint(TV ? 'Move around. Some things only show in the dark.' : 'Your torch follows ' + (matchMedia('(hover:none)').matches ? 'your finger' : 'the pointer') + '. Some things only show in the dark.');
 }
@@ -104,20 +104,20 @@ const MOODS = [['House light', '#ffd9a0', 0], ['Red', '#e8231c', 1, [1, .09, .07
   ['Candlelight', '#c86a1e', .85, [1, .5, .15], 0, .72, t => .9 + .07 * Math.sin(t * 7.3) * Math.sin(t * 3.1) + .05 * Math.sin(t * 13.7)], ['Storm', '#4d6a94', .8, [.35, .5, .85], 0, .5, t => { const q = t % 9, f = q < .5 ? Math.exp(-q * 7) : 0; return 1 + f * 1.1; }], ['After hours', 'linear-gradient(90deg,#ff4f9a,#8a4dff,#2f6bff)', 1, [1, .2, .5], [.2, .3, 1], .95, (t, C) => { const w = (a, p) => .5 + .5 * Math.sin(t * .45 + p + a); C.gr = .25 + .75 * w(0, 0); C.gg = .12 + .3 * w(0, 2.1); C.gb = .25 + .75 * w(0, 4.2); C.hr = .25 + .75 * w(2.4, 0); C.hg = .12 + .3 * w(2.4, 2.1); C.hb = .25 + .75 * w(2.4, 4.2); return 1; }]];
 let mood = 0;
 function setMood(i) {
-  mood = i; const [n, , g, a, b, lift = 1, fx] = MOODS[i]; snd.clunk(); $('#bmood').textContent = i ? n : 'Change the light'; $$('button', lamp).forEach((x, j) => x.setAttribute('aria-pressed', j === i));
+  mood = i; const [n, , g, a, b, lift = 1, fx] = MOODS[i]; snd.clunk(); $('#bmood span').textContent = i ? n : 'Change the light'; $$('[data-mood]', lamp).forEach((x, j) => x.setAttribute('aria-pressed', j === i));
   if (!stage) { root.style.setProperty('--gel', i ? `sepia(1) saturate(3) hue-rotate(${a ? Math.round(Math.atan2(1.732 * (a[1] - a[2]), 2 * a[0] - a[1] - a[2]) * 57.3 - 40) : 0}deg) brightness(${lift})` : 'none'); return; }
   stage.fx = fx && !calm ? fx : null; const h = b || a || [1, 1, 1], c = a || [stage.cam.gr, stage.cam.gg, stage.cam.gb]; stage.tween({ gel: g, gr: c[0], gg: c[1], gb: c[2], hr: h[0], hg: h[1], hb: h[2], split: b ? 1 : 0, lift }, 900);
 }
 function light() {
   if (lamp.classList.contains('on')) { hide(lamp); $('#bmood').setAttribute('aria-expanded', false); $('#bmood').focus({ preventScroll: true }); return; }
-  if (!lamp.children.length) lamp.innerHTML = MOODS.map((m, i) => `<button data-mood="${i}" aria-pressed="${i === mood}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('') + '<button data-act="light" class="shut">Done</button>';
-  show(lamp); $('#bmood').setAttribute('aria-expanded', true); $$('button', lamp)[mood].focus({ preventScroll: true });
+  if (!lamp.children.length) lamp.innerHTML = `<div class="sw2"><button data-act="lights" aria-pressed="${dark}">${dark ? 'Lights on' : 'Lights out'}</button><button data-act="sound" aria-pressed="${$('#bsound').getAttribute('aria-pressed')}">${$('#bsound').textContent}</button></div>` + MOODS.map((m, i) => `<button data-mood="${i}" aria-pressed="${i === mood}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('') + '<button data-act="light" class="shut">Done</button>';
+  show(lamp); $('#bmood').setAttribute('aria-expanded', true); $$('[data-mood]', lamp)[mood].focus({ preventScroll: true });
 }
 
 /* ---------- the briefcase ---------- */
 const KIND = { film: 'Watch', play: 'Watch', book: 'Read', read: 'Read', law: 'Laws', drink: 'Pour', food: 'Cook', album: 'Listen', look: 'Wear', style: 'Wear', urw: 'Files', case: 'Files' }; let holding = null;
 function keepable(ref, k, a, p) {
-  if (!KIND[k] || (k === 'food' && !a)) { holding = null; } else { const lk = k === 'style' || k === 'look', im = $('.page img', sheet), r = lk ? 'look:' + (a || 'navy,white,blue') : k === 'law' ? 'law:' + (a || today()) : k === 'drink' ? 'drink:' + (a || 0) : ref; holding = { ref: r, t: lk ? lookName(a || 'navy,white,blue') : k === 'law' ? $('.law .plate p', sheet).textContent : p.t, s: k === 'law' ? p.t : p.s || '', img: im && k !== 'book' ? im.getAttribute('src') : '', k: KIND[k] }; }
+  if (!KIND[k] || (k === 'food' && !a)) { holding = null; } else { const lk = k === 'style' || k === 'look', im = $('.page img', sheet), r = lk ? 'look:' + (a || 'navy,white,blue') : k === 'law' ? 'law:' + (a || today()) : k === 'drink' ? 'drink:' + (a || 0) : ref; holding = { ref: r, t: lk ? lookName(a || 'navy,white,blue') : k === 'law' ? $('.law .plate p', sheet).textContent : p.t, s: k === 'law' ? p.t : p.s || '', img: im && !/mark\.svg/.test(im.src) ? im.getAttribute('src') : '', k: KIND[k] }; }
   keepLabel();
 }
 function keepLabel() { const b = $('.kp', sheet); b.hidden = !holding; if (holding) { const y = isKept(holding.ref); b.textContent = y ? 'Kept' : 'Keep'; b.setAttribute('aria-pressed', y); } }
@@ -183,15 +183,39 @@ async function tvStart(o) {
 async function tvStop() { hide(tv); tabs(''); if (stage) { stage.cam.warp = .4; stage.tween({ warp: 0 }, 900, ease.out); await land(); } spots.classList.remove('hide'); at = ROOMS.living.items[0]; if (TV || root.classList.contains('keys')) focusSpot(); }
 const clock = () => { $('#clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }; setInterval(clock, 20000);
 
+/* ---------- moving around: this floor in the dock, every floor in the elevator ---------- */
+const SHORT = { living: 'Living room', kitchen: 'Kitchen', study: 'Study', closet: 'Closet', bedroom: 'Bedroom', bath: 'Bath', gallery: 'Gallery', musiclounge: 'Music', cinema: 'Cinema', gym: 'Gym', barbershop: 'Barber', rooftop: 'Skyline Club', arrival: 'The hotel', city: 'Charlotte' };
+const MARK = ['R', '28', '27', '26', 'L'], floorOf = id => FLOORS.findIndex(f => f[1].includes(id));
+function dock() {
+  const f = floorOf(here), L = FLOORS[f][1], box = $('#rooms'); $('#blift b').textContent = MARK[f]; $('#blift').setAttribute('aria-label', `Elevator. You are on ${FLOORS[f][0]}. Choose a floor`);
+  if (box.dataset.f !== String(f)) { box.dataset.f = f; box.innerHTML = L.map(id => `<button data-room="${id}">${SHORT[id]}</button>`).join(''); }
+  $$('button', box).forEach(b => { const on = b.dataset.room === here; b.toggleAttribute('aria-current', on); if (on) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); });
+}
+let riding = false;
+async function ride(id) {
+  if (busy || riding) return; if (map.classList.contains('on')) hide(map); if (id === here) return;
+  if (BEYOND[id]) return open(id); const a = floorOf(here), b = floorOf(id);
+  if (a === b || calm || !stage) return enter(id, ROOMS[here].doors.find(d => d.to === id));
+  riding = true; const el = $('#lift'), n = $('b', el), next = stage.load(id); next.catch(() => {}); n.textContent = MARK[a]; el.classList.add('on'); snd.clunk(); await wait(520);
+  try { for (let i = a; i !== b;) { i += Math.sign(b - a); await wait(190); n.textContent = MARK[i]; snd.note(520, .03); } await next; await jump(id); try { history.replaceState(null, '', location.pathname + location.search + '#' + (TV ? 'tv-' : '') + id); } catch {} await wait(220); }
+  catch { hint('The elevator is stuck. Try it again.'); }
+  el.classList.remove('on'); snd.whoosh(); riding = false;
+}
+function cab(f) {
+  $('.house', map).innerHTML = `<h2>Where to?</h2><p>${allFound()} of ${total} things found in the house</p><div class="cab"><div class="flrs" role="group" aria-label="Floors">${FLOORS.map((x, i) => `<button data-floor="${i}" aria-label="${x[0]}" aria-pressed="${i === f}">${MARK[i]}</button>`).join('')}</div><div class="cars"><h3>${FLOORS[f][0]}</h3>${FLOORS[f][1].map(id => `<button data-room="${id}"${id === here ? ' aria-current="true"' : ''}><img src="${BEYOND[id]?.[1] || `img/rooms/${id}-s.webp`}" alt=""><span>${SHORT[id]}${id === here ? '<small>You are here</small>' : ''}</span></button>`).join('')}</div></div>`;
+}
+
 /* ---------- the house, cut open ---------- */
 function openMap() {
-  $('.house', map).innerHTML = FLOORS.map(([n, L]) => `<div class="fl">${L.map(id => `<button data-room="${id}" class="${id === here ? 'here' : ''}" style="background-image:url(${BEYOND[id]?.[1] || `img/rooms/${id}-s.webp`})"><span>${BEYOND[id]?.[0] || ROOMS[id].name}</span></button>`).join('')}</div>`).join('');
+  map.classList.toggle('panel', phone()); if (phone()) { cab(floorOf(here)); show(map); snd.whoosh(); return $('.flrs [aria-pressed=true]', map).focus({ preventScroll: true }); }
+  $('.house', map).innerHTML = FLOORS.map(([n, L]) => `<div class="fl" data-n="${n}">${L.map(id => `<button data-room="${id}" class="${id === here ? 'here' : ''}" style="background-image:url(${BEYOND[id]?.[1] || `img/rooms/${id}-s.webp`})"><span>${BEYOND[id]?.[0] || ROOMS[id].name}</span></button>`).join('')}</div>`).join('');
   show(map); const h = $('.house', map), c = $('.here', map), a = c.getBoundingClientRect(), b = h.getBoundingClientRect();
   const s = Math.max(innerWidth / a.width, innerHeight / a.height), ox = a.left + a.width / 2 - b.left, oy = a.top + a.height / 2 - b.top;
   h.zoomFrom = el => { const r = el.getBoundingClientRect(), hb = h.getBoundingClientRect(), z = Math.max(innerWidth / r.width, innerHeight / r.height); return { transformOrigin: `${r.left + r.width / 2 - hb.left}px ${r.top + r.height / 2 - hb.top}px`, transform: `translate(${innerWidth / 2 - (r.left + r.width / 2)}px,${innerHeight / 2 - (r.top + r.height / 2)}px) scale(${z})` }; };
   h.animate([{ transformOrigin: `${ox}px ${oy}px`, transform: `translate(${innerWidth / 2 - (a.left + a.width / 2)}px,${innerHeight / 2 - (a.top + a.height / 2)}px) scale(${s})` }, { transformOrigin: `${ox}px ${oy}px`, transform: 'none' }], { duration: calm ? 1 : 950, easing: 'cubic-bezier(.65,0,.2,1)' }); snd.whoosh(); c.focus({ preventScroll: true });
 }
 function closeMap(id) {
+  if (map.classList.contains('panel')) { hide(map); return $('#blift').focus({ preventScroll: true }); }
   const el = id ? $(`[data-room=${id}]`, map) : $('.here', map), k = $('.house', map).zoomFrom(el);
   snd.whoosh(); const an = $('.house', map).animate([{ transformOrigin: k.transformOrigin, transform: 'none' }, k], { duration: calm ? 1 : 800, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
   an.finished.then(async () => { if (BEYOND[id]) open(id); else if (id && id !== here) await jump(id); hide(map); setTimeout(() => an.cancel(), 450); });
@@ -216,15 +240,18 @@ function playGame() { if (!$('iframe', game)) { const f = document.createElement
 /* ---------- input ---------- */
 document.addEventListener('click', ev => {
   const s = ev.target.closest('.spot'); if (s) { const p = spots.pos.find(q => q.el === s); return p.o.go && p.o.to ? (fly(p.o), open(p.o.go)) : p.o.to ? enter(p.o.to, p.o) : touch(p.o, s); }
-  const b = ev.target.closest('[data-mood],[data-c2],[data-drop],[data-go],[data-act],[data-room],[data-n],[data-yt],[data-look],.redact'); if (!b) return; const d = b.dataset;
+  const b = ev.target.closest('[data-mood],[data-floor],[data-c2],[data-drop],[data-go],[data-act],[data-room],[data-n],[data-yt],[data-look],.redact'); if (!b) return; const d = b.dataset;
   if (b.tagName === 'A' && b.classList.contains('skip')) ev.preventDefault();
   if (d.mood) return setMood(+d.mood); if (d.c2) return deskTurn(() => tell(DB.city, d.c2)); if (d.drop) { keep(kept().find(i => i.ref === d.drop)); return open('briefcase', { replace: 1 }); }
+  if (d.floor) { cab(+d.floor); snd.note(440, .04); return $(`[data-floor="${d.floor}"]`, map).focus({ preventScroll: true }); }
+  if (d.room && (b.closest('#dock') || map.classList.contains('panel') && b.closest('#map'))) return ride(d.room);
   if (d.room) return d.room === here ? closeMap() : closeMap(d.room); if (d.n !== undefined && b.closest('#safe')) return press(d.n);
   if (d.yt) return open('play:' + d.yt + '|' + d.t); if (d.look) { const L = d.look; $('#look').innerHTML = lookView(L.split(',')); const cur = $$('#look [aria-pressed=true]').length ? $('#look img').getAttribute('src').match(/look\/(.+)\.webp/)[1].split('-').join(',') : L; hist[hist.length - 1].ref = 'look:' + cur; keepable('look:' + cur, 'look', cur, {}); $(`[data-look="${L}"]`)?.focus({ preventScroll: true }); return snd.note(500, .04); }
   if (b.classList.contains('redact')) { b.textContent = d.why; b.classList.add('lift'); return snd.clunk(); }
   if (d.go) { if (d.go[0] === '@' && d.go.slice(1) === here) return closeAll(); if (b.closest('#tabs')) { hide(tv); spots.classList.remove('hide'); hist = []; if (sheet.classList.contains('on')) { hide(sheet); sheet.hidden = true; } } return open(d.go); }
   ({ back, close: () => { hist = hist.slice(0, 1); back(); }, map: openMap, lights, light, keep: () => { if (holding) { keep(holding); keepLabel(); } }, tv: () => tv.classList.contains('on') ? hide(sheet) : tvStart(), house: closeAll,
-    sound: () => { const o = snd.toggle(); $('#bsound').setAttribute('aria-pressed', o); $('#bsound').textContent = o ? 'Sound on' : 'Sound'; },
+    sound: () => { const o = snd.toggle(); $$('[data-act=sound]').forEach(b => { b.setAttribute('aria-pressed', o); b.textContent = o ? 'Sound on' : 'Sound'; }); },
+    turn: () => { b.classList.toggle('side'); snd.note(360, .04); },
     follow: () => { store.set('follow', 1); b.textContent = 'Following'; $('#followed').textContent = 'Kept on this device. When the file is unsealed, you will see it the next time you walk in.'; } })[d.act]?.();
 });
 function deskTurn(f) { f(); const box = $('.page', sheet); box.innerHTML = PAGES.concierge().h; box.classList.remove('in'); const t = $('.deskt', box); t.scrollTop = t.scrollHeight; const plan = $('.plan', box); if (plan) plan.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); ($('.picks button', box) || $('.acts .btn', box))?.focus({ preventScroll: true }); snd.note(420, .03); }
@@ -279,5 +306,5 @@ spots.addEventListener('focusin', ev => { const p = spots.pos.find(q => q.el ===
   try { if (/flat/.test(flags)) throw 0; stage = new Stage(cv, { tv: TV, calm }); stage.onframe = place; stage.onlost = () => location.reload(); window.stage = stage; }
   catch { cv.hidden = true; $('#flat').hidden = false; root.classList.add('flat'); $('#load').classList.add('done'); addEventListener('resize', place); }
   const want = location.hash.replace(/^#(tv-?)?/, ''); await enter(ROOMS[want] ? want : 'living'); if (!stage) place(); else screenArt();
-  hint(TV ? 'Arrows to look around. Select opens. Back steps out.' : phone() ? 'Drag to look around. Tap what catches your eye.' : 'Drag to look around. Click what catches your eye.', 6500);
+  if (!phone() || !store.get('hinted', 0)) hint(TV ? 'Arrows to look around. Select opens. Back steps out.' : phone() ? 'Drag to look around. Tap the lights.' : 'Drag to look around. Click what catches your eye.', 6500); store.set('hinted', 1);
 })();

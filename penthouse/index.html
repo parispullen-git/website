@@ -38,7 +38,8 @@
 <link rel="preload" as="image" href="img/depth/living.png" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1224b">
+<link rel="stylesheet" href="css/ui.css?v=1224b">
 </head>
 <body>
 <a class="skip" href="#sheet" data-go="index">Skip the walk, open the index</a>
@@ -61,8 +62,9 @@
 
 <footer id="hud">
   <div id="where" aria-live="polite"><b></b><span></span></div>
+  <nav id="dock" aria-label="Move through the house"><button id="blift" data-act="map" aria-label="Elevator, choose a floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg><b></b></button><div id="rooms"></div></nav>
   <div id="tools">
-    <button data-act="map" id="bmap">Map</button><button data-act="lights" id="blight" aria-pressed="false">Lights out</button><button data-act="light" id="bmood" aria-expanded="false">Change the light</button><button data-act="sound" id="bsound" aria-pressed="false">Sound</button>
+    <button data-act="map" id="bmap">Map</button><button data-act="lights" id="blight" aria-pressed="false">Lights out</button><button data-act="light" id="bmood" aria-expanded="false" aria-label="Change the light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.300 6.300 4.900 4.900M19.100 19.100l-1.400-1.400M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg><span>Change the light</span></button><button data-act="sound" id="bsound" aria-pressed="false">Sound</button>
   </div>
 </footer>
 <p id="hint" role="status"></p>
@@ -75,7 +77,7 @@
   <button data-go="briefcase"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg>Briefcase</button>
 </nav>
 
-<section id="map" class="layer" aria-label="The house, cut open" hidden><div class="house"></div><button class="x" data-act="back">Close</button></section>
+<section id="map" class="layer" aria-label="The house, cut open" hidden><div class="house"></div><button class="x" data-act="back" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
 <section id="tv" class="layer" aria-label="Compliment TV" hidden>
   <div class="art" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="tvtop"><b>Compliment TV</b><span id="clock"></span><button class="x" data-act="back">Turn off</button></div>
@@ -83,7 +85,7 @@
   <div class="rows"></div>
 </section>
 <section id="sheet" class="layer" role="dialog" aria-label="Page" hidden>
-  <div class="bar"><button data-act="back" class="bk1">Back</button><span></span><button data-act="keep" class="kp" hidden>Keep</button><button data-act="close" class="x">Close</button></div>
+  <div class="bar"><button data-act="back" class="bk1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7"/></svg></button><span></span><button data-act="keep" class="kp" hidden>Keep</button><button data-act="close" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="page" tabindex="-1"></div>
 </section>
 <section id="city" class="layer" aria-label="Charlotte, the city guide" hidden></section>
@@ -91,8 +93,9 @@
 <section id="lamp" class="layer" role="dialog" aria-label="Change the light" hidden></section>
 <section id="safe" class="layer" role="dialog" aria-label="The vault" hidden></section>
 <section id="game" class="layer" role="dialog" aria-label="After Hours" hidden><button class="x" data-act="back">Leave the ring</button></section>
+<div id="lift" aria-hidden="true"><i></i><i></i><b></b></div>
 <div id="load" aria-hidden="true"><i></i></div>
 <noscript><p class="nos">This house needs JavaScript to open its doors. <a href="/journal.html">Read the journal</a> or <a href="/classic.html">use the classic site</a>.</p></noscript>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=1224b"></script>
 </body>
 </html>
