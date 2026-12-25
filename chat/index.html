@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The free ManyChat kit | Paris Pullen</title>
+<meta name="description" content="Run your own free ManyChat. The prompt, the repo, the code fix and every step.">
+<link rel="canonical" href="https://parispullen.com/chat/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The free ManyChat kit">
+<meta property="og:description" content="The prompt, the repo, the code fix and every step.">
+<meta property="og:url" content="https://parispullen.com/chat/">
+<meta property="og:image" content="https://parispullen.com/chat/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f9,#0a1428);--ink:light-dark(#0c1a36,#f2f5f9);--soft:light-dark(#4d5b78,#b4c0d8);--rule:light-dark(#cdd6e4,#2a3a5c);--o:#ff6a13;--n:#0c1a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding:0 20px}
+header{background:var(--n);color:#fff;padding:56px 0 60px}
+h1,h2{font-stretch:72%;font-weight:850;text-transform:uppercase;letter-spacing:-.015em;line-height:.9;margin:0;text-wrap:balance}
+h1{font-size:clamp(60px,14vw,136px)}h2{font-size:clamp(40px,8vw,68px);margin-bottom:18px}
+header p{font-size:20px;max-width:560px;color:#c3cde0;margin:24px 0 0}
+h3{font-size:21px;font-weight:780;margin:28px 0 4px}p{max-width:66ch;margin:8px 0}
+section{padding:56px 0;border-bottom:2px solid var(--rule)}
+a{color:inherit;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:4px}
+.btn,button{display:inline-block;background:var(--o);color:var(--n);font:700 17px Archivo,Arial;border:0;border-radius:999px;padding:14px 24px;min-height:48px;cursor:pointer;text-decoration:none}
+.btn{margin:26px 10px 0 0}.btn.b{background:#fff}button:focus-visible,a:focus-visible{outline:3px solid var(--o);outline-offset:4px}button:hover,.btn:hover{filter:brightness(1.08)}
+.c{background:var(--n);color:#e4ebf7;border-radius:18px;margin:16px 0;border:1px solid light-dark(#0c1a36,#2a3a5c)}
+.c pre{margin:0;padding:22px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.c .h{padding:14px 14px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:650}
+.c button{font-size:15px;padding:10px 18px;min-height:44px}
+li{margin:8px 0;max-width:66ch}ol,ul{padding-left:22px}img{display:block;width:100%;max-width:560px;height:auto;border-radius:14px;border:1px solid var(--rule);margin:20px 0 6px}
+dl{margin:0}dl div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-top:2px solid var(--rule)}dt{font-weight:780}dd{margin:0;color:var(--soft)}
+.fix{background:var(--o);color:var(--n);border:0}.fix h3{border-top:3px solid var(--n);padding-top:16px}.fix a{text-decoration-color:var(--n)}
+small{font-size:14px;color:var(--soft)}code{font:600 .88em "JetBrains Mono",monospace;overflow-wrap:anywhere}
+@media(max-width:560px){dl div{grid-template-columns:1fr;gap:2px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><p style="margin:0 0 28px;font-size:17px;font-weight:650"><a href="/">Paris Pullen</a></p><h1>The free ManyChat kit</h1><p>OpenReply sends people your link when they comment your word. It just did it to you. Here’s how to run your own.</p>
+<a class="btn" href="#prompt">Get the prompt</a><a class="btn b" href="https://github.com/diwenne/openreply">Open the repo</a></div></header>
+<main>
+<section><div class="w"><h2>Know this first</h2><dl>
+<div><dt>Software</dt><dd>$0. Open source under the MIT license. You host your own copy.</dd></div>
+<div><dt>Hosting</dt><dd>Vercel’s free plan covers the dashboard. The worker has to stay on all day. Railway is the simplest place for it and is a paid service after any trial. The project also documents an <a href="https://github.com/diwenne/openreply/blob/main/docs/stack.md">all-free setup</a>, which takes more work.</dd></div>
+<div><dt>Login email</dt><dd>You sign in by email link, so you need a domain you own (through Resend) or your own mail server.</dd></div>
+<div><dt>Instagram</dt><dd>Business or Creator account. A personal one won’t connect.</dd></div>
+<div><dt>Limits</dt><dd>No contact cap from the software. Instagram’s own messaging rules and rate limits still apply.</dd></div>
+<div><dt>Time</dt><dd>Give it an afternoon. Meta’s part is the slow part.</dd></div></dl></div></section>
+
+<section id="prompt"><div class="w"><h2>The prompt</h2><p>Fork the repo, clone it, open Claude Code in that folder and paste this. It walks you through everything below, one step at a time.</p>
+<div class="c"><div class="h"><span>Paste into Claude Code</span><button data-c="p">Copy prompt</button></div><pre id="p">You are helping me self-host OpenReply from this repository so Instagram comments with my keyword get an automatic DM. I am not a developer.
+
+Before anything else, read README.md, docs/setup.md, docs/stack.md and docs/zernio.md. Follow those docs over your memory.
+
+HOW TO WORK WITH ME
+- One step at a time, in plain words. Tell me which site to open and what to click. Wait for me to say "done" before the next step.
+- Never ask me to paste a password, key or token into this chat, and never print one. Tell me which settings box it goes in.
+- If my screen doesn't match the docs, ask me what I see. Don't guess.
+- Tell me before any step that costs money.
+
+DO IT IN THIS ORDER
+1. Ask whether I want to use my own Meta app (no extra subscription, more setup) or Zernio (paid, skips the Meta app). Explain the trade.
+2. Check the code fix. In lib/meta/client.ts, find subscribed_fields in subscribeInstagramAccountToWebhooks. If "messaging_postbacks" is missing, add it next to "comments" and "messages". Run the tests, then commit and push to MY fork. Without it, taps on a DM button may never arrive.
+3. Railway: Postgres, Redis, and the worker from my fork.
+   Build command: npm run db:generate
+   Start command: npm run worker
+4. Vercel: the web app from the same fork, using Railway's PUBLIC database and Redis URLs. The worker uses the internal ones.
+5. Have me generate ENCRYPTION_KEY once and put the exact same value in Vercel and the Railway worker. Have me confirm they match.
+6. Set ALLOWED_EMAILS to my email so strangers can't sign in to my copy.
+7. Login email: Resend with my domain, or my own mail server.
+8. If I'm using my own Meta app: check whether it offers "API setup with Instagram login" or only "API setup with Unified login", and follow the matching section of docs/setup.md. Apps made from October 2026 get Unified login. Then: redirect URL, webhook, tester invite (I must accept it inside Instagram), and publish the app.
+9. Turn on these webhook fields in Meta: comments, messages, messaging_postbacks.
+10. If I ever connected ManyChat or another DM tool: in Meta Business Suite, Settings, Integrations, Conversation routing, turn on "Access all conversations" and "Take control of conversations" for my app.
+11. Connect Instagram in OpenReply's Settings. If we changed the code fix or the key after connecting, have me connect again.
+12. Open /api/health and confirm worker.healthy is true.
+13. Create a test campaign with the keyword TEST. Have me comment from a DIFFERENT account, tap the DM button, and open the link. We are not done until the link opens and DM Logs says Sent.
+
+If something fails, check /api/health and DM Logs before changing anything, tell me what you found, and fix one thing at a time.
+
+Start by reading the docs, then ask me question 1.</pre></div></div></section>
+
+<section><div class="w"><h2>The six steps</h2>
+<h3>1. Get the code</h3><p>Open <a href="https://github.com/diwenne/openreply">github.com/diwenne/openreply</a>, hit Fork, then clone your copy. Swap YOU for your GitHub username.</p>
+<div class="c"><div class="h"><span>Terminal</span><button data-c="t">Copy</button></div><pre id="t">git clone https://github.com/YOU/openreply.git
+cd openreply
+npm install</pre></div>
+<h3>2. Paste the prompt</h3><p>Open Claude Code in that folder and paste the prompt above. The rest is what it’ll take you through.</p>
+<h3>3. Put it online</h3><p>Vercel runs the dashboard. Railway runs the worker that sends the DMs, plus Postgres and Redis. Make your encryption key once and use that same value in both.</p>
+<div class="c"><div class="h"><span>Makes the key</span><button data-c="k">Copy</button></div><pre id="k">openssl rand -hex 32</pre></div>
+<h3>4. Hook up Instagram</h3><p>In Meta’s developer site: create an app, add your Instagram as a tester, accept the invite inside Instagram, set the webhook, then publish. The full click path is in the <a href="https://github.com/diwenne/openreply/blob/main/docs/setup.md#the-meta-app">setup guide</a>. Then connect from OpenReply’s Settings.</p>
+<img src="/chat/conn.jpg" alt="OpenReply settings showing an Instagram account connected"><small>Demo account</small>
+<h3>5. Build the reply</h3><p>New Campaign. Pick the post, type your words with commas between them, write the DM, paste your full link.</p>
+<img src="/chat/trig.jpg" alt="OpenReply campaign builder with a post and keywords selected"><small>Demo account</small>
+<h3>6. Test it like a stranger</h3><p>Comment from a second account. OpenReply ignores your own comments on purpose. Give it five minutes, tap the button, open the link.</p>
+<img src="/chat/logs.jpg" alt="OpenReply DM logs with every message marked Sent"><small>Demo account</small></div></section>
+
+<section class="fix"><div class="w"><h2>If it breaks</h2>
+<h3>No DMs at all</h3><p>Check that <code>ENCRYPTION_KEY</code> is identical on Vercel and Railway. If you change it, redeploy both and reconnect Instagram. Then check that the worker is healthy at <code>/api/health</code>.</p>
+<h3>DM arrives, button does nothing</h3><p>Three places to look. In your Meta app, turn on <code>comments</code>, <code>messages</code> and <code>messaging_postbacks</code>. In Business Suite, open Conversation routing and let your app take control if another DM tool was ever connected. Then make sure your copy has this line in <code>lib/meta/client.ts</code>:</p>
+<div class="c"><div class="h"><span>The code fix</span><button data-c="f">Copy</button></div><pre id="f">subscribed_fields: ["comments", "messages", "messaging_postbacks"],</pre></div><p>Push it, let it deploy, and reconnect Instagram so it takes effect.</p>
+<h3>Link says page not found</h3><p>Use the full address, not a shortened one. Test the button itself, not just the link in the message.</p>
+<h3>Instagram won’t connect</h3><p>The tester invite has two halves. You send it from Meta, then accept it inside Instagram under Apps and websites.</p></div></section>
+</main><footer class="w" style="padding-top:36px;padding-bottom:56px"><p><b>Paris Pullen, Behind the Desk.</b> Follow <a href="https://www.instagram.com/parispullen">@parispullen</a>.</p><small>OpenReply is built by <a href="https://github.com/diwenne">Diwen Huang</a> and its contributors. Star the repo if it saves you a subscription. Not affiliated with ManyChat or Meta.</small></footer>
+<script>{document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const o=b.textContent,e=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(e.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=o,1800)})}</script></body></html>
