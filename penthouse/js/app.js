@@ -1,10 +1,10 @@
-import { Stage, ease } from './stage.js?v=1224d';
-import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224d';
-import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224d';
-import * as snd from './sound.js?v=1224d';
-import { guide } from './city.js?v=1224d';
-import { gallery } from './gallery.js?v=1224d';
-import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224d';
+import { Stage, ease } from './stage.js?v=1224e';
+import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224e';
+import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224e';
+import * as snd from './sound.js?v=1224e';
+import { guide } from './city.js?v=1224e';
+import { gallery } from './gallery.js?v=1224e';
+import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224e';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const flags = location.hash + location.search, root = document.documentElement;

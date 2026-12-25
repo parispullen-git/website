@@ -133,3 +133,4 @@ html:not(.istv){
  #lamp{padding:16px 14px 4px;gap:8px;max-height:none;overflow:visible}#lamp .sw{gap:8px 2px}#lamp [data-mood]{font-size:.7rem}#lamp .sw2{display:flex;gap:20px;position:absolute;left:16px;bottom:4px;margin:0}#lamp .sw2 button,#lamp .sw2 [aria-pressed=true]{background:none;padding:0;min-height:44px;color:#fff}#lamp .sw2 [aria-pressed=true]{color:#ffe2b6}
 }}
 @media(min-width:760px){html:not(.istv) .bottle img{object-fit:contain;object-position:50% 50%}}
+html:not(.istv) .albump .signin{border-bottom:0;padding-bottom:0;margin-bottom:0}html:not(.istv) .albump .signin+.acts{margin-top:0}html:not(.istv) .albump .signin+.acts .btn{border-top:0}
