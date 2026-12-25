@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/penthouse/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D3BGWGF9E8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-D3BGWGF9E8');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paris Pullen | American Gentleman</title>
+<link rel="canonical" href="https://parispullen.com/">
+<meta name="description" content="Walk through Paris Pullen's penthouse. The journal, the records, the bar, the film room, the closet and the UR Welcome fragrance are all inside.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="/assets/img/pp-monogram-favicon.png?v=20260928b" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/pp-monogram-favicon.png?v=20260928b">
+<meta property="og:title" content="Paris Pullen — American Gentleman">
+<meta property="og:description" content="The city thinks he's selling luxury. The people who matter know he's selling access.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://parispullen.com/">
+<meta property="og:image" content="https://parispullen.com/assets/img/pp-seo.png?v=20260928c">
+<meta property="og:image:width" content="1366">
+<meta property="og:image:height" content="768">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://parispullen.com/assets/img/pp-seo.png?v=20260928c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Paris Pullen","alternateName":"Agent Foxx",
+"jobTitle":"Brand Builder, Creative Director, Host","url":"https://parispullen.com/",
+"address":{"@type":"PostalAddress","addressLocality":"Charlotte","addressRegion":"NC","addressCountry":"US"},
+"knowsAbout":["Menswear","Hospitality","Brand Strategy","Automotive Culture","Fragrance","Nightlife"]}
+</script>
+<link rel="preload" as="image" href="img/rooms/living-s.webp" crossorigin="anonymous">
+<link rel="preload" as="image" href="img/depth/living.png" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="stylesheet" href="css/site.css?v=1224b">
+<link rel="stylesheet" href="css/ui.css?v=1224b">
+</head>
+<body>
+<a class="skip" href="#sheet" data-go="index">Skip the walk, open the index</a>
+<main id="stage" aria-label="Paris Pullen's penthouse">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <img id="flat" alt="" hidden>
+  <div id="shade" aria-hidden="true"></div>
+  <h1 class="sr">Paris Pullen, the penthouse</h1>
+  <div id="spots"></div>
+</main>
+
+<header id="top">
+  <button class="mark" data-go="@living" aria-label="Paris Pullen, back to the living room">Paris Pullen</button>
+  <nav aria-label="Main">
+    <button data-go="journal">Read</button><button data-act="tv">Watch</button><button data-go="listen">Listen</button><button data-go="style">Dress</button><button data-go="city">Charlotte</button><button data-go="gallery">Gallery</button><button data-go="cases">Case files</button><button data-go="urw">UR Welcome</button>
+  </nav>
+  <button class="mycase" data-go="briefcase">Briefcase<i id="count" hidden></i></button>
+  <button class="idx" data-go="index">Index</button>
+</header>
+
+<footer id="hud">
+  <div id="where" aria-live="polite"><b></b><span></span></div>
+  <nav id="dock" aria-label="Move through the house"><button id="blift" data-act="map" aria-label="Elevator, choose a floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg><b></b></button><div id="rooms"></div></nav>
+  <div id="tools">
+    <button data-act="map" id="bmap">Map</button><button data-act="lights" id="blight" aria-pressed="false">Lights out</button><button data-act="light" id="bmood" aria-expanded="false" aria-label="Change the light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.300 6.300 4.900 4.900M19.100 19.100l-1.400-1.400M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg><span>Change the light</span></button><button data-act="sound" id="bsound" aria-pressed="false">Sound</button>
+  </div>
+</footer>
+<p id="hint" role="status"></p>
+
+<nav id="tabs" aria-label="App">
+  <button data-act="house" class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>House</button>
+  <button data-go="index"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Index</button>
+  <button data-act="tv"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8"/></svg>TV</button>
+  <button data-go="city"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Charlotte</button>
+  <button data-go="briefcase"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg>Briefcase</button>
+</nav>
+
+<section id="map" class="layer" aria-label="The house, cut open" hidden><div class="house"></div><button class="x" data-act="back" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
+<section id="tv" class="layer" aria-label="Compliment TV" hidden>
+  <div class="art" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="tvtop"><b>Compliment TV</b><span id="clock"></span><button class="x" data-act="back">Turn off</button></div>
+  <div class="tvhead" aria-live="polite"><h2>Compliment TV</h2><p></p></div>
+  <div class="rows"></div>
+</section>
+<section id="sheet" class="layer" role="dialog" aria-label="Page" hidden>
+  <div class="bar"><button data-act="back" class="bk1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7"/></svg></button><span></span><button data-act="keep" class="kp" hidden>Keep</button><button data-act="close" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="page" tabindex="-1"></div>
+</section>
+<section id="city" class="layer" aria-label="Charlotte, the city guide" hidden></section>
+<section id="gallery" class="layer" aria-label="The gallery" hidden></section>
+<section id="lamp" class="layer" role="dialog" aria-label="Change the light" hidden></section>
+<section id="safe" class="layer" role="dialog" aria-label="The vault" hidden></section>
+<section id="game" class="layer" role="dialog" aria-label="After Hours" hidden><button class="x" data-act="back">Leave the ring</button></section>
+<div id="lift" aria-hidden="true"><i></i><i></i><b></b></div>
+<div id="load" aria-hidden="true"><i></i></div>
+<noscript><p class="nos">This house needs JavaScript to open its doors. <a href="/journal.html">Read the journal</a> or <a href="/classic.html">use the classic site</a>.</p></noscript>
+<script type="module" src="js/app.js?v=1224b"></script>
+</body>
+</html>

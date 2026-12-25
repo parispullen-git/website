@@ -5,6 +5,10 @@ name: Build and Deploy
 # production workflow without changing site source files.
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'main puts it live. Any other name makes a preview only.'
+        default: main
   push:
     branches: [main]
     paths:
@@ -66,9 +70,12 @@ jobs:
           node --test tests/penthouse-season.test.cjs
           python3 scripts/verify_penthouse_season.py
 
+      - name: Put the penthouse on the home page
+        run: python3 scripts/swap_home.py
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=parispullen --commit-dirty=true
+          command: pages deploy . --project-name=parispullen --commit-dirty=true --branch=${{ inputs.target || 'main' }}
