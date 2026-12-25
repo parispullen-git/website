@@ -1,5 +1,5 @@
 // Every page in the house. One set of content, opened from an object, the index, the tab bar or the TV.
-import { briefcase, desk } from './keep.js?v=1224f';
+import { briefcase, desk } from './keep.js?v=1224g';
 export const DB = {};
 const names = ['journal', 'laws', 'films', 'food', 'drinks', 'music', 'videos', 'city', 'gallery'];
 export const ready = Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => r.json()).then(d => { DB[n] = d; })));
