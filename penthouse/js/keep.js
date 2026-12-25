@@ -16,7 +16,7 @@ export function briefcase(house) {
   ${L.length ? G.map(g => `<section><h3>${e(g)}</h3><div class="tray">${L.filter(i => i.k === g).map(i => `<div class="held"><button data-go="${e(i.ref)}">${pic(i)}<b>${e(i.t)}</b>${i.s ? `<small>${e(i.s)}</small>` : ''}</button><button class="drop" data-drop="${e(i.ref)}" aria-label="Take ${e(i.t)} out">Take out</button></div>`).join('')}</div></section>`).join('')
     : `<p class="lede">Empty for now. Press Keep on anything you like in the hotel or out in the city, and it travels in here.</p><div class="tray start">${HOME.map(h => `<div class="held"><button data-go="${h[0]}"><img src="${h[2]}" alt=""><b>${h[1]}</b></button></div>`).join('')}</div>`}
   <section class="hidden-things"><h3>Found in the house</h3><p>${house.found} of ${house.total} things opened. Vault numbers: ${house.digits.map(d => d ?? '_').join(' ')}</p>${N ? '' : '<button class="btn" data-go="concierge">Ask the concierge for a plan</button>'}</section>
-  <p class="quiet">This briefcase is stored on this device. Signing in, so it follows you from phone to TV, comes with the live site.</p>`;
+  <p class="quiet">This briefcase is stored on this device.</p>`;
 }
 
 /* ---------- the concierge ---------- */
@@ -43,7 +43,7 @@ export function desk() {
   ${q ? `<div class="picks">${q[2].map(([k, n]) => `<button data-c2="${q[1]}:${k}">${e(n)}</button>`).join('')}</div>` : ''}
   ${P ? `<ol class="plan">${P.map((s, i) => `<li>${s.photo ? `<img src="${e(s.photo)}" alt="">` : `<span class="blank">${e(s.name[0])}</span>`}<div><small>${e(s.when)}</small><b>${e(s.name)}</b><small>${e(s.cat)}, ${e(s.area)}${s.price ? ', ' + e(s.price) : ''}</small><p>${e(tidy(s.desc).replace(/^([^.]*\.)\s.*$/s, '$1'))}</p><span class="mini"><button data-c2="swap:${i}">Swap this</button><button data-go="city:v${s.id}">See it on the map</button></span></div></li>`).join('')}</ol>
     <div class="acts"><button class="btn" data-c2="keep:1">${same() ? 'In your briefcase' : 'Keep this list'}</button><button class="btn ghost" data-go="city:d${P[0].id}">Drive there</button><button class="btn ghost" data-c2="text:1">Text it to me</button><button class="link" data-c2="again:1">Start over</button></div>
-    ${S.text ? `<div class="sms"><p>${e(msg).replace(/\n/g, '<br>')}</p></div><p class="quiet">This is what the text will look like. Nothing has been sent.</p>` : ''}` : ''}
+    ${S.text ? `<div class="sms"><p>${e(msg).replace(/\n/g, '<br>')}</p></div><a class="btn" href="sms:?&body=${encodeURIComponent(msg)}">Open in Messages</a><p class="quiet">This opens your own messages app with the list filled in. You choose who gets it.</p>` : ''}` : ''}
   <form class="ask"><label for="ask" class="sr">Tell the concierge what you want</label><input id="ask" autocomplete="off" placeholder="${P ? 'Make it South End, with cigars after' : 'Steak with a date in South End, cigars after'}"><button>Ask</button></form></div></div>`;
 }
 const same = () => { const n = night(); return n && S.plan && n.map(x => x.id).join() === S.plan.map(x => x.id).join(); };
