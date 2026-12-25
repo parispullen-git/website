@@ -1,10 +1,10 @@
-import { Stage, ease } from './stage.js?v=1224b';
-import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224b';
-import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224b';
-import * as snd from './sound.js?v=1224b';
-import { guide } from './city.js?v=1224b';
-import { gallery } from './gallery.js?v=1224b';
-import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224b';
+import { Stage, ease } from './stage.js?v=1224d';
+import { ROOMS, FLOORS, CODE, BEYOND } from './house.js?v=1224d';
+import { DB, ready, PAGES, CASES, search, channels, lookView, lookName, tellHouse, today } from './pages.js?v=1224d';
+import * as snd from './sound.js?v=1224d';
+import { guide } from './city.js?v=1224d';
+import { gallery } from './gallery.js?v=1224d';
+import { store, keep, isKept, kept, night, desk, tell, ask, venueItem } from './keep.js?v=1224d';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const flags = location.hash + location.search, root = document.documentElement;
@@ -110,7 +110,7 @@ function setMood(i) {
 }
 function light() {
   if (lamp.classList.contains('on')) { hide(lamp); $('#bmood').setAttribute('aria-expanded', false); $('#bmood').focus({ preventScroll: true }); return; }
-  if (!lamp.children.length) lamp.innerHTML = `<div class="sw2"><button data-act="lights" aria-pressed="${dark}">${dark ? 'Lights on' : 'Lights out'}</button><button data-act="sound" aria-pressed="${$('#bsound').getAttribute('aria-pressed')}">${$('#bsound').textContent}</button></div>` + MOODS.map((m, i) => `<button data-mood="${i}" aria-pressed="${i === mood}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('') + '<button data-act="light" class="shut">Done</button>';
+  if (!lamp.children.length) lamp.innerHTML = `<div class="sw2"><button data-act="lights" aria-pressed="${dark}">${dark ? 'Lights on' : 'Lights out'}</button><button data-act="sound" aria-pressed="${$('#bsound').getAttribute('aria-pressed')}">${$('#bsound').textContent}</button></div><div class="sw">` + MOODS.map((m, i) => `<button data-mood="${i}" aria-pressed="${i === mood}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('') + '</div><button data-act="light" class="shut">Done</button>';
   show(lamp); $('#bmood').setAttribute('aria-expanded', true); $$('[data-mood]', lamp)[mood].focus({ preventScroll: true });
 }
 
@@ -196,18 +196,21 @@ async function ride(id) {
   if (busy || riding) return; if (map.classList.contains('on')) hide(map); if (id === here) return;
   if (BEYOND[id]) return open(id); const a = floorOf(here), b = floorOf(id);
   if (a === b || calm || !stage) return enter(id, ROOMS[here].doors.find(d => d.to === id));
-  riding = true; const el = $('#lift'), n = $('b', el), next = stage.load(id); next.catch(() => {}); n.textContent = MARK[a]; el.classList.add('on'); snd.clunk(); await wait(520);
+  riding = true; const el = $('#lift'), n = $('b', el), next = stage.load(id); next.catch(() => {}); n.textContent = MARK[a]; el.classList.add('on'); root.classList.add('melt'); spots.classList.add('hide'); snd.clunk(); stage.tween({ zoom: 1.25 }, 700, ease.in); await wait(480);
   try { for (let i = a; i !== b;) { i += Math.sign(b - a); await wait(190); n.textContent = MARK[i]; snd.note(520, .03); } await next; await jump(id); try { history.replaceState(null, '', location.pathname + location.search + '#' + (TV ? 'tv-' : '') + id); } catch {} await wait(220); }
-  catch { hint('The elevator is stuck. Try it again.'); }
-  el.classList.remove('on'); snd.whoosh(); riding = false;
+  catch { spots.classList.remove('hide'); stage.tween({ zoom: 1 }, 300); hint('The elevator is stuck. Try it again.'); }
+  root.classList.remove('melt'); el.classList.remove('on'); snd.whoosh(); riding = false;
 }
-function cab(f) {
-  $('.house', map).innerHTML = `<h2>Where to?</h2><p>${allFound()} of ${total} things found in the house</p><div class="cab"><div class="flrs" role="group" aria-label="Floors">${FLOORS.map((x, i) => `<button data-floor="${i}" aria-label="${x[0]}" aria-pressed="${i === f}">${MARK[i]}</button>`).join('')}</div><div class="cars"><h3>${FLOORS[f][0]}</h3>${FLOORS[f][1].map(id => `<button data-room="${id}"${id === here ? ' aria-current="true"' : ''}><img src="${BEYOND[id]?.[1] || `img/rooms/${id}-s.webp`}" alt=""><span>${SHORT[id]}${id === here ? '<small>You are here</small>' : ''}</span></button>`).join('')}</div></div>`;
+function cab() {
+  const im = id => BEYOND[id]?.[1] || `img/rooms/${id}.webp`;
+  $('.house', map).innerHTML = `<div class="words">${FLOORS.map(([n, L], i) => `<section aria-label="${n}"><h3 aria-hidden="true">${MARK[i]}</h3><div>${L.map(id => `<button data-room="${id}"${id === here ? ' aria-current="true"' : ''}>${SHORT[id]}</button>`).join('')}</div></section>`).join('')}</div>${phone() ? '' : `<img class="peek on" src="${im(here)}" alt=""><img class="peek" alt="">`}<p>${allFound()} of ${total} things found</p>`;
+  if (!phone()) map.peek = ev => { const id = ev.target.closest?.('[data-room]')?.dataset.room; if (!id || map.dataset.p === id) return; map.dataset.p = id; const [a, b] = $$('.peek', map), n = a.classList.contains('on') ? b : a, o = n === a ? b : a; n.onload = () => { if (map.dataset.p !== id) return; n.classList.add('on'); o.classList.remove('on'); }; n.src = im(id); };
 }
+['pointerover', 'focusin'].forEach(k => map.addEventListener(k, ev => map.classList.contains('panel') && map.peek?.(ev)));
 
 /* ---------- the house, cut open ---------- */
 function openMap() {
-  map.classList.toggle('panel', phone()); if (phone()) { cab(floorOf(here)); show(map); snd.whoosh(); return $('.flrs [aria-pressed=true]', map).focus({ preventScroll: true }); }
+  map.classList.toggle('panel', !TV); if (!TV) { if (map.classList.contains('on')) return closeMap(); map.dataset.p = here; cab(); show(map); snd.note(300, .05); return $('[aria-current]', map).focus({ preventScroll: true }); }
   $('.house', map).innerHTML = FLOORS.map(([n, L]) => `<div class="fl" data-n="${n}">${L.map(id => `<button data-room="${id}" class="${id === here ? 'here' : ''}" style="background-image:url(${BEYOND[id]?.[1] || `img/rooms/${id}-s.webp`})"><span>${BEYOND[id]?.[0] || ROOMS[id].name}</span></button>`).join('')}</div>`).join('');
   show(map); const h = $('.house', map), c = $('.here', map), a = c.getBoundingClientRect(), b = h.getBoundingClientRect();
   const s = Math.max(innerWidth / a.width, innerHeight / a.height), ox = a.left + a.width / 2 - b.left, oy = a.top + a.height / 2 - b.top;
@@ -239,11 +242,10 @@ function playGame() { if (!$('iframe', game)) { const f = document.createElement
 
 /* ---------- input ---------- */
 document.addEventListener('click', ev => {
-  const s = ev.target.closest('.spot'); if (s) { const p = spots.pos.find(q => q.el === s); return p.o.go && p.o.to ? (fly(p.o), open(p.o.go)) : p.o.to ? enter(p.o.to, p.o) : touch(p.o, s); }
-  const b = ev.target.closest('[data-mood],[data-floor],[data-c2],[data-drop],[data-go],[data-act],[data-room],[data-n],[data-yt],[data-look],.redact'); if (!b) return; const d = b.dataset;
+  const s = ev.target.closest('.spot'); if (s) { const p = spots.pos.find(q => q.el === s); return p.o.go && p.o.to ? (fly(p.o), open(p.o.go)) : p.o.to ? enter(p.o.to, p.o) : phone() && !calm ? (s.classList.add('say'), setTimeout(() => touch(p.o, s), 240), setTimeout(() => s.classList.remove('say'), 1100)) : touch(p.o, s); }
+  const b = ev.target.closest('[data-mood],[data-c2],[data-drop],[data-go],[data-act],[data-room],[data-n],[data-yt],[data-look],.redact'); if (!b) { if (ev.target.closest('#map.panel')) closeMap(); return; } const d = b.dataset;
   if (b.tagName === 'A' && b.classList.contains('skip')) ev.preventDefault();
   if (d.mood) return setMood(+d.mood); if (d.c2) return deskTurn(() => tell(DB.city, d.c2)); if (d.drop) { keep(kept().find(i => i.ref === d.drop)); return open('briefcase', { replace: 1 }); }
-  if (d.floor) { cab(+d.floor); snd.note(440, .04); return $(`[data-floor="${d.floor}"]`, map).focus({ preventScroll: true }); }
   if (d.room && (b.closest('#dock') || map.classList.contains('panel') && b.closest('#map'))) return ride(d.room);
   if (d.room) return d.room === here ? closeMap() : closeMap(d.room); if (d.n !== undefined && b.closest('#safe')) return press(d.n);
   if (d.yt) return open('play:' + d.yt + '|' + d.t); if (d.look) { const L = d.look; $('#look').innerHTML = lookView(L.split(',')); const cur = $$('#look [aria-pressed=true]').length ? $('#look img').getAttribute('src').match(/look\/(.+)\.webp/)[1].split('-').join(',') : L; hist[hist.length - 1].ref = 'look:' + cur; keepable('look:' + cur, 'look', cur, {}); $(`[data-look="${L}"]`)?.focus({ preventScroll: true }); return snd.note(500, .04); }
