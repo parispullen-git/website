@@ -1,4 +1,4 @@
-import { MARKS, STK, Signs, Traffic, build, boards, sedan, trees, crossings, minimap } from './town.js?v=1224g';
+import { MARKS, STK, Signs, Traffic, build, boards, sedan, trees, crossings, minimap } from './town.js?v=1224h';
 // Charlotte by day, from real streets and building outlines (OpenStreetMap). Three ways to be in it:
 // over the city, in the Stingray, and standing outside a building.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -95,7 +95,7 @@ if(pick.w>0.)c=mix(c,mix(c,vec3(1.,.83,.42),.55),smoothstep(pick.w,pick.w*.5,len
 gl_FragColor=vec4(fog(c,p),1.);}`;
 const CUT = 'if(cut(p))discard;', noise = /ns\(p\.xy\*1\.5\)/;
 const LITE = { b: [BV, LBF], bc: [BV, LBF.replace('/*cut*/', CUT)], m: [MV, MF.replace(CUT, '')], mc: [MV, MF], x: [XV, XF.replace('if(!gl_FrontFacing||cut(p))', 'if(!gl_FrontFacing)')], xc: [XV, XF],
-  r: [RV, RF.replace(noise, '.5').replace('hash(floor(p.xy/1.6))', '.5')],
+  r: [RV, RF.replace(noise, '.5').replace('float n=1.', 'float a=max(.05,d*.0018);float n=1.').replace('smoothstep(.17,.07,e)', 'smoothstep(.12+a,.12-a,e)').replace('smoothstep(.17,.07,abs(abs(x)-.16))', 'smoothstep(.12+a,.12-a,abs(abs(x)-.16))').replace('smoothstep(.14,.06,abs(abs(x)-3.5))', 'smoothstep(.10+a,.10-a,abs(abs(x)-3.5))').replace('hash(floor(p.xy/1.6))', '.5')],
   g: [GV, L0 + `varying vec3 p;varying float k;uniform float t;void main(){vec3 c=k>1.5?vec3(.30,.60,.80):k>.5?vec3(.51,.75,.39):mix(vec3(.81,.81,.77),vec3(.65,.79,.51),smoothstep(700.,1500.,length(p.xy)+250.));gl_FragColor=vec4(fog(c,p),1.);}`],
   s: [SV, SF.replace('ns(q)*.55+ns(q*2.3+4.)*.28+ns(q*5.1)*.17', 'ns(q)*.62+ns(q*2.7+4.)*.38')],
   t: [TV_, TF.replace(/float an=atan.*?;vec3 c;/s, 'float r=length(q)*(1.04+.09*sin(q.x*7.+k*40.)*sin(q.y*8.+k*21.));vec3 c;').replace('||cut(p)', '').replace('l+=(ns(q*4.+k*50.)-.5)*.32;', '')] };
@@ -105,32 +105,31 @@ export class City {
   constructor(cv, { tv = false, calm = false } = {}) {
     this.cv = cv; this.tv = tv; this.calm = calm; const gl = this.gl = cv.getContext('webgl', { antialias: !tv, alpha: false, stencil: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('no webgl');
     this.u32 = gl.getExtension('OES_element_index_uint');
-    this.P = {}; for (const [k, v, f] of [['b', BV, BF], ['r', RV, RF], ['g', GV, GF], ['s', SV, SF], ['c', CV, CF], ['p', PV, PF], ['l', LV, LF], ['k', KV, KF], ['m', MV, MF], ['t', TV_, TF], ['x', XV, XF], ['bs', BV, SH], ['cs', CV, SH], ['ms', MV, SH], ['ts', TSV, TSF], ...(tv ? Object.entries(LITE).map(([k, q]) => [k, ...q]) : [])].filter(([k], i, l) => l.findLastIndex(q => q[0] === k) === i)) this.P[k] = this.prog(v, tv ? CHEAP(f) : f);
+    this.P = {}; for (const [k, v, f] of [['b', BV, BF], ['r', RV, RF], ['g', GV, GF], ['s', SV, SF], ['c', CV, CF], ['p', PV, PF], ['l', LV, LF], ['k', KV, KF], ['m', MV, MF], ['t', TV_, TF], ['x', XV, XF], ['bs', BV, SH], ['cs', CV, SH], ['ms', MV, SH], ['ts', TSV, TSF], ...(tv ? Object.entries(LITE).map(([k, q]) => [k, ...q]) : [])].filter(([k], i, l) => l.findLastIndex(q => q[0] === k) === i && !(tv && /^(k|cs)$/.test(k)))) this.P[k] = this.prog(v, tv ? CHEAP(f) : f);
     this.cam = { x: 0, y: -300, z: 0, dist: 4200, yaw: -.5, pitch: .72 }; this.goal = { ...this.cam }; this.car = { x: 0, y: 0, a: 0, v: 0, steer: 0, spin: 0 }; this.mode = 'map'; this.keys = {}; this.scale = Math.min(devicePixelRatio || 1, tv ? .8 : 1.5); this.pick = null; this.slow = 0; this.time = 0;
     this.tick = this.tick.bind(this); this.cutR = 0; this.pics = new Map(); this.touch = matchMedia('(hover:none)').matches;
   }
-  prog(v, f) {
-    const gl = this.gl, p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v.replace(/^/, 'precision highp float;')], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {}, a = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); }
-    return { p, u, a };
+  prog(v, f) { const gl = this.gl, p = gl.createProgram(), o = [[gl.VERTEX_SHADER, v.replace(/^/, 'precision highp float;')], [gl.FRAGMENT_SHADER, f]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); return o; }); gl.linkProgram(p); return { p, o }; }
+  async link() {
+    const gl = this.gl, X = gl.getExtension('KHR_parallel_shader_compile'), t0 = performance.now(); for (const q of Object.values(this.P)) { while (X && !gl.getProgramParameter(q.p, X.COMPLETION_STATUS_KHR) && performance.now() - t0 < 9000) await new Promise(r => setTimeout(r, 30)); await this.rest(); const p = q.p; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(q.o.map(o => gl.getShaderInfoLog(o)).join(' ') + gl.getProgramInfoLog(p)); q.u = {}; q.a = {};
+      for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; q.u[n] = gl.getUniformLocation(p, n); } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; q.a[n] = gl.getAttribLocation(p, n); } }
   }
   buf(d, el) { const gl = this.gl, b = gl.createBuffer(), t = el ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER; gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; }
 
   async load(url) {
     const d = await (await fetch(url)).json(); const raw = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
     this.org = d.o; this.names = d.names; this.venues = d.v;
-    const breathe = () => new Promise(r => setTimeout(r));
-    await breathe(); this.roads(new Int32Array(raw(d.nx)), new Uint16Array(raw(d.rm)), new Int32Array(raw(d.rn))); await breathe();
-    this.buildings(new Int32Array(raw(d.bh)), new Uint8Array(raw(d.bn)), new Int16Array(raw(d.bd))); await breathe(); this.ground(d.g); this.body(); await breathe();
-    const T = build(this.found, tri, getComputedStyle(document.body).fontFamily); this.signs = T.signs; this.mb = { b: this.buf(T.mesh), n: T.mesh.length / 10 }; const k = crossings(this, this.tv); this.kb = { b: this.buf(k), n: k.length / 2 }; const s = sedan(); this.sb = { b: this.buf(s), n: s.length / 10 }; this.traffic = new Traffic(this, this.tv ? 10 : this.touch ? 30 : 46); this.wood = d.g;
+    this.vg = new Map(); this.venues.forEach(v => { const k = Math.floor(v[0] / 320) + ',' + Math.floor(v[1] / 320); this.vg.has(k) ? this.vg.get(k).push(v) : this.vg.set(k, [v]); }); const breathe = () => this.rest(), step = p => this.onload?.(p); step(.08);
+    await breathe(); await this.roads(new Int32Array(raw(d.nx)), new Uint16Array(raw(d.rm)), new Int32Array(raw(d.rn))); await breathe();
+    step(.25); await breathe(); await this.buildings(new Int32Array(raw(d.bh)), new Uint8Array(raw(d.bn)), new Int16Array(raw(d.bd))); step(.7); await breathe(); await this.ground(d.g); await breathe(); this.body(); await breathe();
+    const T = build(this.found, tri, getComputedStyle(document.body).fontFamily); await breathe(); this.signs = T.signs; this.mb = { b: this.buf(T.mesh), n: T.mesh.length / 10 }; await breathe(); const k = crossings(this, this.tv); await breathe(); this.kb = { b: this.buf(k), n: k.length / 2 }; const s = sedan(); await breathe(); this.sb = { b: this.buf(s), n: s.length / 10 }; this.traffic = new Traffic(this, this.tv ? 10 : this.touch ? 30 : 46); this.wood = d.g;
     const near = this.nearest(-15, 20, 4); Object.assign(this.car, { x: near.x, y: near.y, a: near.a });
   }
   // every place in the guide gets a board on the pavement with its name and picture
-  dress(V) {
-    const S = this.signs, m = boards(V, S, (x, y) => this.nearest(x, y, 5.5), (x, y) => this.fine.has(Math.floor(x) * 60000 + Math.floor(y))), gl = this.gl; this.bb = { b: this.buf(m), n: m.length / 10 }; const w = trees(this, this.wood, V.map(v => v.board || v), this.tv); const wt = this.tv ? this.tiles(w, 6, 6) : { v: w }; this.tb = { b: this.buf(wt.v), n: w.length / 6, L: wt.L };
+  async dress(V) {
+    const S = this.signs, m = await boards(V, S, (x, y) => this.nearest(x, y, 5.5), (x, y) => this.fine.has(Math.floor(x) * 60000 + Math.floor(y)), this), gl = this.gl; this.onload?.(.82); await this.rest(); this.bb = { b: this.buf(m), n: m.length / 10 }; const w = await trees(this, this.wood, V.map(v => v.board || v), this.tv); const wt = this.tv ? this.tiles(w, 6, 6) : { v: w }; this.tb = { b: this.buf(wt.v), n: w.length / 6, L: wt.L };
     const tex = c => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
-    this.xa = { t: tex(S.A), b: this.buf(new Float32Array(S.va)), n: S.va.length / 5 }; this.xb = { t: tex(S.B), b: this.buf(new Float32Array(S.vb)), n: S.vb.length / 5 };
+    await this.rest(); this.onload?.(.92); this.xa = { t: tex(S.A), b: this.buf(new Float32Array(S.va)), n: S.va.length / 5 }; await this.rest(); this.xb = { t: tex(S.B), b: this.buf(new Float32Array(S.vb)), n: S.vb.length / 5 };
     const P = { va: [] }, one = [0, 0, 1, 1]; this.shown = V.filter(v => v.board && v.img); this.shown.forEach(v => Signs.prototype.hang.call(P, 0, one, v.board.x, v.board.y, 5.8 - (1 - v.board.z) * 1.2 - 3.6 * v.board.z, 6 * v.board.z, 3.6 * v.board.z, v.board.an)); this.xp = this.buf(new Float32Array(P.va));
   }
   picture(v) { // fetched as you get close, a few kept
@@ -139,22 +138,26 @@ export class City {
   }
   cell(x, y) { return (Math.floor(x / 5) + 4000) * 8000 + Math.floor(y / 5) + 4000; }
   // to the metre around each address, so its board never stands in a wall
-  close(P) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of P) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } for (const v of this.venues) { const a = Math.max(x0, v[0] - 60), b = Math.min(x1, v[0] + 60), c = Math.max(y0, v[1] - 60), d = Math.min(y1, v[1] + 60); if (a > b || c > d) continue; for (let y = Math.floor(c) + .5; y < d; y++) for (let x = Math.floor(a) + .5; x < b; x++) { let q = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) q = !q; if (q) this.fine.add(Math.floor(x) * 60000 + Math.floor(y)); } } }
+  close(P) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of P) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } for (let i = Math.floor((x0 - 60) / 320); i <= Math.floor((x1 + 60) / 320); i++) for (let j = Math.floor((y0 - 60) / 320); j <= Math.floor((y1 + 60) / 320); j++) for (const v of this.vg.get(i + ',' + j) || []) { const a = Math.max(x0, v[0] - 60), b = Math.min(x1, v[0] + 60), c = Math.max(y0, v[1] - 60), d = Math.min(y1, v[1] + 60); if (a > b || c > d) continue; for (let y = Math.floor(c) + .5; y < d; y++) { const X = []; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y)) X.push((P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]); X.sort((a, b) => a - b); for (let q = 0; q + 1 < X.length; q += 2) for (let x = Math.max(Math.floor(a), Math.ceil(X[q] - .5)) + .5; x < b && x < X[q + 1]; x++) this.fine.add(Math.floor(x) * 60000 + Math.floor(y)); } } }
   cover(P, x, y) { this.close(P); if (Math.hypot(x, y) > 3200 && !this.venues.some(v => Math.abs(v[0] - x) < 320 && Math.abs(v[1] - y) < 320)) return; let y0 = 1e9, y1 = -1e9; for (const p of P) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } for (let r = Math.floor(y0 / 5) * 5 + 2.5; r < y1; r += 5) { if (r < y0) continue; const X = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if ((a[1] > r) !== (b[1] > r)) X.push(a[0] + (r - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); } X.sort((a, b) => a - b); for (let i = 0; i + 1 < X.length; i += 2) for (let q = Math.floor(X[i] / 5) * 5 + 2.5; q < X[i + 1]; q += 5) if (q > X[i]) this.cov.add(this.cell(q, r)); } }
-  buildings(H, N, D) { // grouped in squares so only what is near gets drawn, towers always
+  async buildings(H, N, D) { // grouped in squares so only what is near gets drawn, towers always
     const S = 600, G = new Map(); let k = 0; this.blocks = []; this.solid = []; this.cov = new Set(); this.fine = new Set(); this.found = new Map(); const custom = new Set(MARKS.flatMap(m => m.gone).concat(STK.gone)), raised = new Set([...STK.gone, ...MARKS[2].gone]);
-    for (let i = 0; i < N.length; i++) {
+    for (let i = 0; i < N.length; i++) { if (this.tired) { this.onload?.(.25 + .45 * i / N.length); await this.rest(); }
       const n = N[i], h = H[i * 3 + 2] / 10; let x = H[i * 3], y = H[i * 3 + 1]; const P = [[x / 10, y / 10]]; for (let j = 1; j < n; j++) { x += D[k++]; y += D[k++]; P.push([x / 10, y / 10]); }
       let A = 0, cx = 0, cy = 0; for (let j = 0; j < n; j++) { const a = P[j], b = P[(j + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; cx += a[0]; cy += a[1]; } A /= 2; cx /= n; cy /= n; if (this.tv && A < 110) continue; const z = raised.has(i) ? 7 : 0; if (custom.has(i)) this.found.set(i, P); if (!z) this.cover(P, cx, cy); if (custom.has(i) && !z) continue;
       if (h > 9) this.solid.push([cx, cy, h, Math.sqrt(A / Math.PI)]); const sq = Math.floor(cx / S) + ',' + Math.floor(cy / S), key = h > 45 ? this.tv ? 'tall' + sq : 'tall' : sq, tiny = this.tv && h < 9 && A < 280; let g = G.get(key); if (!g) G.set(key, g = { v: [], i: [], j: [], x: 0, y: 0, c: 0, tall: h > 45, x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, h: 0 }); const I = tiny ? g.j : g.i; g.h = Math.max(g.h, h); for (const p of P) { g.x0 = Math.min(g.x0, p[0]); g.x1 = Math.max(g.x1, p[0]); g.y0 = Math.min(g.y0, p[1]); g.y1 = Math.max(g.y1, p[1]); } g.x += cx; g.y += cy; g.c++; const s = (i * .6180339) % 1; let u = 0;
       for (let j = 0; j < n; j++) { const a = P[j], b = P[(j + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(-(b[0] - a[0]), b[1] - a[1]), o = g.v.length / 7; g.v.push(a[0], a[1], z, u, an, h, s, b[0], b[1], z, u + L, an, h, s, b[0], b[1], h, u + L, an, h, s, a[0], a[1], h, u, an, h, s); I.push(o, o + 1, o + 2, o, o + 2, o + 3); u += L; }
       const o = g.v.length / 7; for (const p of P) g.v.push(p[0], p[1], h, 0, 10, h, s); for (const t of tri(P)) I.push(o + t);
     }
-    for (const g of G.values()) { const n1 = g.i.length; g.i = g.i.concat(g.j); if (g.v.length / 7 > 65000 && !this.u32) continue; const T = g.v.length / 7 > 65000 ? Uint32Array : Uint16Array; this.blocks.push({ vb: this.buf(new Float32Array(g.v)), ib: this.buf(new T(g.i), 1), n: g.i.length, t: T === Uint32Array ? this.gl.UNSIGNED_INT : this.gl.UNSIGNED_SHORT, x: this.tv ? (g.x0 + g.x1) / 2 : g.x / g.c, y: this.tv ? (g.y0 + g.y1) / 2 : g.y / g.c, z: g.h / 2, r: Math.hypot(g.x1 - g.x0, g.y1 - g.y0, g.h) / 2, n1, tall: g.tall }); }
+    for (const g of G.values()) { if (this.tired) await this.rest(); const n1 = g.i.length; g.i = g.i.concat(g.j); if (g.v.length / 7 > 65000 && !this.u32) continue; const T = g.v.length / 7 > 65000 ? Uint32Array : Uint16Array; this.blocks.push({ vb: this.buf(new Float32Array(g.v)), ib: this.buf(new T(g.i), 1), n: g.i.length, t: T === Uint32Array ? this.gl.UNSIGNED_INT : this.gl.UNSIGNED_SHORT, x: this.tv ? (g.x0 + g.x1) / 2 : g.x / g.c, y: this.tv ? (g.y0 + g.y1) / 2 : g.y / g.c, z: g.h / 2, r: Math.hypot(g.x1 - g.x0, g.y1 - g.y0, g.h) / 2, n1, tall: g.tall }); }
   }
-  roads(X, M, R) {
+  get tired() { return performance.now() > (this.lap || 0); }
+  async rest() { await new Promise(r => setTimeout(r)); this.lap = performance.now() + (this.tv ? 34 : 14); }
+  // the first frames cost the most, so they are drawn once behind the title
+  warm() { if (this.cv.clientWidth) { this.draw(); this.gl.readPixels(0, 0, 1, 1, this.gl.RGBA, this.gl.UNSIGNED_BYTE, new Uint8Array(4)); } }
+  async roads(X, M, R) {
     this.X = X; const n = X.length / 2; this.adj = Array.from({ length: n }, () => []); this.seg = new Map(); const by = [[], [], [], [], [], [], []]; let k = 0;
-    for (let i = 0; i < M.length; i += 4) {
+    for (let i = 0; i < M.length; i += 4) { if (this.tired) await this.rest();
       const c = M[i + 1] & 7, one = M[i + 1] & 8, w = M[i + 2], ids = R.subarray(k, k += M[i]); let u = 0; const v = by[c];
       for (let j = 0; j + 1 < ids.length; j++) {
         const a = ids[j], b = ids[j + 1], ax = X[a * 2] / 10, ay = X[a * 2 + 1] / 10, bx = X[b * 2] / 10, by_ = X[b * 2 + 1] / 10, L = Math.hypot(bx - ax, by_ - ay); if (L < .1) continue;
@@ -169,9 +172,9 @@ export class City {
   clear(v, dist, yaw) { // the angle with the fewest walls between the camera and the door
     const near = this.solid.filter(b => Math.hypot(b[0] - v.x, b[1] - v.y) < dist * 1.1); let best = null, bs = 1e9;
     for (const pitch of [.52, .66, .82, 1]) for (let i = 0; i < 24; i++) { const a = yaw + i / 24 * 6.2832, c = Math.cos(pitch), dx = Math.sin(a) * c, dy = -Math.cos(a) * c, dz = Math.sin(pitch); let s = pitch * 1.6 + Math.abs(turn(yaw, a)) * .12; for (const b of near) { const x = b[0] - v.x, y = b[1] - v.y, t = (x * dx + y * dy) / (c * c); if (t < 24 || t > dist + 15) continue; const off = Math.hypot(x - dx * t, y - dy * t) - b[3]; if (off < 14 && b[2] > 10 + dz * (t - b[3]) - 4) s += off < 2 ? 2.4 : .7; } if (s < bs) { bs = s; best = { pitch, yaw: a, dist }; } } return best; }
-  ground(G) {
+  async ground(G) {
     this.land = []; for (const g of G) { const q = { k: g[0], P: [], x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 1; i < g.length; i += 2) { q.P.push([g[i], g[i + 1]]); q.x0 = Math.min(q.x0, g[i]); q.x1 = Math.max(q.x1, g[i]); q.y0 = Math.min(q.y0, g[i + 1]); q.y1 = Math.max(q.y1, g[i + 1]); } this.land.push(q); } const v = [], B = 60000; v.push(-B, -B, 0, B, -B, 0, B, B, 0, -B, -B, 0, B, B, 0, -B, B, 0);
-    for (const kind of [1, 2]) for (const g of G) { if (g[0] !== kind) continue; const P = []; for (let i = 1; i < g.length; i += 2) P.push([g[i], g[i + 1]]); if (P.length > 2) for (const t of tri(P)) v.push(P[t][0], P[t][1], kind); }
+    for (const kind of [1, 2]) for (const g of G) { if (g[0] !== kind) continue; const P = []; for (let i = 1; i < g.length; i += 2) P.push([g[i], g[i + 1]]); if (this.tired) await this.rest(); if (P.length > 2) for (const t of tri(P)) v.push(P[t][0], P[t][1], kind); }
     this.gb = { b: this.buf(new Float32Array(v)), n: v.length / 3 }; this.qb = this.buf(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
   }
   // the Stingray: one skin pulled over cross sections, so it keeps its curves
@@ -325,8 +328,11 @@ export class City {
   }
   // sorts triangles into squares so a frame can skip the ones it cannot see
   tiles(v, st, per, S = 400) { const G = new Map(), N = v.length / st / per; for (let i = 0; i < N; i++) { const k = i * per * st, key = Math.floor(v[k] / S) * 9999 + Math.floor(v[k + 1] / S); let g = G.get(key); if (!g) G.set(key, g = []); g.push(i); } const o = new Float32Array(v.length), L = []; let n = 0; for (const g of G.values()) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const a = n; for (const i of g) { for (let j = 0; j < per; j++) { const k = (i * per + j) * st; x0 = Math.min(x0, v[k]); x1 = Math.max(x1, v[k]); y0 = Math.min(y0, v[k + 1]); y1 = Math.max(y1, v[k + 1]); } o.set(v.subarray(i * per * st, (i + 1) * per * st), n * st); n += per; } L.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, r: Math.hypot(x1 - x0, y1 - y0) / 2 + 12, o: a, n: n - a }); } return { v: o, L }; }
-  // starts modest and earns its sharpness: down when frames run late, up only with room to spare, never twice to a size that failed
-  adapt(raw) { const A = this.ad ||= { n: 0, t: 0, ok: 0, top: 1.25 }; if (raw <= 0 || this.to) return; A.n++; A.t += Math.min(raw, 250); if (A.n < 24 || A.t < 700) return; const m = A.t / A.n; A.n = A.t = 0; if (m > 29) { if (this.scale > .56) { A.top = Math.min(A.top, this.scale * .97); this.scale = Math.max(.55, this.scale * (m > 45 ? .75 : .87)); } A.ok = 0; } else if (m < 19) { if (++A.ok > 2 && this.scale * 1.12 <= A.top) { this.scale *= 1.12; A.ok = 0; } } else A.ok = 0; }
+  // starts modest and earns its sharpness: a slow run of frames steps it down, spare room steps it up. A lone late frame does not count. The map and the drive each keep their own
+  adapt(raw) {
+    const A = (this.ad ||= {})[this.mode === 'drive' ? 'd' : 'm'] ||= { q: [], ok: 0, top: 1.25, s: .8, on: 0 }; if (this.A !== A) { this.A = A; A.q = []; A.on = this.time; this.scale = A.s; } if (raw <= 0 || this.to || this.time - A.on < 1) return;
+    A.q.push(raw); if (A.q.length < 30) return; const m = A.q.sort((a, b) => a - b)[17]; A.q = []; if (m > 32) { if (A.s > .68) { A.top = Math.min(A.top, A.s * .97); A.s = Math.max(.68, A.s * (m > 48 ? .78 : .88)); } A.ok = 0; } else if (m < 21) { if (++A.ok > 1 && A.s * 1.12 <= A.top) { A.s *= 1.12; A.ok = 0; } } else A.ok = 0; this.scale = A.s;
+  }
 }
 function tri(P) { // ear clipping, good enough for roofs and lakes
   const n = P.length, I = P.map((_, i) => i), o = [], X = (a, b, c) => (P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0]); let A = 0; for (let i = 0; i < n; i++) A += P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1]; if (A < 0) I.reverse(); let g = n * n;
@@ -350,7 +356,7 @@ export function guide({ el, db, tv, calm, store, snd, stage, hint, onlist, onclo
   <div class="cdrive" hidden><div class="dash"><b class="spd">0</b><span>mph</span></div><div class="road"><b></b><span></span></div><div class="dbtn"><button data-c="pass" hidden></button><button data-c="auto" hidden></button><button data-c="skip">Skip ahead</button><button data-c="map">Back to the map</button></div></div>
   <div class="pad2" hidden><div class="wheel"><i></i></div><div class="ped"><button data-p="down">Brake</button><button data-p="up">Gas</button></div></div>
   <small class="osm">Map data from OpenStreetMap contributors</small>`;
-  const Q = s => $(s, el), cards = Q('.cards2'), info = Q('.cinfo'), labels = Q('.labels'), drv = Q('.cdrive'), pad = Q('.pad2'), nav = Q('.cnav'), mini = Q('.cmini'), go = Q('.cgo');
+  const Q = s => $(s, el), cover = Q('.cload'), cards = Q('.cards2'), info = Q('.cinfo'), labels = Q('.labels'), drv = Q('.cdrive'), pad = Q('.pad2'), nav = Q('.cnav'), mini = Q('.cmini'), go = Q('.cgo');
   const marks = () => V.filter(v => v.path), dash = on => { drv.hidden = !on; nav.hidden = !on; mini.hidden = !on; pad.hidden = !on || !matchMedia('(hover:none)').matches && !phone(); };
   const tag = l => { labels.innerHTML = l.map(v => `<span data-l="${v.id}" class="${v.path ? 'mk' : ''}">${esc(v.name)}<i></i></span>`).join(''); const L = $$('span', labels); V.forEach(v => { v.el = null; }); l.forEach((v, i) => { v.el = L[i]; v.shown = null; v.far = ''; }); tags = l; };
   const say = t => { Q('.cline').textContent = t; };
@@ -431,8 +437,8 @@ export function guide({ el, db, tv, calm, store, snd, stage, hint, onlist, onclo
   }
   async function open(where) {
     el.hidden = false; void el.offsetWidth; el.classList.add('on'); document.documentElement.classList.add('has-city'); stage && (stage.paused = true); snd.whoosh(); $('h2', el).focus({ preventScroll: true });
-    if (!ready) ready = (async () => { C = api.city = new City(cv, { tv, calm }); await C.load('data/charlotte.json'); let i = 0; V = db.flatMap(c => c.venues.map(v => ({ ...v, hood: c.id, x: C.venues[i][0], y: C.venues[i][1], img: C.venues[i][2], id: i++ }))); V.push(...MARKS.map(m => ({ ...m, mapq: m.q, price: '', best: [], filters: [], access: '', site: '', hood: 'uptown', door: m.path[0], id: i++ }))); const s = V.find(v => v.img === 'uptown-stk-steakhouse'); if (s) Object.assign(s, STK, { cx: -19, cy: -246, door: STK.path[0], short: 'STK' }); C.dress(V); C.onbump = () => snd.clunk(); C.onframe = frame; cv.addEventListener('webglcontextlost', () => location.reload()); el.classList.add('ready'); })().catch(e => { console.error(e); ready = null; close(); onlist?.('uptown'); throw e; });
-    try { await ready; } catch { return; } const one = /^[vd]\d+$/.test(where || '') ? V[+where.slice(1)] : null, h = where && db.some(c => c.id === where) ? where : null; hood = h; if (h) mood = 'all'; else if (one) { mood = 'all'; } else if (where !== 'drive') mood = 'now'; C.start(); filter();
+    if (!ready) ready = (async () => { C = api.city = new City(cv, { tv, calm }); C.onload = p => cover.style.setProperty('--p', p); await C.load('data/charlotte.json'); let i = 0; V = db.flatMap(c => c.venues.map(v => ({ ...v, hood: c.id, x: C.venues[i][0], y: C.venues[i][1], img: C.venues[i][2], id: i++ }))); V.push(...MARKS.map(m => ({ ...m, mapq: m.q, price: '', best: [], filters: [], access: '', site: '', hood: 'uptown', door: m.path[0], id: i++ }))); const s = V.find(v => v.img === 'uptown-stk-steakhouse'); if (s) Object.assign(s, STK, { cx: -19, cy: -246, door: STK.path[0], short: 'STK' }); await C.dress(V); await C.link(); C.warm(); await C.rest(); C.warm(); C.onload(1); await C.rest(); C.onbump = () => snd.clunk(); C.onframe = frame; cv.addEventListener('webglcontextlost', () => location.reload()); el.classList.add('ready'); })().catch(e => { console.error(e); ready = null; close(); onlist?.('uptown'); throw e; });
+    try { await ready; } catch { return; } if (!el.classList.contains('on')) return; const one = /^[vd]\d+$/.test(where || '') ? V[+where.slice(1)] : null, h = where && db.some(c => c.id === where) ? where : null; hood = h; if (h) mood = 'all'; else if (one) { mood = 'all'; } else if (where !== 'drive') mood = 'now'; C.start(); filter();
     if (where === 'drive') { C.cam = { x: C.car.x, y: C.car.y, z: 1, dist: 500, yaw: C.car.a - 2.4, pitch: .7 }; return act.car(); }
     C.cam = { x: -500, y: -900, z: 0, dist: 5200, yaw: -1.0, pitch: .34 }; if (one) { C.mode = 'map'; Object.assign(C.cam, { x: one.x, y: one.y, dist: 2600, pitch: .7 }); cards.hidden = true; if (where[0] === 'd') { cur = one; driveTo(one); } else choose(one); return; } mapView(3400); if (tv || document.documentElement.classList.contains('keys')) setTimeout(back1, 60);
   }

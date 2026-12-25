@@ -137,7 +137,7 @@ html:not(.istv) .albump .signin{border-bottom:0;padding-bottom:0;margin-bottom:0
 
 /* Charlotte by day: navy on cream and sky, the streets left clear */
 #city{background:#cfe3f0;color:#0a1628;--day:#f6f1e7}
-.cload{background:#cfe3f0;color:#0a1628}
+.cload{background:#cfe3f0;color:#0a1628}#city:not(.ready) :is(.cmood,.cards2,.osm,.labels,.cdrive,.ctools button:not(.cx)){visibility:hidden}.cload::after{content:"";position:absolute;left:50%;top:calc(50% + clamp(2.4rem,5vw,4rem));width:min(320px,56vw);height:2px;margin-left:calc(min(320px,56vw)/-2);background:#0a1628;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .5s;opacity:.8}
 .cshade{background:linear-gradient(#f6f1e7f2,#f6f1e7b0 9%,#f6f1e700 21%,#f6f1e700 62%,#f6f1e7e0 82%,#f6f1e7)}[data-mode=drive] .cshade{opacity:1;background:linear-gradient(#f6f1e7e8,#f6f1e79c 9%,#f6f1e700 20%,#f6f1e700)}[data-mode=stand] .cshade,[data-mode=stand] .chead{opacity:0}#city .cinfo{bottom:auto;max-height:calc(100% - 120px)}
 #city .cline,#city .road,#city .osm{color:#0a1628;text-shadow:0 0 6px #f6f1e7,0 0 14px #f6f1e7}
 html:not(.istv) #city :is(.ctools,.cmood,.dbtn) button,html:not(.istv) #city :is(.ctools,.cmood,.dbtn) button:hover,html:not(.istv) #city .cmood .on,html:not(.istv) #city .cmood .on:hover{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:#0a1628!important;text-shadow:0 0 5px #f6f1e7,0 0 12px #f6f1e7;padding:0 8px;font-weight:660}
