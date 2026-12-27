@@ -20,6 +20,7 @@ from pathlib import Path
 
 SITE = 'https://parispullen.com'
 ROOT = Path(__file__).resolve().parent.parent
+PINTEREST_TAG = '<meta name="p:domain_verify" content="cdc9a8babcf2a0fc87a4a2545d57be25"/>'  # proves to Pinterest that byparispullen owns the site; keep it
 INDEXNOW_KEY = 'b2f60c1c9a7e4d0f8d35a1e6c4720b9e'  # public by design, it only proves we own the site
 
 # title, description. None keeps what the page has.
@@ -142,6 +143,8 @@ for name in names:
             s = ld(s, {'@context': 'https://schema.org', '@graph': [art, PARIS, trail]})
         elif name == 'index':
             s = ld(s, {'@context': 'https://schema.org', '@graph': [WEBSITE, PARIS]})
+            if 'p:domain_verify' not in s:
+                s = s.replace('</head>', PINTEREST_TAG + '\n</head>', 1)
         elif name == 'about':
             s = ld(s, {'@context': 'https://schema.org', '@graph': [{'@type': 'ProfilePage', 'url': url, 'name': title, 'mainEntity': {'@id': PARIS['@id']}, 'isPartOf': WEBSITE}, PARIS, trail]})
         else:
