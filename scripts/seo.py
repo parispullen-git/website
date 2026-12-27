@@ -25,7 +25,7 @@ INDEXNOW_KEY = 'b2f60c1c9a7e4d0f8d35a1e6c4720b9e'  # public by design, it only p
 # title, description. None keeps what the page has.
 PAGES = {
     'index': ('Paris Pullen | American Gentleman, Charlotte NC', 'Walk through Paris Pullen\'s Charlotte penthouse. Menswear, the UR Welcome fragrance, films, music, cocktails, a city guide and the journal are all inside.'),
-    'about': ('Who Is Paris Pullen? Charlotte Menswear and Brand Builder', 'Paris Pullen, also known as Agent Foxx, is a brand builder, creative director and host in Charlotte, North Carolina. His style, his work and how he got here.'),
+    'about': ('Who Is Paris Pullen? Charlotte Menswear and Brand Builder', 'Paris Pullen, also known as Agent Foxx, is a brand builder, creative director and host in Charlotte, North Carolina. The style, the work and the road here.'),
     'charlotte': ('Charlotte City Guide: 87 Places to Eat, Drink and Go Out', 'A gentleman\'s guide to Charlotte, NC by Paris Pullen. 87 restaurants, bars, cigar lounges, clubs and coffee counters across seven districts.'),
     'journal': ('The Journal | Menswear, Watches and Culture | Paris Pullen', 'Paris Pullen on menswear, watches, cars, film, music and Charlotte. Style and culture for the modern gentleman.'),
     'urwelcome': ('UR Welcome | Men\'s Fragrance Oil by Paris Pullen', 'UR Welcome is a men\'s fragrance oil by Paris Pullen. A hundred percent oil, mixed by hand in small batches. It warms over an hour and stays close.'),
