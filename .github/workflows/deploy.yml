@@ -73,6 +73,9 @@ jobs:
       - name: Put the penthouse on the home page
         run: python3 scripts/swap_home.py
 
+      - name: Titles, sitemap and structured data for search
+        run: python3 scripts/seo.py
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
