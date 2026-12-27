@@ -10,7 +10,9 @@ export async function onRequest({ request, params, env }) {
   if (path && url.pathname.endsWith('/')) return Response.redirect(`${url.origin}/foxx-files/${path}`, 301);
   if (!path && !url.pathname.endsWith('/')) return Response.redirect(`${url.origin}/foxx-files/`, 301);
 
-  const query = path in VIEWS ? `view=${VIEWS[path]}` : /^[a-z0-9][a-z0-9-]{1,70}$/.test(path) ? `id=${path}` : '';
+  // The style sheet's ?v= goes along, so a new version is fetched instead of the copy saved here.
+  const v = (url.searchParams.get('v') || '').replace(/\D/g, '').slice(0, 12);
+  const query = path in VIEWS ? `view=${VIEWS[path]}${v && `&v=${v}`}` : /^[a-z0-9][a-z0-9-]{1,70}$/.test(path) ? `id=${path}` : '';
   if (query) {
     let page;
     try { page = await fetch(`${FROM}?${query}`, { cf: { cacheTtlByStatus: { '200-299': 300, '404': 60, '500-599': 0 }, cacheEverything: true } }); } catch { /* answered below */ }
